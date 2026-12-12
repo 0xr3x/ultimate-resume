@@ -8,7 +8,8 @@
 //   node graph/scripts/kg.mjs query [--competency <id>] [--skill <id>] [--all]
 //   node graph/scripts/kg.mjs stats
 //   node graph/scripts/kg.mjs export [--out <file>]
-//   node graph/scripts/kg.mjs verify <document.md> [--posting <file>]
+//   node graph/scripts/kg.mjs verify <document.md> [--posting <file>] [--no-prose]
+//   node graph/scripts/kg.mjs skill-add <id> --name "<Name>" --category <id> [--aliases "a,b"]
 //
 // Options common to all commands:
 //   --dir <path>       nodes directory (default: graph/nodes)
@@ -296,7 +297,8 @@ function args(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i].startsWith('--')) {
       const k = argv[i].slice(2);
-      out[k] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
+      const flag = k === 'all' || k === 'no-prose';
+      out[k] = !flag && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
     } else out._.push(argv[i]);
   }
   return out;
@@ -503,24 +505,37 @@ function cmdExport(a) {
 
 // verify: a generated document may only quote agreed wording and may not
 // introduce figures that appear nowhere in the agreed graph.
-//   1. Every list item ("- ...") must equal the text of an agreed bullet.
-//   2. In prose lines (eight or more words) every figure must occur in agreed
-//      content or in the --posting file.
+//   1. Every list item ("- ...") must equal the text of an agreed bullet, or
+//      the exported line of an agreed credential.
+//   2. A line that equals the text of a live agreed statement is accepted.
+//   3. In other prose lines (eight or more words) every figure must occur in
+//      agreed content or in the --posting file.
+//   4. With --no-prose, such lines are not allowed at all, except the agreed
+//      person summary and lines made only of known names joined by " · ".
 // Headings, short lines and <!-- comments --> are not checked.
 const FIGURE = /[$€£]?\d[\d,.]*%?/g;
 const figures = (s) => new Set((s.match(FIGURE) || []).map((t) => t.replace(/[.,]+$/, '')));
 
 function cmdVerify(a) {
   const file = a._[1];
-  if (!file) { console.error('usage: kg.mjs verify <document.md> [--posting <file>]'); return 2; }
+  if (!file) { console.error('usage: kg.mjs verify <document.md> [--posting <file>] [--no-prose]'); return 2; }
   const ctx = setup(a);
   if (ctx.errors.length) { report(ctx); return 1; }
   const agreed = ctx.nodes.filter(isAgreed);
   const bullets = new Set(agreed.filter((n) => n.fm.type === 'bullet').map((n) => n.fm.text));
+  const credentialLines = new Set(agreed.filter((n) => n.fm.type === 'credential').map((n) => credentialLine(n.fm)));
+  const statements = new Set(ctx.nodes.filter(liveStatement).map((n) => n.fm.text));
+  const summaryLines = new Set();
+  const structural = new Set([...ctx.tax.competencies.values(), ...ctx.tax.skills.values()].map((t) => t.name));
   const known = [];
   for (const n of agreed) {
     const f = n.fm;
     known.push(...Object.values(f).filter((v) => typeof v === 'string'), ...n.sections.map(([, t]) => t));
+    if (f.type === 'person') {
+      (sectionMap(n).Summary || '').split('\n').forEach((l) => l.trim() && summaryLines.add(l.trim()));
+      [f.name, f.email, f.phone, f.location, ...(f.links || [])].filter(Boolean).forEach((v) => structural.add(v));
+    }
+    if (f.type === 'role') [f.title, f.org, f.location].filter(Boolean).forEach((v) => structural.add(v));
   }
   const allowed = figures(known.join('\n'));
   if (typeof a.posting === 'string') figures(readFileSync(resolve(a.posting), 'utf8')).forEach((t) => allowed.add(t));
@@ -545,16 +560,23 @@ function cmdVerify(a) {
     if (!t || t.startsWith('#')) return;
     if (t.startsWith('- ')) {
       const text = t.slice(2);
-      if (!bullets.has(text)) problems.push(`line ${i + 1}: list item is not the exact text of an agreed bullet: "${text.slice(0, 90)}"`);
+      if (!bullets.has(text) && !credentialLines.has(text)) problems.push(`line ${i + 1}: list item is not the exact text of an agreed bullet or credential: "${text.slice(0, 90)}"`);
       return;
     }
+    if (statements.has(t)) return;
     if (t.split(/\s+/).length < 8) return;
+    if (a['no-prose']) {
+      const parts = t.split(' · ').map((p) => p.trim());
+      const isNames = parts.length >= 2 && parts.every((p) => structural.has(p));
+      if (!summaryLines.has(t) && !isNames) problems.push(`line ${i + 1}: prose is not allowed in this document: "${t.slice(0, 90)}"`);
+      return;
+    }
     for (const fig of figures(t)) {
       if (!allowed.has(fig)) problems.push(`line ${i + 1}: figure "${fig}" is not in any agreed node or the posting`);
     }
   });
   problems.forEach((p) => console.log(`error:   ${p}`));
-  console.log(problems.length ? `${problems.length} problem(s) in ${file}` : `${file}: every list item is agreed wording and every figure is accounted for`);
+  console.log(problems.length ? `${problems.length} problem(s) in ${file}` : `${file}: every list item is agreed wording and every figure is accounted for${a['no-prose'] ? '; no unagreed prose' : ''}`);
   return problems.length ? 1 : 0;
 }
 
