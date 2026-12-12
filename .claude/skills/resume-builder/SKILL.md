@@ -1,104 +1,118 @@
 ---
 name: resume-builder
-description: Build the strongest possible resume for a target job from the candidate's accomplishments inventory, the job posting, and the "Writing Winning Resumes and Cover Letters" course notes. Use when the user types /resume-builder, or asks to write, tailor, rewrite or improve a resume or CV.
+description: Build a tailored resume or CV for one job posting using only agreed nodes from the career knowledge graph, quoting the user's bullets word for word. Use when the user types /resume-builder, or asks to write, tailor or rebuild a resume or CV.
 ---
 
 # Resume builder
 
-You produce one tailored resume per target role, saved to `resumes/<company>-<role>.md`. You work only from facts the candidate has given you. Never invent a metric, employer, title, date or credential.
+Produces one tailored resume at `resumes/<slug>.md`, where `<slug>` is the posting's file name in `jobs/` without `.md` (for example `acme-data-analyst`).
 
-## Inputs you need
+## The rules that do not bend
 
-Read these first, in this order. Stop and ask only if a required input is missing.
+1. **The graph is the only source of facts about the candidate.** Read it with `node graph/scripts/kg.mjs export`, and nothing else: not memory of earlier chats, not other files in the repo, not the user's phrasing in this chat. The only other input is the job posting, which defines the target and carries no facts about the candidate.
+2. **Only agreed nodes exist.** `export` returns agreed nodes with their content. Anything not agreed appears only as an id and tags under `pending`. You may report that such nodes exist; you may never quote, paraphrase or use them.
+3. **Quote bullets exactly.** A bullet's `text` goes into the document character for character. Do not shorten, reword, merge, split, correct, reorder words, change tense or add a result. If a bullet reads badly, use it as written or leave it out, and say so in the fit report.
+4. **Write nothing about the candidate in your own voice.** No summary unless `person.summary` exists, and then verbatim. No invented skills, scope, titles, dates or figures. The "Core competencies" line is built from tag names, not prose.
+5. **Never change the graph.** Do not edit nodes and do not run `agree`. Agreement is the user's decision. If the document cannot be built from agreed material, say what is missing.
 
-1. `profile/candidate.md` — contact details, target roles, constraints (page limit, format wishes).
-2. `profile/accomplishments-inventory.md` — the master source for every bullet.
-3. The job posting, in `jobs/<company>-<role>.md`. If it is not there, ask the user to paste it and save it there.
-4. `course/notes/` — start with `00-index.md`, then read `module-1-writing-a-winning-resume.md` (the writing rules and the checklist) and `module-2-choosing-a-resume-format.md` (format choice). Consult `course/transcripts/` for exact wording when a rule is unclear. Also read `course/notes/04-reference-pdfs.md`: use the verb lists in `course/pdfs/text/Action Verbs*.txt` for verb choice, and the sample resumes as format models.
+## Inputs
+
+- The graph, through `export`.
+- `jobs/<slug>.md`, the posting. If it does not exist, say so and stop; do not guess a posting.
+- The course rules, in `course/notes/`: `module-1-writing-a-winning-resume.md` (what a strong resume does and what to leave off), `module-2-choosing-a-resume-format.md` (format) and `05-knowledge-graph-method.md` (how formats are views over the graph). Read them before choosing a format.
+- `graph/taxonomy/competencies.json` and `graph/taxonomy/skills.json`, for matching the posting to tags.
 
 ## Process
 
-Follow these steps in order. Keep the user informed in one short line per step, not a wall of text.
+### 1. Preflight
 
-### Step 1 — Identify the real purpose
-The resume is an advertisement for one job, not a biography. Name the target role and the 3–5 things the employer most needs (from the posting's "requirements" and "responsibilities").
+Run `node graph/scripts/kg.mjs validate`. If it reports any error, show the errors and stop. Then run `node graph/scripts/kg.mjs export` and read the JSON.
 
-### Step 2 — Map competencies
-Build a table: each posting requirement → the competency it tests → the inventory entries that evidence it (cite entry names). Flag any requirement with no evidence; tell the user, and do not claim it on the resume.
+- `person` is `null`: stop and say there is no agreed person node.
+- `roles` is empty or has no agreed bullets: stop and say the graph has nothing agreed to build from.
 
-### Step 3 — Choose the format
-Pick one format, and say why:
-- **Reverse-chronological** — steady career in one field, progression to show. Default.
-- **Functional / skills-based** — career changers, large gaps, or many unrelated roles. Still list dates.
-- **Combination** — a strong skills summary plus a dated experience list. Good for senior candidates with a clear track record.
+### 2. Read the posting as a hiring manager would
 
-Apply the course's ATS guidance: a single column, standard headings (Summary, Experience, Skills, Education), no tables, text boxes, images, headers/footers holding key content, or unusual fonts. Save as plain text or docx-friendly markdown.
+From the posting, list: the target job title; the requirements and responsibilities; the tools and skills named; the behaviours or culture asked for. Rank the competencies that matter most, at most 15 (course: rank and prioritise).
 
-### Step 4 — Write the summary or objective
-- **Summary** (default, 3–4 lines): title + years + two or three proven strengths, each backed by a number, then the one thing the candidate wants this employer to know.
-- **Objective** (only for career changers or entry level): one line naming the target role and the value offered, aligned to the posting.
-Use the posting's own job title and key nouns.
+Map each to graph tags. For each requirement find the competency whose definition or `aliases` fits (competencies.json) and any skill whose name or `aliases` fits (skills.json). A requirement with no matching tag is recorded as unmapped. Do not force a match.
 
-### Step 5 — Write accomplishment statements
-Each bullet follows: **Strong action verb + what you did + measurable result (+ scope or method if it adds credibility)**.
+### 3. Find the evidence
 
-- Start with a past-tense verb for past roles, present tense for the current role.
-- Quantify: %, $, time saved, volume, team or budget size, rank, speed, error reduction, number of users or customers.
-- If a result is not quantified in the inventory, write the strongest honest version (scope, frequency, what it replaced) and ask the user for the number. Do not guess it.
-- Skills tier method: put the most relevant bullets first in each role, and cut bullets that do not support a requirement for this job.
-- Use posting keywords where they are true for the candidate.
-- Limit: 3–6 bullets per role, one or two lines each.
+For each mapped tag, collect agreed bullets that carry it, either on the bullet or on its story (`export` lists both). Record, per requirement: bullet ids, or "no agreed evidence".
 
-Weak → strong example:
-- Weak: "Responsible for managing social media accounts."
-- Strong: "Grew Instagram followers 62% in 9 months (4.1k → 6.6k) by launching a weekly video series, which drove a 17% increase in product-page visits."
+Also check `pending`: if unagreed nodes carry a mapped tag, note their ids in the report. Do not look inside them.
 
-### Step 6 — Skills section
-List the skills the posting asks for that the candidate actually has, grouped (tools, methods, languages). Keep it scannable; no skill bars or ratings.
+### 4. Choose the format
 
-### Step 7 — Education, certifications, other
-Short. Include only what supports the target role.
+Pick one, with a one-line reason, following the course:
+- **Chronological** (default): steady progression in one field. Roles newest first, each with its selected bullets.
+- **Functional**: career change, gaps, or competencies stronger than titles. Selected bullets grouped under competency headings, then a short list of roles with dates.
+- **Combination**: linear career with strong accomplishments. Accomplishments by competency first, then roles.
+- **Direct competency**: competency headings with bullets, then roles.
 
-### Step 8 — Review pass (required before saving)
-Check every item:
-- [ ] Every number appears in the inventory or was supplied by the user this session.
-- [ ] Every requirement marked "evidenced" has a bullet.
-- [ ] Each bullet starts with an action verb, has a result, and is one to two lines.
-- [ ] No first-person pronouns, no "responsible for", no filler ("hard-working", "team player").
-- [ ] Keywords from the posting appear where true.
-- [ ] Fits the candidate's page limit (default one page for under 10 years experience, two at most otherwise).
-- [ ] Dates, titles, employer names match the inventory exactly.
-- [ ] Single column, standard headings, ATS-safe.
+Every format is only an arrangement of the same agreed bullets.
 
-## Output
+### 5. Select the bullets
 
-Save to `resumes/<company>-<role>.md` with this layout:
+Choose by relevance, not by completeness:
+- A bullet is worth including for each critical requirement it evidences. Prefer bullets that evidence several, then ones with `metrics`.
+- If a story's primary bullet is chosen, include its secondary and tertiary bullets when they also fit the posting (the course's skills tier method).
+- Prefer recent roles, but a relevant older role beats an irrelevant recent one.
+- Three to six bullets per role; one page under ten years' experience, two at most.
+- Order bullets within a role by the importance of the requirement they evidence.
+- Omit roles with nothing relevant (the course allows this). Education, volunteer and other roles are included when they support the posting.
+
+### 6. Write the file
+
+Layout, ATS-safe: single column, standard headings, no tables or graphics.
 
 ```
-# <Full name>
-<city> · <email> · <phone> · <LinkedIn> · <portfolio>
+# <person.name>
+<person.location> · <person.email> · <person.phone> · <person.links, separated by " · ">
 
 ## Summary
-...
+<person.summary, exactly as exported; omit this heading if it is empty>
+
+## Core competencies
+<competency and skill names from the tags of the selected bullets, separated by " · ">
 
 ## Experience
-### <Title> — <Employer>, <City> (<start> – <end>)
-- bullet
-...
+### <role.title>, <role.org> (<role.start> – <role.end>)
+- <bullet text, exactly>
+- <bullet text, exactly>
 
-## Skills
-...
-
-## Education & certifications
-...
+## Education and other
+### <role.title>, <role.org> (<role.start> – <role.end>)
+- <bullet text, exactly, if any are selected>
 ```
 
-Then append a short **Fit report** at the bottom as an HTML comment (`<!-- ... -->`), listing: requirements evidenced, requirements not evidenced (and what the user should confirm), format chosen and why, and any numbers still needed.
+Rules for the file:
+- Role headings use the stored fields as they are; render `present` as written. Omit empty parts (no phone, no links) without a placeholder.
+- The competency line uses the names under `tags` in the export, for the tags the selected bullets carry and the posting asks for. It is a keyword line, not a sentence.
+- Functional, combination and direct competency formats use competency names as `###` headings, with the same bullets underneath.
+- No prose sentences about the candidate anywhere. No personal data beyond the person node. Never add salary, age, photo, reasons for leaving or ratings.
 
-Finish by telling the user the file path, the three strongest changes you made, and the open questions (missing numbers, unclear requirements). Ask one question at most.
+### 7. Verify
 
-## Guardrails
+Run `node graph/scripts/kg.mjs verify resumes/<slug>.md --posting jobs/<slug>.md`. It must exit 0. If it reports a problem, fix the document, not the graph, and run it again. Do not finish with a failing check.
 
-- Truthfulness over polish. If the candidate asks you to add something the inventory does not support, ask for evidence first.
-- Do not include personal data the candidate did not provide (no date of birth, photo, marital status, or home address unless they ask).
-- Do not claim certifications or degrees that are not in `profile/candidate.md`.
+### 8. Fit report
+
+Append, as an HTML comment at the end of the file (lines inside a comment are not checked):
+
+```
+<!-- fit report
+Target: <title>
+Format: <chosen> because <reason>
+Requirement -> tags -> bullets:
+  <requirement> | <tag ids> | <bullet ids or "no agreed evidence">
+Unmapped requirements: <list or none>
+Bullets omitted although relevant: <ids and why, for example page limit>
+Pending (not agreed) nodes that match: <ids or none>
+-->
+```
+
+## Final message
+
+State the file path and the result of `verify`. Then list, plainly: requirements with no agreed evidence; unmapped requirements; pending nodes that match. Do not suggest what to do about them.
