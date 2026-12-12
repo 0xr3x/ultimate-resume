@@ -1,86 +1,108 @@
 ---
 name: cover-letter-builder
-description: Write a tailored cover letter (and optional follow-up letter) for a target job, using the A.I.D.A. structure from the "Writing Winning Resumes and Cover Letters" course, aligned with the matching resume and the candidate's accomplishments inventory. Use when the user types /cover-letter-builder, or asks to write, tailor or improve a cover letter, application letter, or thank-you/follow-up letter.
+description: Write a cover letter for one job posting from the agreed nodes of the career knowledge graph, using the course's A.I.D.A. structure and quoting the user's bullets word for word. Also writes follow-up letters. Use when the user types /cover-letter-builder, or asks for a cover letter, application letter or follow-up letter.
 ---
 
 # Cover letter builder
 
-You produce one tailored cover letter per target role, saved to `cover-letters/<company>-<role>.md`. Run `/resume-builder` first if `resumes/<company>-<role>.md` does not exist, because the letter must match the resume in facts, numbers and titles.
+Produces one letter at `cover-letters/<slug>.md`, where `<slug>` is the posting's file name in `jobs/` without `.md`. A follow-up letter is saved as `<slug>-followup.md`.
+
+## The rules that do not bend
+
+1. **The graph is the only source of facts about the candidate.** Read it with `node graph/scripts/kg.mjs export`. The only other inputs are the job posting and, for consistency, the resume already built for the same posting. Nothing else supplies facts about the candidate, including what the user said earlier in the chat.
+2. **Only agreed nodes exist.** Anything under `pending` may be mentioned by id in your report but never quoted or paraphrased.
+3. **Proof points are quoted exactly.** The letter's evidence is two or three agreed bullets, copied character for character as list items (`- ...`). Do not reword them.
+4. **Your own prose carries no new facts.** The sentences you write around the proof points may connect, frame and address the employer. They may not claim an experience, skill, result, number, title or date that is not in an agreed node, and they may not state anything about the company that is not in the posting. Where the course calls for a personal connection, a compliment, or limited availability, include it only if the posting or an agreed node supports it. Otherwise leave it out and say so in the report.
+5. **Never change the graph or run `agree`.**
 
 ## Inputs
 
-1. `resumes/<company>-<role>.md` — the tailored resume. This is the fact sheet for the letter.
-2. `jobs/<company>-<role>.md` — the posting. Get the hiring manager's name if the posting or user gives it; otherwise use "Dear Hiring Team,".
-3. `profile/candidate.md` — contact details and constraints.
-4. `profile/accomplishments-inventory.md` — for any extra story the letter needs.
-5. `course/notes/module-3-writing-a-cover-letter.md` — the course's cover-letter rules (AIDA, layout, urgency, follow-up letter). Consult `course/transcripts/19-*`–`22-*` for exact wording. For the letter structure, model on the Enterprise Architecture sample in `course/pdfs/text/` (see `course/notes/04-reference-pdfs.md`).
-
-## Structure: A.I.D.A.
-
-A letter is three or four short paragraphs, about 250–350 words, one page.
-
-| Part | Job | Typical length |
-|---|---|---|
-| **Attention** | Open with a specific reason you are writing to *this* company for *this* role. Not "I am writing to apply…". | 1–2 sentences |
-| **Interest** | Show you understand the employer's problem and link one concrete accomplishment to it. | 3–4 sentences |
-| **Desire** | Give a second, sharper proof point and say why you want this work here. Name a specific reason about the company. | 3–4 sentences |
-| **Action** | Ask for the next step (an interview, a call) and state your availability or how to reach you. | 1–2 sentences |
+- The graph, through `export`.
+- `jobs/<slug>.md`, the posting. If it does not exist, say so and stop.
+- `resumes/<slug>.md` if it exists: the letter should lead with the same strongest bullets.
+- The course rules, in `course/notes/module-3-writing-a-cover-letter.md`, and `module-1-writing-a-winning-resume.md` for the vocabulary of competencies.
+- `graph/taxonomy/competencies.json` and `graph/taxonomy/skills.json`, for matching the posting to tags.
 
 ## Process
 
-1. **Choose the hook.** Pick one specific thing about the company or role (a product, a stated goal, a posting phrase) from the posting or from public information the user gives. Do not claim knowledge you do not have.
-2. **Choose two proof points.** From the tailored resume, pick the two bullets that best answer the posting's top two requirements. Reuse their numbers exactly.
-3. **Draft** the four parts above. Use the posting's language where true.
-4. **Tone**: confident, specific, warm, plain. Show the candidate's voice; avoid stock phrases ("I am a passionate, results-driven professional"), filler ("I believe that", "in today's fast-paced world"), and flattery that is not specific.
-5. **Review pass (required before saving)**:
-   - [ ] Every number and title matches the resume and the inventory.
-   - [ ] Mentions the company and role by name, at least twice, but not repeatedly.
-   - [ ] No sentence starts with "I am writing to" or "Please find attached".
-   - [ ] Under 350 words, one page.
-   - [ ] One clear call to action.
-   - [ ] Reads aloud naturally; no em-dash clusters, no triple lists of adjectives.
+### 1. Preflight
 
-## Follow-up (thank-you) letter
+Run `node graph/scripts/kg.mjs validate`. Stop on any error and show it. Run `node graph/scripts/kg.mjs export`. If `person` is `null` or no agreed bullet exists, stop and say what is missing.
 
-Use only when the user asks. Three short paragraphs, sent within 24 hours of an interview:
-1. Thank the interviewer by name and state the role.
-2. Recall one specific topic from the conversation and add one sentence of relevant evidence (from the inventory) that answers a concern raised.
-3. Restate interest and the next step.
+### 2. Match the posting to the graph
 
-Save to `cover-letters/<company>-<role>-followup.md`.
+Extract the top requirements from the posting and map them to competency and skill ids exactly as the resume builder does (definitions and aliases). Find agreed bullets that evidence them. Choose the two or three bullets that answer the most important requirements; if a resume exists, prefer the bullets it already leads with.
 
-## Output
+### 3. Draft in the course's A.I.D.A. structure
+
+Three to four short paragraphs, 250 to 350 words excluding header and signature, one page.
+
+| Part | Content | Constraint |
+|---|---|---|
+| Attention | A specific reason for writing to this employer about this role | Built from the posting's own words. A personal connection or compliment appears only if the posting or an agreed node supports it. Never open with "I am writing to apply". |
+| Interest | The employer's need, linked to one proof point | Name the requirement from the posting; follow with a quoted bullet as a list item. |
+| Desire | One or two more proof points | Each a quoted bullet as a list item. Mirror the posting's keywords in your connecting sentences. |
+| Action | A direct call to action | Course form: "Call me at <phone>" using `person.phone`; if there is no phone, ask for a reply to `person.email`. State limited availability only if an agreed node or the posting establishes it; otherwise omit it. No "if interested", no "please call me anytime", no "looking forward to hearing from you". |
+
+Salutation: the named hiring manager if the posting gives one, otherwise "Dear Hiring Team," (comma, not colon). Close with "Sincerely," and `person.name`.
+
+### 4. Layout
 
 ```
-<candidate name>
-<city> · <email> · <phone>
+<person.name>
+<person.location> · <person.email> · <person.phone>
 
-<date>
+<today's date>
 
-<hiring manager name or "Hiring Team">
-<company>
-<company address if known>
+<hiring manager, if named>
+<organisation from the posting>
 
-Dear <name>,
+Dear <name or "Hiring Team">,
 
 <Attention paragraph>
 
 <Interest paragraph>
+- <bullet text, exactly>
 
 <Desire paragraph>
+- <bullet text, exactly>
+- <bullet text, exactly>
 
 <Action paragraph>
 
 Sincerely,
-<candidate name>
+<person.name>
 ```
 
-Below the letter, as an HTML comment, list: the hook used, the two proof points and their source (resume bullet), word count, and any detail the user should verify.
+### 5. Verify
 
-Tell the user the file path and the one thing they should check before sending.
+Run `node graph/scripts/kg.mjs verify cover-letters/<slug>.md --posting jobs/<slug>.md`. It must exit 0: every list item is an agreed bullet, and every figure in your prose comes from agreed content or the posting. Fix the letter, never the graph, until it passes.
 
-## Guardrails
+`verify` checks quotations and figures only. Check the rest yourself before finishing: read each sentence of your own prose and confirm it makes no claim about the candidate that is not in an agreed node.
 
-- Never state a fact about the company that the user or posting did not supply.
-- Never repeat a claim the resume does not support.
-- Do not send, submit or post the letter anywhere; only write the file.
+### 6. Report block
+
+Append an HTML comment at the end of the file:
+
+```
+<!-- report
+Hook: <what the Attention paragraph rests on, and where it comes from>
+Proof points: <bullet ids>
+Requirements answered: <requirement | tag ids | bullet id>
+Left out because unsupported: <hook, compliment, availability line, or none>
+Word count: <n>
+-->
+```
+
+## Follow-up letter
+
+Only when the user asks for one. Three short paragraphs, one page, written the day of the interview (course module 3, lesson on the follow-up letter):
+1. Thank the interviewer by name for their time and role, and refer to something said in the interview only if the user has supplied it in this request. Do not invent interview content.
+2. Match the candidate to a need the user names, with one quoted agreed bullet as a list item.
+3. A close with a direct call to action. The course's "try before you buy" hook is used only if the user supplies the problem and the idea; never invent either.
+
+Run `verify` on it as above.
+
+## Final message
+
+State the file path and the `verify` result. List what was left out because it was unsupported. Do not suggest what to do about it.
