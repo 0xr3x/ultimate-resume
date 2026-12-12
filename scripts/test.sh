@@ -198,6 +198,31 @@ sed 's/Example Institute, 2022-06/Example Institute, 2021-06/' "$WORK/cv2.md" > 
 check "verify rejects an altered credential line" 1 $KG verify "$WORK/cv5.md" --dir "$WORK/n" $TAX
 contains "message names bullet or credential" "agreed bullet or credential"
 
+# A summary written for one resume must be agreed for that resume.
+mksum() { # mksum <out> <summary text>
+  awk -v t="$2" '/^## Summary/{print; print t; skip=1; next} /^## /{skip=0} !skip' "$WORK/cv2.md" > "$1"
+}
+mksum "$WORK/s1.md" "Support analyst who finds out why customers are confused, with scripts that cut call time."
+check "verify rejects a per-resume summary nobody agreed" 1 $KG verify "$WORK/s1.md" --no-prose --dir "$WORK/n" $TAX
+contains "message says the summary is not agreed" "not agreed for this document"
+check "agree-summary records agreement" 0 $KG agree-summary "$WORK/s1.md" --date 2026-12-12
+check "verify accepts a per-resume summary once agreed" 0 $KG verify "$WORK/s1.md" --no-prose --dir "$WORK/n" $TAX
+sed 's/call time\./call time and costs./' "$WORK/s1.md" > "$WORK/s2.md"
+check "verify rejects a summary edited after agreement" 1 $KG verify "$WORK/s2.md" --no-prose --dir "$WORK/n" $TAX
+contains "message says the summary changed" "changed since the user agreed it"
+mksum "$WORK/s3.md" "Support analyst whose scripts cut my team's call time."
+$KG agree-summary "$WORK/s3.md" >/dev/null
+check "verify rejects an agreed summary with a personal pronoun" 1 $KG verify "$WORK/s3.md" --no-prose --dir "$WORK/n" $TAX
+contains "message names the pronoun" "personal pronoun"
+mksum "$WORK/s4.md" "Support analyst whose scripts cut call time by 80% across the whole team."
+$KG agree-summary "$WORK/s4.md" >/dev/null
+check "verify rejects an agreed summary with an invented figure" 1 $KG verify "$WORK/s4.md" --no-prose --dir "$WORK/n" $TAX
+contains "message names the figure" 'figure "80%"'
+echo "Cut call time by 80% for the whole queue." > "$WORK/posting80.md"
+check "verify accepts that figure when the posting has it" 0 $KG verify "$WORK/s4.md" --no-prose --dir "$WORK/n" $TAX --posting "$WORK/posting80.md"
+printf '# Alex Example\n\n## Experience\n' > "$WORK/s5.md"
+check "agree-summary refuses a document with no summary" 1 $KG agree-summary "$WORK/s5.md"
+
 cp -r "$GRAPH/examples/taxonomy" "$WORK/tax"
 check "skill-add adds a skill" 0 $KG skill-add python --name Python --category research --aliases "py, python3" --taxonomy "$WORK/tax"
 if node -e "const d=JSON.parse(require('fs').readFileSync('$WORK/tax/skills.json','utf8')); process.exit(d.skills.some(s=>s.id==='python'&&s.aliases.length===2)?0:1)"; then pass=$((pass + 1)); else fail=$((fail + 1)); echo "FAIL: skills.json lacks the new skill"; fi

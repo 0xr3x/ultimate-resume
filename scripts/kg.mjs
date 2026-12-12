@@ -9,6 +9,7 @@
 //   node scripts/kg.mjs stats
 //   node scripts/kg.mjs export [--out <file>]
 //   node scripts/kg.mjs verify <document.md> [--posting <file>] [--no-prose]
+//   node scripts/kg.mjs agree-summary <document.md>
 //   node scripts/kg.mjs skill-add <id> --name "<Name>" --category <id> [--aliases "a,b"]
 //
 // Options common to all commands:
@@ -517,7 +518,43 @@ function cmdExport(a) {
 //      agreed content or in the --posting file.
 //   4. With --no-prose, such lines are not allowed at all, except the agreed
 //      person summary and lines made only of known names joined by " · ".
+//   5. Text under "## Summary" must be the person summary or a summary the
+//      user agreed for this document (agree-summary), unchanged since. Its
+//      figures must occur in agreed content or the posting, and it may not
+//      use personal pronouns.
 // Headings, short lines and <!-- comments --> are not checked.
+// A summary written for one document is agreed by the user, not stored in the
+// graph. agree-summary records a hash of the "## Summary" section in the
+// document itself; verify accepts that text only while the hash still matches.
+const SUMMARY_MARK = /^\s*<!--\s*summary-agreed\s+(\d{4}-\d{2}-\d{2})\s+([0-9a-f]{64})\s*-->\s*$/;
+const PRONOUN = /\b(?:I|[Mm]e|[Mm]y|[Mm]ine|[Ww]e|[Oo]ur|[Oo]urs)\b/;
+function summaryOf(text) {
+  const out = [];
+  let inSection = false;
+  for (const raw of text.replace(/\r\n/g, '\n').split('\n')) {
+    const t = raw.trim();
+    if (/^#{1,2}\s/.test(t)) { inSection = /^##\s+Summary\s*$/i.test(t); continue; }
+    if (inSection && t && !/^<!--.*-->$/.test(t)) out.push(t);
+  }
+  return out.join('\n');
+}
+const summaryHash = (text) => createHash('sha256').update(summaryOf(text)).digest('hex');
+
+function cmdAgreeSummary(a) {
+  const file = a._[1];
+  if (!file) { console.error('usage: kg.mjs agree-summary <document.md>'); return 2; }
+  const path = resolve(file);
+  const text = readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+  if (!summaryOf(text)) { console.error('error: the document has no text under "## Summary"'); return 1; }
+  const lines = text.split('\n').filter((l) => !SUMMARY_MARK.test(l));
+  const at = lines.findIndex((l) => /^##\s+Summary\s*$/i.test(l.trim()));
+  const date = typeof a.date === 'string' ? a.date : new Date().toISOString().slice(0, 10);
+  lines.splice(at + 1, 0, `<!-- summary-agreed ${date} ${summaryHash(lines.join('\n'))} -->`);
+  writeFileSync(path, lines.join('\n'));
+  console.log(`summary in ${file} recorded as agreed on ${date}`);
+  return 0;
+}
+
 const FIGURE = /[$€£]?\d[\d,.]*%?/g;
 const figures = (s) => new Set((s.match(FIGURE) || []).map((t) => t.replace(/[.,]+$/, '')));
 
@@ -547,7 +584,12 @@ function cmdVerify(a) {
 
   const problems = [];
   let inComment = false;
-  readFileSync(resolve(file), 'utf8').replace(/\r\n/g, '\n').split('\n').forEach((raw, i) => {
+  let section = '';
+  const doc = readFileSync(resolve(file), 'utf8').replace(/\r\n/g, '\n');
+  const mark = doc.split('\n').map((l) => l.match(SUMMARY_MARK)).find(Boolean);
+  const docSummaryAgreed = Boolean(mark) && mark[2] === summaryHash(doc.split('\n').filter((l) => !SUMMARY_MARK.test(l)).join('\n'));
+  if (mark && !docSummaryAgreed) problems.push('the summary has changed since the user agreed it; it must be agreed again');
+  doc.split('\n').forEach((raw, i) => {
     let line = raw;
     if (inComment) {
       const end = line.indexOf('-->');
@@ -562,7 +604,16 @@ function cmdVerify(a) {
       line = line.slice(0, s) + line.slice(e + 3);
     }
     const t = line.trim();
-    if (!t || t.startsWith('#')) return;
+    if (!t) return;
+    if (t.startsWith('#')) { if (/^#{1,2}\s/.test(t)) section = /^##\s+Summary\s*$/i.test(t) ? 'summary' : ''; return; }
+    if (section === 'summary' && !summaryLines.has(t)) {
+      if (!docSummaryAgreed) problems.push(`line ${i + 1}: summary text is not agreed for this document: "${t.slice(0, 90)}"`);
+      else {
+        if (PRONOUN.test(t)) problems.push(`line ${i + 1}: the summary uses a personal pronoun: "${t.slice(0, 90)}"`);
+        for (const fig of figures(t)) if (!allowed.has(fig)) problems.push(`line ${i + 1}: figure "${fig}" in the summary is not in any agreed node or the posting`);
+      }
+      return;
+    }
     if (t.startsWith('- ')) {
       const text = t.slice(2);
       if (!bullets.has(text) && !credentialLines.has(text)) problems.push(`line ${i + 1}: list item is not the exact text of an agreed bullet or credential: "${text.slice(0, 90)}"`);
@@ -620,6 +671,7 @@ const COMMANDS = {
   'skill-add': cmdSkillAdd,
   export: cmdExport,
   verify: cmdVerify,
+  'agree-summary': cmdAgreeSummary,
   validate: (x) => { const c = setup(x); report(c); return c.errors.length ? 1 : 0; },
   agree: cmdAgree,
   build: cmdBuild,
@@ -627,7 +679,7 @@ const COMMANDS = {
   stats: cmdStats,
 };
 if (!COMMANDS[cmd]) {
-  console.error('usage: kg.mjs <validate|agree|build|query|stats|export|verify|skill-add> [options]');
+  console.error('usage: kg.mjs <validate|agree|build|query|stats|export|verify|agree-summary|skill-add> [options]');
   process.exit(2);
 }
 process.exit(COMMANDS[cmd](a));

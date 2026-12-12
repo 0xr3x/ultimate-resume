@@ -19,7 +19,7 @@ role ◄── story ◄── bullet
 
 | Node | What it is | Lives in |
 |---|---|---|
-| person | You: name, contact details, optional summary (exactly one) | `nodes/person/` |
+| person | You: name, contact details, optional default summary (exactly one) | `nodes/person/` |
 | statement | One sentence of yours a document may use as its own line: availability, a connection, motivation | `nodes/statements/` |
 | credential | A certification, licence, award, publication or language | `nodes/credentials/` |
 | role | A job, volunteer post, degree, project or other period | `nodes/roles/` |
@@ -93,7 +93,13 @@ Prints JSON of everything a document may use: the agreed person, agreed roles wi
 node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs verify <document.md> [--posting <file>] [--no-prose]
 ```
 
-Checks a finished document: every list item must be the exact text of an agreed bullet or the line of an agreed credential, a line equal to a live agreed statement is accepted, and every figure in prose must come from agreed content or the posting. `--no-prose` additionally rejects any other prose, which is how resumes are checked.
+Checks a finished document: every list item must be the exact text of an agreed bullet or the line of an agreed credential, a line equal to a live agreed statement is accepted, and every figure in prose must come from agreed content or the posting. `--no-prose` additionally rejects any other prose, which is how resumes are checked. A summary under `## Summary` passes only if it is the agreed person summary or one agreed for that document with `agree-summary`.
+
+```bash
+node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs agree-summary <document.md>
+```
+
+Records your agreement to the text under `## Summary` in one generated document, as a hash in a comment in that file. The `cv` skill drafts a summary for each posting and runs this only after you have said yes to the exact text. It does not touch the graph.
 
 ```bash
 node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs skill-add <id> --name "<Name>" --category <category-id> [--aliases "a,b"]

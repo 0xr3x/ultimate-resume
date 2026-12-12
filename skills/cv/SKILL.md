@@ -12,8 +12,8 @@ Produces one tailored resume at `resumes/<slug>.md`, where `<slug>` is the posti
 1. **The graph is the only source of facts about the candidate.** Read it with `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs export`, and nothing else: not memory of earlier chats, not other files in the repo, not the user's phrasing in this chat. The only other input is the job posting, which defines the target and carries no facts about the candidate.
 2. **Only agreed nodes exist.** `export` returns agreed nodes with their content. Anything not agreed appears only as an id and tags under `pending`. You may report that such nodes exist; you may never quote, paraphrase or use them.
 3. **Quote bullets exactly.** A bullet's `text` goes into the document character for character. Do not shorten, reword, merge, split, correct, reorder words, change tense or add a result. If a bullet reads badly, use it as written or leave it out, and say so in the fit report.
-4. **Write nothing about the candidate in your own voice.** No summary unless `person.summary` exists, and then verbatim. No invented skills, scope, titles, dates or figures. The "Core competencies" line is built from tag names, not prose.
-5. **Never change the graph.** Do not edit nodes and do not run `agree`. Agreement is the user's decision. If the document cannot be built from agreed material, say what is missing.
+4. **Write nothing about the candidate in your own voice, except a summary the user agrees.** The only prose you may write is the summary for this resume (step 6), and it goes into the file only after the user has read it and said yes. No invented skills, scope, titles, dates or figures anywhere. The "Core competencies" line is built from tag names, not prose.
+5. **Never change the graph.** Do not edit nodes and do not run `agree`. Agreement is the user's decision. The one command you may run to record agreement is `agree-summary`, on this resume only, and only after an explicit yes to the exact summary text. If the document cannot be built from agreed material, say what is missing.
 
 ## Inputs
 
@@ -64,7 +64,16 @@ Choose by relevance, not by completeness:
 - Order bullets within a role by the importance of the requirement they evidence.
 - Omit roles with nothing relevant (the method allows this). Education, volunteer and other roles are included when they support the posting.
 
-### 6. Write the file
+### 6. Draft the summary and get it agreed
+
+The summary is written for this posting, so it is the one place where you write words about the candidate. It stays under the user's control.
+
+1. Draft two or three sentences, using only what the agreed nodes support: the posting's target title, the competencies and skills you mapped in steps 2 and 3, and facts and figures that appear in the selected bullets, roles and credentials. Use the posting's own keywords where they are true. No personal pronouns, no "I am" or "I bring", no adjectives about character ("dedicated", "passionate"), no figure that is not in an agreed node or the posting.
+2. Show the user the draft, and under it list which agreed node supports each claim (bullet, role or tag ids). If `person.summary` exists, show it as an alternative and say it is already agreed and can be used as it is.
+3. Ask which they want: the draft as written, their own wording, the stored summary, or no summary. Accept their own wording exactly as they give it. Wait for the answer. If they change the wording, show the new text and ask again.
+4. Only on an explicit yes to the exact text: put it under `## Summary` in the file and, after the file is written, run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs agree-summary resumes/<slug>.md`. A stored `person.summary` needs no `agree-summary`; it is quoted verbatim. If they want no summary, omit the heading.
+
+### 7. Write the file
 
 Layout, ATS-safe: single column, standard headings, no tables or graphics.
 
@@ -73,7 +82,7 @@ Layout, ATS-safe: single column, standard headings, no tables or graphics.
 <person.location> · <person.email> · <person.phone> · <person.links, separated by " · ">
 
 ## Summary
-<person.summary, exactly as exported; omit this heading if it is empty>
+<the summary the user agreed in step 6, or person.summary exactly as exported; omit this heading if there is none>
 
 ## Core competencies
 <competency and skill names from the tags of the selected bullets, separated by " · ">
@@ -99,11 +108,11 @@ Rules for the file:
 - Statements are not used in a resume.
 - No prose sentences about the candidate anywhere. No personal data beyond the person node. Never add salary, age, photo, reasons for leaving or ratings.
 
-### 7. Verify
+### 8. Verify
 
-Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs verify resumes/<slug>.md --posting jobs/<slug>.md --no-prose`. It must exit 0. With `--no-prose` the check also rejects any sentence you wrote yourself, so a resume that passes has only agreed wording, the person's summary, and name lists. If it reports a problem, fix the document, not the graph, and run it again. Do not finish with a failing check.
+Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs verify resumes/<slug>.md --posting jobs/<slug>.md --no-prose`. It must exit 0. With `--no-prose` the check also rejects any sentence you wrote yourself, so a resume that passes has only agreed wording, a summary that is either the person's or one the user agreed for this resume (unchanged since, with no pronouns and no figure from nowhere), and name lists. If you change the summary after it was agreed, the check fails until the user agrees it again. If it reports a problem, fix the document, not the graph, and run it again. Do not finish with a failing check.
 
-### 8. Fit report
+### 9. Fit report
 
 Append, as an HTML comment at the end of the file (lines inside a comment are not checked):
 
@@ -116,6 +125,7 @@ Requirement -> tags -> bullets:
 Unmapped requirements: <list or none>
 Bullets omitted although relevant: <ids and why, for example page limit>
 Pending (not agreed) nodes that match: <ids or none>
+Summary: <agreed draft | user's own wording | person summary | none>, supported by <node ids>
 -->
 ```
 
@@ -124,7 +134,7 @@ Pending (not agreed) nodes that match: <ids or none>
 Check the document against these points before you report it:
 
 - Role match: the job title from the posting appears near the top.
-- The summary uses the posting's keywords where they are true, and contains no personal pronouns.
+- The summary was agreed by the user for this resume, uses the posting's keywords where they are true, and contains no personal pronouns.
 - Every bullet starts with its strong action verb, is specific, quantifies the result where the evidence allows, and states the benefit to the organisation.
 - Each competency the posting lists in the top tier has at least one bullet of evidence, or is recorded as unmapped.
 - No personal data, photograph, graphics, salary or reasons for leaving appear.
@@ -133,4 +143,4 @@ Check the document against these points before you report it:
 
 ## Final message
 
-State the file path and the result of `verify`. Then list, plainly: requirements with no agreed evidence; unmapped requirements; pending nodes that match. Do not suggest what to do about them.
+State the file path, the result of `verify`, and which summary was used. Then list, plainly: requirements with no agreed evidence; unmapped requirements; pending nodes that match. Do not suggest what to do about them.

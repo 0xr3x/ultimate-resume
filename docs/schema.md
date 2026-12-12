@@ -43,7 +43,7 @@ Exactly one per graph. It holds the details that head a document.
 | `location` | no | city or region only |
 | `links` | no | `["site or profile URL", ...]` |
 
-Body: an optional `## Summary` section in your own words. If it is agreed, a generated document may use it exactly as written; nothing else writes a summary for you.
+Body: an optional `## Summary` section in your own words. If it is agreed, a generated document may use it exactly as written. It is a fixed default; a resume can instead carry a summary written for its posting, which you agree for that resume only (see below).
 
 ## statement
 
@@ -150,7 +150,8 @@ Documents are produced from `kg.mjs export`, which returns only agreed nodes wit
 - Every list item (`- ...`) must equal the `text` of an agreed bullet, or the `line` of an agreed credential, character for character.
 - A line that equals the `text` of an agreed statement (not past its `valid_until`) is accepted as it is.
 - Every figure (numbers, percentages, amounts) in a prose line of eight or more words must occur in agreed content or in the job posting passed with `--posting`.
-- With `--no-prose`, prose lines of eight or more words are errors, except the agreed person summary and lines made only of known names joined by " · " (the contact line and the competency line). Resumes use this.
+- With `--no-prose`, prose lines of eight or more words are errors, except the agreed person summary, a summary agreed for the document, and lines made only of known names joined by " · " (the contact line and the competency line). Resumes use this.
+- Text under `## Summary` must be the agreed person summary, or a summary you agreed for that document with `agree-summary`. The tool stores a hash of the section in a `<!-- summary-agreed ... -->` comment; if the text changes afterwards, `verify` fails until you agree again. An agreed summary may not use personal pronouns, and its figures must occur in agreed content or the posting.
 - Headings, short lines and `<!-- comments -->` are not checked.
 
 Without `--no-prose`, verification does not judge prose for truth. It guarantees that quoted wording is yours and that no figure was introduced from nowhere.

@@ -81,7 +81,7 @@ Run `validate` and `stats`, and list nodes by type and status (read the files). 
 ### Record the person
 **Why:** this node heads every document: name and contact details, and optionally a summary line.
 **Ask for:** name and email (required), then phone, location, links, and, if wanted, a summary in the user's own words (stored as `## Summary`). One person node only.
-**Good answer:** location as a city or region only (no street address). Links are the profiles or sites you want an employer to see. A summary is optional: one to three sentences saying what you do, what you are good at and what work you want, written as you would say it. If you agree it, a CV may print it exactly; nothing else writes a summary for you, so leaving it empty means the CV has none.
+**Good answer:** location as a city or region only (no street address). Links are the profiles or sites you want an employer to see. A summary here is optional and is only a default: one to three sentences saying what you do, what you are good at and what work you want, written as you would say it. If you agree it, a CV may print it exactly. Each CV can instead get a summary written for its posting, which the `cv` skill drafts from your agreed bullets and shows you to agree; so leaving this empty is fine.
 **Example summary (fictional):** "Support analyst who finds out why customers are confused and fixes the cause."
 
 ### Record a role
