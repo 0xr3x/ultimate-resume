@@ -255,7 +255,7 @@ function validate(nodes, tax, errors, warnings) {
       for (const m of f.metrics || []) if (f.text && !f.text.includes(m)) err(`metric "${m}" does not appear in text`);
       if (f.text && f.text.length > 260) warn(`text is ${f.text.length} characters; shorter bullets scan better`);
       if (f.text && /\b(I|my|me|we|our)\b/.test(f.text)) warn('text contains a personal pronoun');
-      if (f.text && /\b(responsible for|various|numerous|approximately)\b/i.test(f.text)) warn('text contains a weak phrase the course advises dropping');
+      if (f.text && /\b(responsible for|various|numerous|approximately)\b/i.test(f.text)) warn('text contains a weak phrase the method advises dropping');
     }
 
     if (f.status === 'agreed') {

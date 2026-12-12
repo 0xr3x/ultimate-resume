@@ -1,11 +1,11 @@
 ---
 name: load-data
-description: Build and maintain the career knowledge graph from what the user tells you, one step at a time, in the user's own words, using the method from the resume-writing course. Records people, roles, stories, bullets, credentials and statements, tags them against the competency and skill vocabulary, and records the user's agreement. Use when the user types /ultimate-resume:load-data, or asks to add, review, tag, revise or agree to anything in the graph.
+description: Build and maintain the career knowledge graph from what the user tells you, one step at a time, in the user's own words, using the resume-writing method. Records people, roles, stories, bullets, credentials and statements, tags them against the competency and skill vocabulary, and records the user's agreement. Use when the user types /ultimate-resume:load-data, or asks to add, review, tag, revise or agree to anything in the graph.
 ---
 
 # Graph builder
 
-Turns what the user tells you into nodes in `graph/nodes/`, tagged, and agreed by the user. The method is the course's, mapped in `course/notes/05-knowledge-graph-method.md`. The model and every field are in `graph/README.md` and `graph/schema.md`; starting files are in `graph/templates/`.
+Turns what the user tells you into nodes in `graph/nodes/`, tagged, and agreed by the user. The method is the method's, mapped in `method/notes/05-knowledge-graph-method.md`. The model and every field are in `graph/README.md` and `graph/schema.md`; starting files are in `graph/templates/`.
 
 ## How you conduct yourself
 
@@ -48,7 +48,7 @@ Ask for name and email (required), then phone, location, links, and, if wanted, 
 One role per step. Ask for: kind (job, volunteer, education, project, other), title, organisation, start and end (`YYYY-MM`, or `present`), location. Then ask for a description of the role in the user's own words and store it as the body.
 
 ### Record a story
-One story per step, attached to a role. Draw it out with the course's 20 Questions, asking one question at a time and following what the user says. Useful questions, from the course worksheet:
+One story per step, attached to a role. Draw it out with the method's 20 Questions, asking one question at a time and following what the user says. Useful questions, from the 20 Questions list:
 - Which work gave you the most satisfaction? What problem did you solve, or what did you build?
 - What was the situation, and what were you asked or aiming to do?
 - What did you do, step by step?
@@ -59,11 +59,11 @@ One story per step, attached to a role. Draw it out with the course's 20 Questio
 Store the answers as `## Situation`, `## Task`, `## Action`, `## Result`, and `## Evidence` where one exists, in the user's words. A story needs Situation, Action and Result before it can be agreed.
 
 ### Write bullets from a story
-A bullet is one accomplishment statement, and it follows the course formula: action verb, object, context, result. Rules:
+A bullet is one accomplishment statement, and it follows the method formula: action verb, object, context, result. Rules:
 - Build it from the user's own words in the story. Show the user their words and the bullet side by side and ask them for the final wording. If the user writes it, `origin: user`.
 - `verb` is the first word; `text` must start with it. `metrics` lists the figures quoted in `text`, each exactly as written there.
 - Use no figure the user did not give.
-- One story can have several bullets, one per competency it evidences. Use `tier` (`primary`, `secondary`, `tertiary`) for a set drawn from one story, as in the course's skills tier method.
+- One story can have several bullets, one per competency it evidences. Use `tier` (`primary`, `secondary`, `tertiary`) for a set drawn from one story, as in the method's skills tier method.
 - `signature: yes` only if the user says the story or bullet is among their strongest.
 
 ### Tag

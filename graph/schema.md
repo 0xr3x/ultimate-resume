@@ -141,7 +141,7 @@ Errors (the tool exits non-zero):
 - There is at most one person node, and its email is well formed.
 - A statement has no body and a valid kind; `valid_until` and credential `date` are well formed; `signature` is `yes` or `no`.
 
-Warnings (reported, not blocking): bullet text over 260 characters; personal pronouns or weak phrases the course advises against ("responsible for", "various", "numerous", "approximately"); roles without stories; stories without bullets.
+Warnings (reported, not blocking): bullet text over 260 characters; personal pronouns or weak phrases the method advises against ("responsible for", "various", "numerous", "approximately"); roles without stories; stories without bullets.
 
 ## What generated documents may use
 

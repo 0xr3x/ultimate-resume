@@ -19,7 +19,7 @@ Produces one tailored resume at `resumes/<slug>.md`, where `<slug>` is the posti
 
 - The graph, through `export`.
 - `jobs/<slug>.md`, the posting. If it does not exist, say so and stop; do not guess a posting.
-- The course rules, in `course/notes/`: `module-1-writing-a-winning-resume.md` (what a strong resume does and what to leave off), `module-2-choosing-a-resume-format.md` (format) and `05-knowledge-graph-method.md` (how formats are views over the graph). Read them before choosing a format.
+- The method rules, in `method/notes/`: `01-resume-content.md` (what a strong resume does and what to leave off), `02-resume-formats.md` (format) and `05-knowledge-graph-method.md` (how formats are views over the graph). Read them before choosing a format.
 - `graph/taxonomy/competencies.json` and `graph/taxonomy/skills.json`, for matching the posting to tags.
 
 ## Process
@@ -33,7 +33,7 @@ Run `node graph/scripts/kg.mjs validate`. If it reports any error, show the erro
 
 ### 2. Read the posting as a hiring manager would
 
-From the posting, list: the target job title; the requirements and responsibilities; the tools and skills named; the behaviours or culture asked for. Rank the competencies that matter most, at most 15 (course: rank and prioritise).
+From the posting, list: the target job title; the requirements and responsibilities; the tools and skills named; the behaviours or culture asked for. Rank the competencies that matter most, at most 15 (rank and prioritise).
 
 Map each to graph tags. For each requirement find the competency whose definition or `aliases` fits (competencies.json) and any skill whose name or `aliases` fits (skills.json). A requirement with no matching tag is recorded as unmapped. Do not force a match.
 
@@ -45,7 +45,7 @@ Also check `pending`: if unagreed nodes carry a mapped tag, note their ids in th
 
 ### 4. Choose the format
 
-Pick one, with a one-line reason, following the course:
+Pick one, with a one-line reason, following the method:
 - **Chronological** (default): steady progression in one field. Roles newest first, each with its selected bullets.
 - **Functional**: career change, gaps, or competencies stronger than titles. Selected bullets grouped under competency headings, then a short list of roles with dates.
 - **Combination**: linear career with strong accomplishments. Accomplishments by competency first, then roles.
@@ -57,12 +57,12 @@ Every format is only an arrangement of the same agreed bullets.
 
 Choose by relevance, not by completeness:
 - A bullet is worth including for each critical requirement it evidences. Prefer bullets that evidence several, then ones with `metrics`.
-- If a story's primary bullet is chosen, include its secondary and tertiary bullets when they also fit the posting (the course's skills tier method).
+- If a story's primary bullet is chosen, include its secondary and tertiary bullets when they also fit the posting (the method's skills tier method).
 - Prefer bullets and stories marked `signature: yes` when they fit the posting; the user has chosen them as their strongest.
 - Prefer recent roles, but a relevant older role beats an irrelevant recent one.
 - Three to six bullets per role; one page under ten years' experience, two at most.
 - Order bullets within a role by the importance of the requirement they evidence.
-- Omit roles with nothing relevant (the course allows this). Education, volunteer and other roles are included when they support the posting.
+- Omit roles with nothing relevant (the method allows this). Education, volunteer and other roles are included when they support the posting.
 
 ### 6. Write the file
 

@@ -1,5 +1,5 @@
 {
-  "source": "31 core competencies from Cripe & Mansfield, The Value-Added Employee (course reading 'List of Core Competencies'). Definitions are short paraphrases; aliases are keyword variants used to match job postings and are free to extend.",
+  "source": "31 core competencies from Cripe & Mansfield, The Value-Added Employee (reading 'List of Core Competencies'). Definitions are short paraphrases; aliases are keyword variants used to match job postings and are free to extend.",
   "clusters": [
     { "id": "leading-others", "name": "Leading Others" },
     { "id": "communication-influencing", "name": "Communication and Influencing" },

@@ -1,16 +1,16 @@
-# Module 3 — Writing a Winning Cover Letter
+# Cover letter
 
 ## Core ideas
 
-- **Treat it as an advertisement, not a summary.** The employer is the customer, you are the product. The letter's purpose is an interview, so it is "an interview-generating letter" (19).
-- **AIDA:** Attention, Interest, Desire, Action. Only about 15% of cover letters follow it (19).
+- **Treat it as an advertisement, not a summary.** The employer is the customer, you are the product. The letter's purpose is an interview, so it is "an interview-generating letter".
+- **AIDA:** Attention, Interest, Desire, Action. Only about 15% of cover letters follow it.
   - Attention: an opening that is specific to this employer and role.
   - Interest: show you understand their need and tie your competencies to it.
   - Desire: make them want you, using the posting's keywords and power verbs.
   - Action: ask for a specific next step (an interview or a call) and make it easy.
 - **One letter per job.** Addressed to one named person; never generic.
 
-## Layout and mechanics (20)
+## Layout and mechanics
 
 - Three to four short paragraphs, white space, bullets for the key strengths. Never one long block.
 - Use the same paper and fonts as the resume.
@@ -21,7 +21,7 @@
 - Close: call to action (see urgency below).
 - Sign off "Sincerely", your name, and sign in blue ink if printed.
 
-## Creating urgency (21)
+## Creating urgency
 
 - Limited availability creates desire. Show you are in demand, without begging or sounding desperate.
 - Use the word **call** before the phone number ("Call me at …").
@@ -29,7 +29,7 @@
 - Best close: a direct call to action plus a limited-availability line, for example: "I am interviewing with other organisations this month and would welcome a conversation before I make decisions." (use only true statements).
 - Urgency works best when the employer has an open position.
 
-## Follow-up letter (22)
+## Follow-up letter
 
 - Send within a day of the interview. Keep it to one page and three paragraphs.
 - Paragraph 1: thank the interviewer by name for their time, mention something you learned, and compliment them or their organisation sincerely.

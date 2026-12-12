@@ -2,7 +2,7 @@
 
 The graph is the master record of everything you have done. It stores your roles, the stories behind your achievements, and the bullets that summarise them, all tagged against a fixed vocabulary of skills and core competencies. Nothing is generated from it unless you have agreed to it.
 
-Field-by-field reference: [schema.md](schema.md). How the course maps onto building the graph: [../course/notes/05-knowledge-graph-method.md](../course/notes/05-knowledge-graph-method.md).
+Field-by-field reference: [schema.md](schema.md). How the method maps onto building the graph: [../method/notes/05-knowledge-graph-method.md](../method/notes/05-knowledge-graph-method.md).
 
 ## Shape
 
@@ -51,9 +51,9 @@ Agreement is your decision, made in conversation. `kg.mjs agree <id>` only recor
 
 Tags are ids from a controlled vocabulary, never free text.
 
-- **Competencies** (`taxonomy/competencies.json`): the 31 core competencies from the course reading, in five clusters (Leading Others, Communication and Influencing, Preventing and Solving Problems, Achieving Results, Self-Management). Each has a definition and `aliases` for matching the wording in job postings.
-- **Skills** (`taxonomy/skills.json`): your own vocabulary of hard skills and tools, in nine categories taken from the course's skill-verb lists. The list starts empty. A skill is added to the file, with your agreement, before a node can use it.
-- A story tags the skills and competencies it shows as a whole. A bullet tags what that one statement evidences. When a story supports several competencies, give each its own bullet (the course's skills tier method; see the `tier` field).
+- **Competencies** (`taxonomy/competencies.json`): the 31 core competencies from Cripe & Mansfield, *The Value-Added Employee*, in five clusters (Leading Others, Communication and Influencing, Preventing and Solving Problems, Achieving Results, Self-Management). Each has a definition and `aliases` for matching the wording in job postings.
+- **Skills** (`taxonomy/skills.json`): your own vocabulary of hard skills and tools, in nine categories taken from the method's skill-verb lists. The list starts empty. A skill is added to the file, with your agreement, before a node can use it.
+- A story tags the skills and competencies it shows as a whole. A bullet tags what that one statement evidences. When a story supports several competencies, give each its own bullet (the method's skills tier method; see the `tier` field).
 
 ## Commands
 

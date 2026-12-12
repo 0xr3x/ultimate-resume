@@ -1,6 +1,6 @@
 # Reference PDFs — what each one is for
 
-The 19 course PDFs are in `course/pdfs/` and their text in `course/pdfs/text/`. Neither is committed (see `.gitignore`). This note says what each file is good for when writing a resume or cover letter.
+The 19 reference PDFs are in `method/pdfs/` and their text in `method/pdfs/text/`. Neither is committed (see `.gitignore`). This note says what each file is good for when writing a resume or cover letter.
 
 ## Writing material
 

@@ -1,5 +1,5 @@
 {
-  "source": "Categories follow the skill groups in the course reading 'Action Verbs to Refer to Skills'. Each category lists verbs that typically start an accomplishment statement in that area. The skills list starts empty: a skill is added here, with the user's agreement, before any node can use its id.",
+  "source": "Categories follow the skill groups in the reading 'Action Verbs to Refer to Skills'. Each category lists verbs that typically start an accomplishment statement in that area. The skills list starts empty: a skill is added here, with the user's agreement, before any node can use its id.",
   "categories": [
     { "id": "management-leadership", "name": "Management and Leadership", "verbs": ["directed", "led", "managed", "coordinated", "delegated", "oversaw", "planned", "organized"] },
     { "id": "communication-people", "name": "Communication and People", "verbs": ["presented", "negotiated", "persuaded", "wrote", "facilitated", "mediated", "consulted", "collaborated"] },
