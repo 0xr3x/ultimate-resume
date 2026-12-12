@@ -1,0 +1,107 @@
+# Career knowledge graph
+
+The graph is the master record of everything you have done. It stores your roles, the stories behind your achievements, and the bullets that summarise them, all tagged against a fixed vocabulary of skills and core competencies. Nothing is generated from it unless you have agreed to it.
+
+Field-by-field reference: [schema.md](schema.md). How the course maps onto building the graph: [../course/notes/05-knowledge-graph-method.md](../course/notes/05-knowledge-graph-method.md).
+
+## Shape
+
+```
+role ◄── story ◄── bullet
+ (during)   (part_of)
+              │  │
+      (uses)  │  │ (evidences)
+              ▼  ▼
+          skill   competency          ← taxonomy/ (controlled vocabulary)
+```
+
+| Node | What it is | Lives in |
+|---|---|---|
+| role | A job, volunteer post, degree, project or other period | `nodes/roles/` |
+| story | One situation → task → action → result, in your own words | `nodes/stories/` |
+| bullet | One accomplishment statement taken from a story | `nodes/bullets/` |
+| skill | A hard skill or tool you use | `taxonomy/skills.json` |
+| competency | One of the 31 core competencies, in five clusters | `taxonomy/competencies.json` |
+
+Each node is one markdown file named `<id>.md`: a small block of frontmatter fields (the structure) and, where it fits, a body (your words). Plain text, readable, and diffable in git. Edges are not stored separately; they come from the reference fields (`role`, `story`, `skills`, `competencies`), so they cannot drift out of sync.
+
+## Words stay yours
+
+- `story` bodies and `bullet` text hold your wording. Claude may propose wording, but a proposal is stored with `origin: proposed` and status `drafted`, and does not count until you accept it.
+- Anything that consumes the graph must use `text` and story sections as written. It may select and order; it may not reword, merge or embellish.
+
+## Status and agreement
+
+Every node has a `status`:
+
+| Status | Meaning |
+|---|---|
+| `captured` | Recorded from what you said. Not yet reviewed. |
+| `drafted` | Tags or wording were proposed and are waiting for you. |
+| `agreed` | You confirmed the text and the tags. This is the only status downstream use may rely on. |
+
+Agreement is your decision, made in conversation. `kg.mjs agree <id>` only records it: it sets `status: agreed`, today's date, and a hash of the content. If the content later changes, the hash no longer matches and `validate` fails until you agree again. Agreement goes top-down: a role, then its stories, then their bullets. An agreed node can never sit under an unagreed parent.
+
+## Tagging
+
+Tags are ids from a controlled vocabulary, never free text.
+
+- **Competencies** (`taxonomy/competencies.json`): the 31 core competencies from the course reading, in five clusters (Leading Others, Communication and Influencing, Preventing and Solving Problems, Achieving Results, Self-Management). Each has a definition and `aliases` for matching the wording in job postings.
+- **Skills** (`taxonomy/skills.json`): your own vocabulary of hard skills and tools, in nine categories taken from the course's skill-verb lists. The list starts empty. A skill is added to the file, with your agreement, before a node can use it.
+- A story tags the skills and competencies it shows as a whole. A bullet tags what that one statement evidences. When a story supports several competencies, give each its own bullet (the course's skills tier method; see the `tier` field).
+
+## Commands
+
+Run from the repository root. Node 20 or newer, no dependencies.
+
+```bash
+node graph/scripts/kg.mjs validate
+```
+
+Checks every node against the schema, taxonomy, references and agreement hashes. Exits non-zero on any error.
+
+```bash
+node graph/scripts/kg.mjs agree <node-id>
+```
+
+Records your agreement for one node (parent must already be agreed).
+
+```bash
+node graph/scripts/kg.mjs query --competency <id> --skill <id> [--all]
+```
+
+Lists matching bullets with their role and story. Agreed only, unless `--all`.
+
+```bash
+node graph/scripts/kg.mjs stats
+```
+
+Counts nodes by status and shows how many agreed bullets evidence each competency.
+
+```bash
+node graph/scripts/kg.mjs build
+```
+
+Writes `graph/build/graph.json` (nodes and edges together; git-ignored). Refuses to build while there are errors.
+
+```bash
+graph/scripts/test.sh
+```
+
+Runs the tool against the fictional graph in `examples/`, including cases that must fail.
+
+All commands accept `--dir <nodes dir>` and `--taxonomy <dir>`; the tests use these to point at `examples/`.
+
+## Layout
+
+```
+graph/
+  README.md        this file
+  schema.md        field reference and validation rules
+  nodes/           your graph: roles/, stories/, bullets/  (empty until populated)
+  taxonomy/        competencies.json, skills.json
+  templates/       role.md, story.md, bullet.md
+  examples/        a fictional, fully agreed graph for tests and reference
+  scripts/         kg.mjs (tool), test.sh
+  build/           generated graph.json (git-ignored)
+```
