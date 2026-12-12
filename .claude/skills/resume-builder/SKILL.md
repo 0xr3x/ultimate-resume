@@ -58,6 +58,7 @@ Every format is only an arrangement of the same agreed bullets.
 Choose by relevance, not by completeness:
 - A bullet is worth including for each critical requirement it evidences. Prefer bullets that evidence several, then ones with `metrics`.
 - If a story's primary bullet is chosen, include its secondary and tertiary bullets when they also fit the posting (the course's skills tier method).
+- Prefer bullets and stories marked `signature: yes` when they fit the posting; the user has chosen them as their strongest.
 - Prefer recent roles, but a relevant older role beats an irrelevant recent one.
 - Three to six bullets per role; one page under ten years' experience, two at most.
 - Order bullets within a role by the importance of the requirement they evidence.
@@ -85,17 +86,22 @@ Layout, ATS-safe: single column, standard headings, no tables or graphics.
 ## Education and other
 ### <role.title>, <role.org> (<role.start> – <role.end>)
 - <bullet text, exactly, if any are selected>
+
+## Credentials
+- <credential.line, exactly as exported>
 ```
 
 Rules for the file:
 - Role headings use the stored fields as they are; render `present` as written. Omit empty parts (no phone, no links) without a placeholder.
 - The competency line uses the names under `tags` in the export, for the tags the selected bullets carry and the posting asks for. It is a keyword line, not a sentence.
 - Functional, combination and direct competency formats use competency names as `###` headings, with the same bullets underneath.
+- Credentials come from `export`'s `credentials`: include those that support the posting (matching tags, or a language or licence the posting asks for), newest first, each as its `line` exactly. Omit the heading when none are included.
+- Statements are not used in a resume.
 - No prose sentences about the candidate anywhere. No personal data beyond the person node. Never add salary, age, photo, reasons for leaving or ratings.
 
 ### 7. Verify
 
-Run `node graph/scripts/kg.mjs verify resumes/<slug>.md --posting jobs/<slug>.md`. It must exit 0. If it reports a problem, fix the document, not the graph, and run it again. Do not finish with a failing check.
+Run `node graph/scripts/kg.mjs verify resumes/<slug>.md --posting jobs/<slug>.md --no-prose`. It must exit 0. With `--no-prose` the check also rejects any sentence you wrote yourself, so a resume that passes has only agreed wording, the person's summary, and name lists. If it reports a problem, fix the document, not the graph, and run it again. Do not finish with a failing check.
 
 ### 8. Fit report
 
