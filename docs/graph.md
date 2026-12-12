@@ -26,7 +26,7 @@ role ◄── story ◄── bullet
 | story | One situation → task → action → result, in your own words | `nodes/stories/` |
 | bullet | One accomplishment statement taken from a story | `nodes/bullets/` |
 | skill | A hard skill or tool you use | `taxonomy/skills.json` |
-| competency | One of the 31 core competencies, in five clusters | `taxonomy/competencies.json` |
+| competency | One of the 37 competencies (31 core, 6 added), in five clusters | `taxonomy/competencies.json` |
 
 Each node is one markdown file named `<id>.md`: a small block of frontmatter fields (the structure) and, where it fits, a body (your words). Plain text, readable, and diffable in git. Edges are not stored separately; they come from the reference fields (`role`, `story`, `skills`, `competencies`), so they cannot drift out of sync.
 
@@ -51,7 +51,7 @@ Agreement is your decision, made in conversation. `kg.mjs agree <id>` only recor
 
 Tags are ids from a controlled vocabulary, never free text.
 
-- **Competencies** (`taxonomy/competencies.json`): the 31 core competencies from Cripe & Mansfield, *The Value-Added Employee*, in five clusters (Leading Others, Communication and Influencing, Preventing and Solving Problems, Achieving Results, Self-Management). Each has a definition and `aliases` for matching the wording in job postings.
+- **Competencies** (`taxonomy/competencies.json`): the 31 core competencies from Cripe & Mansfield, plus six added for resume work, *The Value-Added Employee*, in five clusters (Leading Others, Communication and Influencing, Preventing and Solving Problems, Achieving Results, Self-Management). Each has a definition and `aliases` for matching the wording in job postings.
 - **Skills** (`taxonomy/skills.json`): your own vocabulary of hard skills and tools, in nine categories taken from the method's skill-verb lists. The list starts empty. A skill is added to the file, with your agreement, before a node can use it.
 - A story tags the skills and competencies it shows as a whole. A bullet tags what that one statement evidences. When a story supports several competencies, give each its own bullet (the skills tier method; see the `tier` field).
 

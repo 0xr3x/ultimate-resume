@@ -23,7 +23,7 @@ Then start Claude Code in the folder where you want your data kept. The skills c
 Your graph lives in `graph/` in your working folder. See [docs/graph.md](docs/graph.md) for the model, the agreement rules and the commands, and [docs/schema.md](docs/schema.md) for every field.
 
 - Six node types: `person` (you, one only), `role`, `story` (situation, task, action, result), `bullet` (one accomplishment statement), `credential` (certifications, awards, languages) and `statement` (a sentence of yours about availability, a connection or motivation).
-- Tags come from a controlled vocabulary: the 31 core competencies from the course, and a skills list that is yours.
+- Tags come from a controlled vocabulary: the 31 core competencies from the course plus six added for resumes, and a skills list that is yours.
 - Wording stays yours. A node counts only once you have agreed to its text and tags, and an edit after agreement invalidates it.
 - The skills run the tool, `scripts/kg.mjs`, for you. `scripts/test.sh` tests it against the fictional graph in `examples/`.
 

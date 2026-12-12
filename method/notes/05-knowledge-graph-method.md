@@ -41,7 +41,7 @@ The method formula is action verb + object + context + results produced, with si
 
 ## 6. Competencies are the tag system
 
-The method's central idea is that employers hire against competencies and that you must evidence them. The graph's competency vocabulary is the method's 31 core competencies, in five clusters, with aliases for the phrasing used in job postings. The three matches (role, value, skill) become three kinds of query over the graph: by role, by competency and by skill. Tagging is controlled, so the same competency is never spelled two ways.
+The method's central idea is that employers hire against competencies and that you must evidence them. The graph's competency vocabulary is the method's 31 core competencies plus six added for resume work, in five clusters, with aliases for the phrasing used in job postings. The three matches (role, value, skill) become three kinds of query over the graph: by role, by competency and by skill. Tagging is controlled, so the same competency is never spelled two ways.
 
 The method also tells you to rank the 10 to 15 competencies that matter most for a position. In the graph that is a selection of competency ids, and `stats` shows how many agreed bullets evidence each one, which makes gaps visible.
 

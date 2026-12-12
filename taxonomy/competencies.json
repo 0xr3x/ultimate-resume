@@ -1,47 +1,458 @@
 {
-  "source": "31 core competencies from Cripe & Mansfield, The Value-Added Employee (reading 'List of Core Competencies'). Definitions are short paraphrases; aliases are keyword variants used to match job postings and are free to extend.",
+  "source": "Competency list from Cripe & Mansfield, The Value-Added Employee (31 competencies in five clusters). Definitions and aliases are original wording written for this plugin. Six were added for resume work: negotiating, inclusive-collaboration, resolving-conflict, prioritisation, ownership and continuous-learning. Aliases are keyword variants used to match job postings and are free to extend.",
   "clusters": [
-    { "id": "leading-others", "name": "Leading Others" },
-    { "id": "communication-influencing", "name": "Communication and Influencing" },
-    { "id": "problem-solving", "name": "Preventing and Solving Problems" },
-    { "id": "achieving-results", "name": "Achieving Results" },
-    { "id": "self-management", "name": "Self-Management" }
+    {
+      "id": "leading-others",
+      "name": "Leading Others"
+    },
+    {
+      "id": "communication-influencing",
+      "name": "Communication and Influencing"
+    },
+    {
+      "id": "problem-solving",
+      "name": "Preventing and Solving Problems"
+    },
+    {
+      "id": "achieving-results",
+      "name": "Achieving Results"
+    },
+    {
+      "id": "self-management",
+      "name": "Self-Management"
+    }
   ],
   "competencies": [
-    { "id": "establishing-focus", "name": "Establishing Focus", "cluster": "leading-others", "definition": "Setting goals that support the business mission and making sure the team understands them.", "aliases": ["goal setting", "vision", "alignment", "strategic direction"] },
-    { "id": "providing-motivational-support", "name": "Providing Motivational Support", "cluster": "leading-others", "definition": "Raising other people's commitment to their work through recognition and encouragement.", "aliases": ["motivating", "recognition", "morale", "engagement"] },
-    { "id": "fostering-teamwork", "name": "Fostering Teamwork", "cluster": "leading-others", "definition": "Working well in a team and, as a leader, getting groups to work together.", "aliases": ["team building", "teamwork", "cross-functional collaboration"] },
-    { "id": "empowering-others", "name": "Empowering Others", "cluster": "leading-others", "definition": "Delegating real responsibility and trusting people to decide how to reach goals.", "aliases": ["delegation", "autonomy", "ownership"] },
-    { "id": "managing-change", "name": "Managing Change", "cluster": "leading-others", "definition": "Supporting, initiating and implementing organizational change and helping others through it.", "aliases": ["change management", "transformation", "transition", "process improvement"] },
-    { "id": "developing-others", "name": "Developing Others", "cluster": "leading-others", "definition": "Coaching and delegating so that other people build their capabilities.", "aliases": ["coaching", "mentoring", "training", "talent development"] },
-    { "id": "managing-performance", "name": "Managing Performance", "cluster": "leading-others", "definition": "Setting clear goals and expectations, tracking progress, giving feedback and addressing problems early.", "aliases": ["performance management", "kpis", "feedback", "accountability"] },
-
-    { "id": "attention-to-communication", "name": "Attention to Communication", "cluster": "communication-influencing", "definition": "Making sure information reaches the people who need it.", "aliases": ["stakeholder updates", "reporting", "status communication"] },
-    { "id": "oral-communication", "name": "Oral Communication", "cluster": "communication-influencing", "definition": "Expressing ideas clearly and concisely in conversation and presentations.", "aliases": ["presenting", "public speaking", "verbal communication"] },
-    { "id": "written-communication", "name": "Written Communication", "cluster": "communication-influencing", "definition": "Writing clearly, concisely and for the audience.", "aliases": ["writing", "documentation", "technical writing", "business writing"] },
-    { "id": "persuasive-communication", "name": "Persuasive Communication", "cluster": "communication-influencing", "definition": "Planning and delivering messages that change minds and have impact.", "aliases": ["pitching", "storytelling", "presentations"] },
-    { "id": "interpersonal-awareness", "name": "Interpersonal Awareness", "cluster": "communication-influencing", "definition": "Noticing and anticipating other people's concerns and feelings, and responding with empathy.", "aliases": ["empathy", "emotional intelligence", "active listening"] },
-    { "id": "influencing-others", "name": "Influencing Others", "cluster": "communication-influencing", "definition": "Gaining support for ideas, proposals and solutions.", "aliases": ["stakeholder management", "buy-in", "negotiation", "persuasion"] },
-    { "id": "building-collaborative-relationships", "name": "Building Collaborative Relationships", "cluster": "communication-influencing", "definition": "Developing partnerships inside and outside the organization that provide help and information.", "aliases": ["partnerships", "relationship building", "networking", "alliances"] },
-    { "id": "customer-orientation", "name": "Customer Orientation", "cluster": "communication-influencing", "definition": "Showing concern for satisfying internal and external customers.", "aliases": ["customer service", "customer focus", "client satisfaction", "customer success"] },
-
-    { "id": "diagnostic-information-gathering", "name": "Diagnostic Information Gathering", "cluster": "problem-solving", "definition": "Finding out what information is needed and drawing it out of the right sources.", "aliases": ["discovery", "requirements gathering", "root cause investigation", "interviewing"] },
-    { "id": "analytical-thinking", "name": "Analytical Thinking", "cluster": "problem-solving", "definition": "Tackling problems with a logical, systematic, step-by-step approach.", "aliases": ["analysis", "problem solving", "data analysis", "critical thinking"] },
-    { "id": "forward-thinking", "name": "Forward Thinking", "cluster": "problem-solving", "definition": "Anticipating consequences and preparing for contingencies.", "aliases": ["planning", "risk management", "contingency planning", "forecasting"] },
-    { "id": "conceptual-thinking", "name": "Conceptual Thinking", "cluster": "problem-solving", "definition": "Finding solutions through a holistic, abstract or theoretical view.", "aliases": ["systems thinking", "pattern recognition", "frameworks", "architecture"] },
-    { "id": "strategic-thinking", "name": "Strategic Thinking", "cluster": "problem-solving", "definition": "Analyzing the organization's competitive position and developing long-term strategy.", "aliases": ["strategy", "market analysis", "competitive analysis", "roadmap"] },
-    { "id": "technical-expertise", "name": "Technical Expertise", "cluster": "problem-solving", "definition": "Depth of knowledge and skill in a technical area, applied to solve problems.", "aliases": ["subject matter expertise", "domain expertise", "technical depth"] },
-
-    { "id": "initiative", "name": "Initiative", "cluster": "achieving-results", "definition": "Doing what needs doing before being asked.", "aliases": ["self-starter", "proactive", "ownership"] },
-    { "id": "entrepreneurial-orientation", "name": "Entrepreneurial Orientation", "cluster": "achieving-results", "definition": "Spotting and seizing profitable opportunities; taking calculated risks.", "aliases": ["business development", "new business", "growth", "opportunity identification"] },
-    { "id": "fostering-innovation", "name": "Fostering Innovation", "cluster": "achieving-results", "definition": "Developing or sponsoring new and better methods, products or technologies.", "aliases": ["innovation", "new product development", "creativity", "invention"] },
-    { "id": "results-orientation", "name": "Results Orientation", "cluster": "achieving-results", "definition": "Setting challenging goals, focusing effort and meeting or exceeding them.", "aliases": ["achievement", "goal attainment", "target delivery", "exceeding targets"] },
-    { "id": "thoroughness", "name": "Thoroughness", "cluster": "achieving-results", "definition": "Making sure work and information are complete and accurate; following up.", "aliases": ["attention to detail", "quality assurance", "accuracy", "follow-through"] },
-    { "id": "decisiveness", "name": "Decisiveness", "cluster": "achieving-results", "definition": "Making difficult decisions in a timely way.", "aliases": ["decision making", "judgement", "taking charge"] },
-
-    { "id": "self-confidence", "name": "Self Confidence", "cluster": "self-management", "definition": "Faith in one's own ideas and willingness to take an independent position.", "aliases": ["conviction", "assertiveness", "speaking up"] },
-    { "id": "stress-management", "name": "Stress Management", "cluster": "self-management", "definition": "Staying effective under pressure and in the face of hostility.", "aliases": ["working under pressure", "resilience", "composure", "crisis handling"] },
-    { "id": "personal-credibility", "name": "Personal Credibility", "cluster": "self-management", "definition": "Being seen as responsible, reliable and trustworthy.", "aliases": ["reliability", "integrity", "trustworthiness", "accountability"] },
-    { "id": "flexibility", "name": "Flexibility", "cluster": "self-management", "definition": "Openness to new ways of doing things and willingness to change one's approach.", "aliases": ["adaptability", "agility", "versatility", "learning agility"] }
+    {
+      "id": "establishing-focus",
+      "name": "Establishing Focus",
+      "cluster": "leading-others",
+      "definition": "Turning the aims of the whole organisation into goals that a team can picture, own and act on. It means translating a broad mission into concrete targets, checking that the people doing the work see how their tasks connect to that mission, and keeping the direction steady when priorities shift around them.",
+      "aliases": [
+        "goal setting",
+        "vision",
+        "alignment",
+        "strategic direction"
+      ]
+    },
+    {
+      "id": "providing-motivational-support",
+      "name": "Providing Motivational Support",
+      "cluster": "leading-others",
+      "definition": "Keeping people willing to give their best by noticing their effort and making their contribution visible. This means recognising good work promptly and sincerely, celebrating milestones, finding meaning in routine tasks, and tackling dips in morale before they spread through the group.",
+      "aliases": [
+        "motivating",
+        "recognition",
+        "morale",
+        "engagement"
+      ]
+    },
+    {
+      "id": "fostering-teamwork",
+      "name": "Fostering Teamwork",
+      "cluster": "leading-others",
+      "definition": "Helping people work together as one unit rather than a set of individuals. As a team member, it means listening generously, sharing what you know, giving and receiving honest feedback and supporting colleagues. As a leader, it means designing the conditions in which a group learns to cooperate and resolves its differences constructively.",
+      "aliases": [
+        "team building",
+        "teamwork",
+        "cross-functional collaboration"
+      ]
+    },
+    {
+      "id": "empowering-others",
+      "name": "Empowering Others",
+      "cluster": "leading-others",
+      "definition": "Giving people genuine authority over their work and trusting them to carry it. This includes stating confidence in what they can achieve, especially on demanding new tasks, letting them decide how to reach agreed goals, and resisting the urge to step in and prescribe every answer.",
+      "aliases": [
+        "delegation",
+        "autonomy",
+        "ownership"
+      ]
+    },
+    {
+      "id": "managing-change",
+      "name": "Managing Change",
+      "cluster": "leading-others",
+      "definition": "Championing change that the organisation needs and carrying it through to completion. It covers proposing and sponsoring new approaches, deciding what will be different for each group, planning the sequence of steps, and helping people cope with the uncertainty and disruption that change brings.",
+      "aliases": [
+        "change management",
+        "transformation",
+        "transition",
+        "process improvement"
+      ]
+    },
+    {
+      "id": "developing-others",
+      "name": "Developing Others",
+      "cluster": "leading-others",
+      "definition": "Building other people’s capability over time, so they can take on more than they could before. This means giving assignments that stretch them, offering specific and useful feedback, coaching them through problems, and noticing and encouraging their progress along the way.",
+      "aliases": [
+        "coaching",
+        "mentoring",
+        "training",
+        "talent development"
+      ]
+    },
+    {
+      "id": "managing-performance",
+      "name": "Managing Performance",
+      "cluster": "leading-others",
+      "definition": "Taking responsibility for the results that each person and team delivers. It requires agreeing clear expectations, following progress against them, giving feedback in time to matter, and confronting performance problems directly and early rather than letting them drift.",
+      "aliases": [
+        "performance management",
+        "kpis",
+        "feedback",
+        "accountability"
+      ]
+    },
+    {
+      "id": "attention-to-communication",
+      "name": "Attention to Communication",
+      "cluster": "communication-influencing",
+      "definition": "Making sure information moves to everyone who needs it, in time for them to use it. It involves anticipating who should be kept informed, choosing channels that actually reach them, and following up when a message has not been received or understood.",
+      "aliases": [
+        "stakeholder updates",
+        "reporting",
+        "status communication"
+      ]
+    },
+    {
+      "id": "oral-communication",
+      "name": "Oral Communication",
+      "cluster": "communication-influencing",
+      "definition": "Speaking so that ideas are understood the first time they are heard. This covers explaining a complex point simply, structuring a conversation or presentation so that it has a clear purpose, reading the room, and answering questions directly and confidently.",
+      "aliases": [
+        "presenting",
+        "public speaking",
+        "verbal communication"
+      ]
+    },
+    {
+      "id": "written-communication",
+      "name": "Written Communication",
+      "cluster": "communication-influencing",
+      "definition": "Producing writing that a busy reader can take in quickly and act upon. It means shaping documents around the reader’s needs, keeping sentences and structure tight, choosing words with precision, and revising until the message is unmistakable.",
+      "aliases": [
+        "writing",
+        "documentation",
+        "technical writing",
+        "business writing"
+      ]
+    },
+    {
+      "id": "persuasive-communication",
+      "name": "Persuasive Communication",
+      "cluster": "communication-influencing",
+      "definition": "Designing a message and the way it is delivered so that people are moved to change their view or their behaviour. It draws on knowing what the audience values, building a clear case with evidence, and framing the request so that the benefit to them is obvious.",
+      "aliases": [
+        "pitching",
+        "storytelling",
+        "presentations"
+      ]
+    },
+    {
+      "id": "interpersonal-awareness",
+      "name": "Interpersonal Awareness",
+      "cluster": "communication-influencing",
+      "definition": "Picking up on what other people feel, fear or need, including the things they do not say. It means reading situations accurately, anticipating reactions before they happen, and responding in a way that shows understanding and keeps relationships intact.",
+      "aliases": [
+        "empathy",
+        "emotional intelligence",
+        "active listening"
+      ]
+    },
+    {
+      "id": "influencing-others",
+      "name": "Influencing Others",
+      "cluster": "communication-influencing",
+      "definition": "Gaining the support of people whose agreement you need but who do not report to you. It means understanding their priorities and constraints, building credibility, bringing them into the thinking early and presenting ideas in terms that make sense to them.",
+      "aliases": [
+        "stakeholder management",
+        "buy-in",
+        "negotiation",
+        "persuasion"
+      ]
+    },
+    {
+      "id": "building-collaborative-relationships",
+      "name": "Building Collaborative Relationships",
+      "cluster": "communication-influencing",
+      "definition": "Developing working partnerships with colleagues, teams, suppliers and others outside the organisation who can offer help, information or resources. It involves investing in these relationships before you need them, keeping them active, and returning the favour when others reach out.",
+      "aliases": [
+        "partnerships",
+        "relationship building",
+        "networking",
+        "alliances"
+      ]
+    },
+    {
+      "id": "customer-orientation",
+      "name": "Customer Orientation",
+      "cluster": "communication-influencing",
+      "definition": "Keeping the needs and experience of the people you serve at the centre of how you work, whether they are internal colleagues or external clients. It involves seeking out what they actually need, anticipating their expectations, and taking ownership when service falls short.",
+      "aliases": [
+        "customer service",
+        "customer focus",
+        "client satisfaction",
+        "customer success"
+      ]
+    },
+    {
+      "id": "negotiating",
+      "name": "Negotiating",
+      "cluster": "communication-influencing",
+      "definition": "Reaching agreements that meet the real interests of each side and that people keep after the meeting ends. It involves preparing by understanding what matters to the other party, separating positions from underlying needs, exploring options that create value, and closing with terms that are clear and workable.",
+      "aliases": [
+        "negotiation",
+        "bargaining",
+        "deal making",
+        "agreement"
+      ]
+    },
+    {
+      "id": "inclusive-collaboration",
+      "name": "Inclusive Collaboration",
+      "cluster": "communication-influencing",
+      "definition": "Making sure people with different backgrounds, experiences and viewpoints can contribute fully and be heard. It means creating norms that invite every voice, noticing when some people are being talked over or left out, and turning a range of perspectives into better decisions.",
+      "aliases": [
+        "inclusion",
+        "diversity",
+        "inclusive working",
+        "inclusive leadership"
+      ]
+    },
+    {
+      "id": "diagnostic-information-gathering",
+      "name": "Diagnostic Information Gathering",
+      "cluster": "problem-solving",
+      "definition": "Working out what you need to know before deciding anything, and then getting that knowledge from the right places. It involves framing precise questions, probing past surface answers, cross-checking sources and drawing information out of people who are reluctant to share it.",
+      "aliases": [
+        "discovery",
+        "requirements gathering",
+        "root cause investigation",
+        "interviewing"
+      ]
+    },
+    {
+      "id": "analytical-thinking",
+      "name": "Analytical Thinking",
+      "cluster": "problem-solving",
+      "definition": "Taking a complicated problem apart in order to understand it. This means separating cause from effect, testing each part against the evidence, ordering the steps logically and reaching conclusions that someone else could follow and check.",
+      "aliases": [
+        "analysis",
+        "problem solving",
+        "data analysis",
+        "critical thinking"
+      ]
+    },
+    {
+      "id": "forward-thinking",
+      "name": "Forward Thinking",
+      "cluster": "problem-solving",
+      "definition": "Looking beyond the immediate task to see where current decisions will lead. It involves anticipating the consequences of different courses of action, identifying risks early, and preparing fallback options so that the work can continue when things do not go to plan.",
+      "aliases": [
+        "planning",
+        "risk management",
+        "contingency planning",
+        "forecasting"
+      ]
+    },
+    {
+      "id": "conceptual-thinking",
+      "name": "Conceptual Thinking",
+      "cluster": "problem-solving",
+      "definition": "Seeing the underlying patterns and principles behind particular situations, and using them to make sense of problems that have not been seen before. It means stepping back from the detail to find a frame that explains the situation and suggests a workable approach.",
+      "aliases": [
+        "systems thinking",
+        "pattern recognition",
+        "frameworks",
+        "architecture"
+      ]
+    },
+    {
+      "id": "strategic-thinking",
+      "name": "Strategic Thinking",
+      "cluster": "problem-solving",
+      "definition": "Understanding the wider competitive, market and organisational landscape, and using that understanding to choose a long-term direction. It covers weighing the organisation’s strengths and weaknesses against those of rivals, spotting trends early, and deciding where to commit effort over the coming years.",
+      "aliases": [
+        "strategy",
+        "market analysis",
+        "competitive analysis",
+        "roadmap"
+      ]
+    },
+    {
+      "id": "technical-expertise",
+      "name": "Technical Expertise",
+      "cluster": "problem-solving",
+      "definition": "Possessing deep and practical knowledge of a specialist field and applying it to real problems. It means knowing the tools, methods and standards of the discipline well enough to diagnose issues, make sound technical choices and teach others to do the same.",
+      "aliases": [
+        "subject matter expertise",
+        "domain expertise",
+        "technical depth"
+      ]
+    },
+    {
+      "id": "resolving-conflict",
+      "name": "Resolving Conflict",
+      "cluster": "problem-solving",
+      "definition": "Bringing disagreements between people or teams into the open and working them through so that the work can continue and the relationships can recover. It involves listening to each side, separating the issue from the personalities, finding common ground and agreeing a practical way forward.",
+      "aliases": [
+        "conflict resolution",
+        "mediation",
+        "de-escalation"
+      ]
+    },
+    {
+      "id": "initiative",
+      "name": "Initiative",
+      "cluster": "achieving-results",
+      "definition": "Recognising what needs doing and doing it without waiting for instruction or a deadline to force the issue. It shows up as spotting gaps, volunteering for work that nobody else has picked up, and moving a problem forward while others are still discussing it.",
+      "aliases": [
+        "self-starter",
+        "proactive",
+        "ownership"
+      ]
+    },
+    {
+      "id": "entrepreneurial-orientation",
+      "name": "Entrepreneurial Orientation",
+      "cluster": "achieving-results",
+      "definition": "Seeing opportunities that others overlook and pursuing them with energy, while weighing the risks. It means testing new ideas quickly, being willing to commit resources on reasonable evidence, and making calculated bets that can create value for the organisation.",
+      "aliases": [
+        "business development",
+        "new business",
+        "growth",
+        "opportunity identification"
+      ]
+    },
+    {
+      "id": "fostering-innovation",
+      "name": "Fostering Innovation",
+      "cluster": "achieving-results",
+      "definition": "Creating conditions in which better ways of working, new products and new technologies can emerge and be adopted. It includes encouraging people to experiment, backing promising ideas with time and resources, and bringing improvements to the point where they actually change how things are done.",
+      "aliases": [
+        "innovation",
+        "new product development",
+        "creativity",
+        "invention"
+      ]
+    },
+    {
+      "id": "results-orientation",
+      "name": "Results Orientation",
+      "cluster": "achieving-results",
+      "definition": "Setting demanding goals and channelling effort towards achieving them. It means keeping the desired outcome in view, measuring progress honestly, removing obstacles that get in the way, and treating delivery on the goal as the measure of success.",
+      "aliases": [
+        "achievement",
+        "goal attainment",
+        "target delivery",
+        "exceeding targets"
+      ]
+    },
+    {
+      "id": "thoroughness",
+      "name": "Thoroughness",
+      "cluster": "achieving-results",
+      "definition": "Making sure that work, information and promises are complete, accurate and well prepared. It means checking details before they go out, preparing properly for meetings and presentations, and following up until every agreed action has really been finished.",
+      "aliases": [
+        "attention to detail",
+        "quality assurance",
+        "accuracy",
+        "follow-through"
+      ]
+    },
+    {
+      "id": "decisiveness",
+      "name": "Decisiveness",
+      "cluster": "achieving-results",
+      "definition": "Reaching clear decisions in a timely way, even when the information is incomplete and the options are uncomfortable. It means weighing the key factors quickly, committing to a course of action and explaining the choice so that others can move forward with it.",
+      "aliases": [
+        "decision making",
+        "judgement",
+        "taking charge"
+      ]
+    },
+    {
+      "id": "prioritisation",
+      "name": "Prioritisation",
+      "cluster": "achieving-results",
+      "definition": "Deciding what matters most when time, money or people are in short supply, and having the discipline to decline or defer the rest. It means ranking competing demands by their real impact, protecting the work that counts and being transparent with others about the trade-offs.",
+      "aliases": [
+        "prioritization",
+        "priorities",
+        "resource allocation"
+      ]
+    },
+    {
+      "id": "ownership",
+      "name": "Ownership",
+      "cluster": "achieving-results",
+      "definition": "Accepting full responsibility for outcomes, including the ones that went wrong, and doing what it takes to put them right. It means following problems through to resolution rather than passing them on, speaking plainly about what happened, and learning from it so the same failure does not recur.",
+      "aliases": [
+        "accountability",
+        "taking responsibility",
+        "end-to-end ownership"
+      ]
+    },
+    {
+      "id": "self-confidence",
+      "name": "Self Confidence",
+      "cluster": "self-management",
+      "definition": "Holding a secure sense of your own judgement and abilities, and being willing to take an independent position when it matters. It shows in standing by a reasoned view under pressure or opposition, admitting uncertainty without losing credibility and speaking up when you think something is wrong.",
+      "aliases": [
+        "conviction",
+        "assertiveness",
+        "speaking up"
+      ]
+    },
+    {
+      "id": "stress-management",
+      "name": "Stress Management",
+      "cluster": "self-management",
+      "definition": "Keeping your thinking clear and your conduct steady when the pressure rises or the atmosphere turns hostile. It involves recognising your own warning signs, choosing how to respond rather than reacting, and helping others stay calm and focused when the situation is tense.",
+      "aliases": [
+        "working under pressure",
+        "resilience",
+        "composure",
+        "crisis handling"
+      ]
+    },
+    {
+      "id": "personal-credibility",
+      "name": "Personal Credibility",
+      "cluster": "self-management",
+      "definition": "Building a reputation over time as someone whose word can be relied upon and whose judgement is sound. It comes from doing what you say you will do, being open about mistakes and limits, and behaving consistently whether or not anyone is watching.",
+      "aliases": [
+        "reliability",
+        "integrity",
+        "trustworthiness",
+        "accountability"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "name": "Flexibility",
+      "cluster": "self-management",
+      "definition": "Being ready to change your approach when circumstances, evidence or better methods call for it. It means accepting new ways of working without resentment, adapting your plans quickly when conditions shift, and letting go of habits that no longer serve the goal.",
+      "aliases": [
+        "adaptability",
+        "agility",
+        "versatility",
+        "learning agility"
+      ]
+    },
+    {
+      "id": "continuous-learning",
+      "name": "Continuous Learning",
+      "cluster": "self-management",
+      "definition": "Actively seeking out new knowledge and skills and applying what you learn to your work. It means reflecting on experience, asking for feedback, keeping up with developments in your field and turning the lessons into changed habits rather than notes that are never used.",
+      "aliases": [
+        "learning",
+        "upskilling",
+        "self-development",
+        "learning agility"
+      ]
+    }
   ]
 }
