@@ -12,7 +12,7 @@ Produces one letter at `cover-letters/<slug>.md`, where `<slug>` is the posting'
 1. **The graph is the only source of facts about the candidate.** Read it with `node graph/scripts/kg.mjs export`. The only other inputs are the job posting and, for consistency, the resume already built for the same posting. Nothing else supplies facts about the candidate, including what the user said earlier in the chat.
 2. **Only agreed nodes exist.** Anything under `pending` may be mentioned by id in your report but never quoted or paraphrased.
 3. **Proof points are quoted exactly.** The letter's evidence is two or three agreed bullets, copied character for character as list items (`- ...`). Do not reword them.
-4. **Your own prose carries no new facts.** The sentences you write around the proof points may connect, frame and address the employer. They may not claim an experience, skill, result, number, title or date that is not in an agreed node, and they may not state anything about the company that is not in the posting. Where the course calls for a personal connection, a compliment, or limited availability, include it only if the posting or an agreed node supports it. Otherwise leave it out and say so in the report.
+4. **Your own prose carries no new facts.** The sentences you write around the proof points may connect, frame and address the employer. They may not claim an experience, skill, result, number, title or date that is not in an agreed node, and they may not state anything about the company that is not in the posting. Where the course calls for a personal connection, a compliment or limited availability, use the matching agreed `statement` from the export, as its own line exactly as written, or nothing. If there is no matching statement, leave that element out and say so in the report. Never write one yourself.
 5. **Never change the graph or run `agree`.**
 
 ## Inputs
@@ -31,7 +31,7 @@ Run `node graph/scripts/kg.mjs validate`. Stop on any error and show it. Run `no
 
 ### 2. Match the posting to the graph
 
-Extract the top requirements from the posting and map them to competency and skill ids exactly as the resume builder does (definitions and aliases). Find agreed bullets that evidence them. Choose the two or three bullets that answer the most important requirements; if a resume exists, prefer the bullets it already leads with.
+Extract the top requirements from the posting and map them to competency and skill ids exactly as the resume builder does (definitions and aliases). Find agreed bullets that evidence them. Choose the two or three bullets that answer the most important requirements; if a resume exists, prefer the bullets it already leads with, and prefer bullets marked `signature: yes` when they fit. Note the live statements in the export (`availability`, `connection`, `motivation`) and which of them fit this employer.
 
 ### 3. Draft in the course's A.I.D.A. structure
 
@@ -39,10 +39,10 @@ Three to four short paragraphs, 250 to 350 words excluding header and signature,
 
 | Part | Content | Constraint |
 |---|---|---|
-| Attention | A specific reason for writing to this employer about this role | Built from the posting's own words. A personal connection or compliment appears only if the posting or an agreed node supports it. Never open with "I am writing to apply". |
+| Attention | A specific reason for writing to this employer about this role | Built from the posting's own words. If the export has a live `connection` or `motivation` statement whose `org` matches the employer (or has no `org` and plainly fits), put it on its own line exactly as written; otherwise use the posting alone. Never open with "I am writing to apply". |
 | Interest | The employer's need, linked to one proof point | Name the requirement from the posting; follow with a quoted bullet as a list item. |
 | Desire | One or two more proof points | Each a quoted bullet as a list item. Mirror the posting's keywords in your connecting sentences. |
-| Action | A direct call to action | Course form: "Call me at <phone>" using `person.phone`; if there is no phone, ask for a reply to `person.email`. State limited availability only if an agreed node or the posting establishes it; otherwise omit it. No "if interested", no "please call me anytime", no "looking forward to hearing from you". |
+| Action | A direct call to action | Course form: "Call me at <phone>" using `person.phone`; if there is no phone, ask for a reply to `person.email`. Add the live `availability` statement from the export, on its own line exactly as written, if there is one; otherwise state no availability. No "if interested", no "please call me anytime", no "looking forward to hearing from you". |
 
 Salutation: the named hiring manager if the posting gives one, otherwise "Dear Hiring Team," (comma, not colon). Close with "Sincerely," and `person.name`.
 
@@ -78,7 +78,7 @@ Sincerely,
 
 Run `node graph/scripts/kg.mjs verify cover-letters/<slug>.md --posting jobs/<slug>.md`. It must exit 0: every list item is an agreed bullet, and every figure in your prose comes from agreed content or the posting. Fix the letter, never the graph, until it passes.
 
-`verify` checks quotations and figures only. Check the rest yourself before finishing: read each sentence of your own prose and confirm it makes no claim about the candidate that is not in an agreed node.
+`verify` checks quotations and figures only, and accepts a statement only as a whole line. Check the rest yourself before finishing: read each sentence of your own prose and confirm it makes no claim about the candidate that is not in an agreed node.
 
 ### 6. Report block
 
@@ -89,7 +89,8 @@ Append an HTML comment at the end of the file:
 Hook: <what the Attention paragraph rests on, and where it comes from>
 Proof points: <bullet ids>
 Requirements answered: <requirement | tag ids | bullet id>
-Left out because unsupported: <hook, compliment, availability line, or none>
+Statements used: <ids, or none>
+Left out because no agreed statement exists: <connection, motivation, availability, or none>
 Word count: <n>
 -->
 ```
@@ -105,4 +106,4 @@ Run `verify` on it as above.
 
 ## Final message
 
-State the file path and the `verify` result. List what was left out because it was unsupported. Do not suggest what to do about it.
+State the file path and the `verify` result. List what was left out because no agreed statement or node supported it. Do not suggest what to do about it.
