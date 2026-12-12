@@ -53,62 +53,62 @@ Tags are ids from a controlled vocabulary, never free text.
 
 - **Competencies** (`taxonomy/competencies.json`): the 31 core competencies from Cripe & Mansfield, *The Value-Added Employee*, in five clusters (Leading Others, Communication and Influencing, Preventing and Solving Problems, Achieving Results, Self-Management). Each has a definition and `aliases` for matching the wording in job postings.
 - **Skills** (`taxonomy/skills.json`): your own vocabulary of hard skills and tools, in nine categories taken from the method's skill-verb lists. The list starts empty. A skill is added to the file, with your agreement, before a node can use it.
-- A story tags the skills and competencies it shows as a whole. A bullet tags what that one statement evidences. When a story supports several competencies, give each its own bullet (the method's skills tier method; see the `tier` field).
+- A story tags the skills and competencies it shows as a whole. A bullet tags what that one statement evidences. When a story supports several competencies, give each its own bullet (the skills tier method; see the `tier` field).
 
 ## Commands
 
-Run from the repository root. Node 20 or newer, no dependencies.
+Run from your project folder (the working directory). `${CLAUDE_PLUGIN_ROOT}` is the plugin folder, which Claude sets when a skill runs. Node 20 or newer, no dependencies.
 
 ```bash
-node graph/scripts/kg.mjs validate
+node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs validate
 ```
 
 Checks every node against the schema, taxonomy, references and agreement hashes. Exits non-zero on any error.
 
 ```bash
-node graph/scripts/kg.mjs agree <node-id>
+node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs agree <node-id>
 ```
 
 Records your agreement for one node (parent must already be agreed).
 
 ```bash
-node graph/scripts/kg.mjs query --competency <id> --skill <id> [--all]
+node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs query --competency <id> --skill <id> [--all]
 ```
 
 Lists matching bullets with their role and story. Agreed only, unless `--all`.
 
 ```bash
-node graph/scripts/kg.mjs stats
+node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs stats
 ```
 
 Counts nodes by status and shows how many agreed bullets evidence each competency.
 
 ```bash
-node graph/scripts/kg.mjs export
+node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs export
 ```
 
 Prints JSON of everything a document may use: the agreed person, agreed roles with their agreed stories and bullets (newest role first), agreed credentials each with a ready-made `line`, live agreed statements, the names of the tags used, and a `pending` list of nodes that are not agreed, as ids and tags only. This is the one way documents read the graph. Refuses to run while there are errors.
 
 ```bash
-node graph/scripts/kg.mjs verify <document.md> [--posting <file>] [--no-prose]
+node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs verify <document.md> [--posting <file>] [--no-prose]
 ```
 
 Checks a finished document: every list item must be the exact text of an agreed bullet or the line of an agreed credential, a line equal to a live agreed statement is accepted, and every figure in prose must come from agreed content or the posting. `--no-prose` additionally rejects any other prose, which is how resumes are checked.
 
 ```bash
-node graph/scripts/kg.mjs skill-add <id> --name "<Name>" --category <category-id> [--aliases "a,b"]
+node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs skill-add <id> --name "<Name>" --category <category-id> [--aliases "a,b"]
 ```
 
-Adds one skill to `taxonomy/skills.json`, keeping the file valid. Run only after you have agreed to the skill and its name.
+Adds one skill to `graph/taxonomy/skills.json`, keeping the file valid. The first run copies the plugin default there. Run only after you have agreed to the skill and its name.
 
 ```bash
-node graph/scripts/kg.mjs build
+node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs build
 ```
 
 Writes `graph/build/graph.json` (nodes and edges together; git-ignored). Refuses to build while there are errors.
 
 ```bash
-graph/scripts/test.sh
+${CLAUDE_PLUGIN_ROOT}/scripts/test.sh
 ```
 
 Runs the tool against the fictional graph in `examples/`, including cases that must fail.
@@ -118,13 +118,22 @@ All commands accept `--dir <nodes dir>` and `--taxonomy <dir>`; the tests use th
 ## Layout
 
 ```
-graph/
-  README.md        this file
-  schema.md        field reference and validation rules
-  nodes/           your graph: person/, roles/, stories/, bullets/, statements/, credentials/  (empty until populated)
-  taxonomy/        competencies.json, skills.json
-  templates/       person.md, role.md, story.md, bullet.md, statement.md, credential.md
-  examples/        a fictional, fully agreed graph for tests and reference
+Plugin folder (${CLAUDE_PLUGIN_ROOT}):
+  .claude-plugin/  plugin and marketplace manifests
+  skills/          load-data, cv, cover-letter
   scripts/         kg.mjs (tool), test.sh
-  build/           generated graph.json (git-ignored)
+  docs/            graph.md (this file), schema.md (field reference)
+  templates/       person.md, role.md, story.md, bullet.md, statement.md, credential.md
+  taxonomy/        competencies.json, skills.json (plugin defaults)
+  examples/        a fictional, fully agreed graph for tests and reference
+  method/notes/   the resume method behind the graph
+
+Your folder (working directory):
+  graph/
+    nodes/         your graph: person/, roles/, stories/, bullets/, statements/, credentials/
+    taxonomy/      skills.json, your copy once you add a skill
+    build/         generated graph.json (git-ignored)
+  jobs/            job postings, one per file
+  resumes/         generated resumes
+  cover-letters/   generated cover letters
 ```

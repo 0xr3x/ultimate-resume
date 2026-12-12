@@ -47,7 +47,7 @@ The method also tells you to rank the 10 to 15 competencies that matter most for
 
 ## 7. The skills tier method is one story, many bullets
 
-One project often shows several competencies. The tier method writes a primary statement and two supporting statements, each evidencing a different competency. In the graph that is one story with up to three bullets sharing a `story` reference, each with its own `competencies` and a `tier` of `primary`, `secondary` or `tertiary`. The fictional graph in `graph/examples/` is built this way.
+One project often shows several competencies. The tier method writes a primary statement and two supporting statements, each evidencing a different competency. In the graph that is one story with up to three bullets sharing a `story` reference, each with its own `competencies` and a `tier` of `primary`, `secondary` or `tertiary`. The fictional graph in `examples/` is built this way.
 
 ## 8. Keywords are aliases
 

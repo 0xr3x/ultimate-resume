@@ -2,25 +2,29 @@
 // Knowledge graph tool: validate, agree, build, query, stats.
 // No dependencies. Node 20+.
 //
-//   node graph/scripts/kg.mjs validate [--dir <nodes dir>]
-//   node graph/scripts/kg.mjs agree <node-id> [--dir <nodes dir>]
-//   node graph/scripts/kg.mjs build [--dir <nodes dir>] [--out <file>]
-//   node graph/scripts/kg.mjs query [--competency <id>] [--skill <id>] [--all]
-//   node graph/scripts/kg.mjs stats
-//   node graph/scripts/kg.mjs export [--out <file>]
-//   node graph/scripts/kg.mjs verify <document.md> [--posting <file>] [--no-prose]
-//   node graph/scripts/kg.mjs skill-add <id> --name "<Name>" --category <id> [--aliases "a,b"]
+//   node scripts/kg.mjs validate [--dir <nodes dir>]
+//   node scripts/kg.mjs agree <node-id> [--dir <nodes dir>]
+//   node scripts/kg.mjs build [--dir <nodes dir>] [--out <file>]
+//   node scripts/kg.mjs query [--competency <id>] [--skill <id>] [--all]
+//   node scripts/kg.mjs stats
+//   node scripts/kg.mjs export [--out <file>]
+//   node scripts/kg.mjs verify <document.md> [--posting <file>] [--no-prose]
+//   node scripts/kg.mjs skill-add <id> --name "<Name>" --category <id> [--aliases "a,b"]
 //
 // Options common to all commands:
-//   --dir <path>       nodes directory (default: graph/nodes)
-//   --taxonomy <path>  taxonomy directory (default: graph/taxonomy)
+//   --dir <path>       nodes directory (default: ./graph/nodes)
+//   --taxonomy <path>  taxonomy directory (default: ./graph/taxonomy, then the plugin default)
+//   KG_DATA_DIR        folder that holds graph/ (default: the working directory)
 
-import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const GRAPH = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// The plugin root holds the tool, templates, examples and taxonomy defaults.
+// The user's data lives in graph/ under the working directory (or KG_DATA_DIR).
+const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = resolve(process.env.KG_DATA_DIR || process.cwd(), 'graph');
 
 const TYPES = ['person', 'role', 'story', 'bullet', 'statement', 'credential'];
 const STATUSES = ['captured', 'drafted', 'agreed'];
@@ -106,6 +110,7 @@ function parseNode(text) {
 
 function walk(dir) {
   const out = [];
+  if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir).sort()) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) out.push(...walk(p));
@@ -156,12 +161,12 @@ const hashOf = (n) => createHash('sha256').update(JSON.stringify(contentOf(n))).
 // ------------------------------------------------------------- loading
 
 function loadTaxonomy(dir) {
-  // A file missing from an override directory falls back to graph/taxonomy.
+  // A file missing from an override directory falls back to the plugin's taxonomy.
   const read = (name) => {
     try { return JSON.parse(readFileSync(join(dir, name), 'utf8')); }
     catch (e) {
       if (e.code !== 'ENOENT') throw e;
-      return JSON.parse(readFileSync(join(GRAPH, 'taxonomy', name), 'utf8'));
+      return JSON.parse(readFileSync(join(PLUGIN, 'taxonomy', name), 'utf8'));
     }
   };
   const comp = read('competencies.json');
@@ -305,8 +310,8 @@ function args(argv) {
 }
 
 function setup(a) {
-  const dir = resolve(typeof a.dir === 'string' ? a.dir : join(GRAPH, 'nodes'));
-  const tax = loadTaxonomy(resolve(typeof a.taxonomy === 'string' ? a.taxonomy : join(GRAPH, 'taxonomy')));
+  const dir = resolve(typeof a.dir === 'string' ? a.dir : join(DATA, 'nodes'));
+  const tax = loadTaxonomy(resolve(typeof a.taxonomy === 'string' ? a.taxonomy : join(DATA, 'taxonomy')));
   const errors = [];
   const warnings = [];
   const nodes = loadNodes(dir, errors);
@@ -374,7 +379,7 @@ function cmdBuild(a) {
     ...[...ctx.tax.skills.values()].filter((s) => used('skill-').has(`skill-${s.id}`)).map((s) => ({ ...s, type: 'skill', id: `skill-${s.id}` })),
     ...[...ctx.tax.competencies.values()].filter((c) => used('competency-').has(`competency-${c.id}`)).map((c) => ({ ...c, type: 'competency', id: `competency-${c.id}` })),
   ];
-  const out = resolve(typeof a.out === 'string' ? a.out : join(GRAPH, 'build', 'graph.json'));
+  const out = resolve(typeof a.out === 'string' ? a.out : join(DATA, 'build', 'graph.json'));
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `${JSON.stringify({ nodes: [...nodes, ...tax], edges }, null, 2)}\n`);
   console.log(`wrote ${relative(process.cwd(), out)}: ${nodes.length} nodes, ${tax.length} tag nodes, ${edges.length} edges`);
@@ -589,13 +594,14 @@ function cmdSkillAdd(a) {
     return 2;
   }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) { console.error('skill id must be lowercase letters, digits and hyphens'); return 1; }
-  const dir = resolve(typeof a.taxonomy === 'string' ? a.taxonomy : join(GRAPH, 'taxonomy'));
+  const dir = resolve(typeof a.taxonomy === 'string' ? a.taxonomy : join(DATA, 'taxonomy'));
+  mkdirSync(dir, { recursive: true });
   const file = join(dir, 'skills.json');
   let data;
   try { data = JSON.parse(readFileSync(file, 'utf8')); }
   catch (e) {
     if (e.code !== 'ENOENT') throw e;
-    data = JSON.parse(readFileSync(join(GRAPH, 'taxonomy', 'skills.json'), 'utf8'));
+    data = JSON.parse(readFileSync(join(PLUGIN, 'taxonomy', 'skills.json'), 'utf8'));
   }
   if (!data.categories.some((c) => c.id === a.category)) { console.error(`unknown category "${a.category}"; categories: ${data.categories.map((c) => c.id).join(', ')}`); return 1; }
   if (data.skills.some((s) => s.id === id)) { console.error(`skill "${id}" already exists`); return 1; }

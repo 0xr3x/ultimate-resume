@@ -1,5 +1,5 @@
 {
-  "source": "Fictional skills used only by the example graph in graph/examples.",
+  "source": "Fictional skills used only by the example graph in examples/.",
   "categories": [
     { "id": "research", "name": "Research", "verbs": ["analyzed"] },
     { "id": "teaching", "name": "Teaching", "verbs": ["trained"] }

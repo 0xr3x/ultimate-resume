@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks kg.mjs against the fictional example graph, including the cases
-# that must fail. Run from anywhere: graph/scripts/test.sh
+# that must fail. Run from anywhere: scripts/test.sh
 set -u
 
 HERE="$(cd "$(dirname "$0")" && pwd)"

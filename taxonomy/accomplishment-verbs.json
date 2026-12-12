@@ -1,0 +1,16 @@
+{
+  "source": "Original groupings written for this plugin, using common English action verbs. Choose the group that matches the result you can evidence; the verb then starts the bullet, as the bullet formula requires.",
+  "groups": [
+    { "id": "lead-and-direct", "name": "Led or directed work", "shows": "You ran a project, a team or a programme", "verbs": ["led", "directed", "ran", "managed", "oversaw", "coordinated", "planned", "organised", "supervised", "chaired", "guided"] },
+    { "id": "build-and-launch", "name": "Built or launched something", "shows": "You created or set up something new", "verbs": ["built", "created", "designed", "established", "launched", "founded", "introduced", "pioneered", "developed", "implemented", "engineered"] },
+    { "id": "save-time-or-money", "name": "Saved time or money", "shows": "You reduced cost, effort or waste", "verbs": ["reduced", "cut", "saved", "consolidated", "eliminated", "trimmed", "curbed", "minimised"] },
+    { "id": "raise-performance", "name": "Raised performance", "shows": "You increased output, sales, quality or satisfaction", "verbs": ["increased", "improved", "boosted", "accelerated", "expanded", "grew", "raised", "maximised", "strengthened"] },
+    { "id": "change-or-redesign", "name": "Changed or redesigned something", "shows": "You reworked a process, system or structure", "verbs": ["redesigned", "restructured", "rebuilt", "revised", "modernised", "updated", "refined", "simplified", "transformed", "standardised"] },
+    { "id": "win-resources", "name": "Secured resources or partners", "shows": "You brought in money, people, contracts or partners", "verbs": ["secured", "negotiated", "acquired", "won", "partnered", "recruited", "raised funds for"] },
+    { "id": "support-people", "name": "Supported or developed people", "shows": "You coached, trained or helped others", "verbs": ["coached", "mentored", "trained", "advised", "supported", "resolved", "educated", "assisted", "taught"] },
+    { "id": "investigate-and-measure", "name": "Investigated or measured", "shows": "You analysed, researched or tested something", "verbs": ["analysed", "researched", "measured", "assessed", "tested", "evaluated", "examined", "audited", "forecast", "surveyed"] },
+    { "id": "communicate-and-persuade", "name": "Communicated or persuaded", "shows": "You presented, wrote or convinced others", "verbs": ["presented", "wrote", "authored", "briefed", "persuaded", "documented", "explained", "drafted", "published", "facilitated"] },
+    { "id": "deliver-results", "name": "Delivered results", "shows": "You met, exceeded or completed a target", "verbs": ["delivered", "achieved", "completed", "exceeded", "surpassed", "reached", "met", "earned", "won"] },
+    { "id": "control-and-ensure", "name": "Controlled or ensured quality", "shows": "You monitored, checked or enforced a standard", "verbs": ["monitored", "ensured", "enforced", "verified", "reviewed", "inspected", "controlled", "approved"] }
+  ]
+}

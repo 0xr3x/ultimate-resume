@@ -9,7 +9,7 @@ Produces one tailored resume at `resumes/<slug>.md`, where `<slug>` is the posti
 
 ## The rules that do not bend
 
-1. **The graph is the only source of facts about the candidate.** Read it with `node graph/scripts/kg.mjs export`, and nothing else: not memory of earlier chats, not other files in the repo, not the user's phrasing in this chat. The only other input is the job posting, which defines the target and carries no facts about the candidate.
+1. **The graph is the only source of facts about the candidate.** Read it with `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs export`, and nothing else: not memory of earlier chats, not other files in the repo, not the user's phrasing in this chat. The only other input is the job posting, which defines the target and carries no facts about the candidate.
 2. **Only agreed nodes exist.** `export` returns agreed nodes with their content. Anything not agreed appears only as an id and tags under `pending`. You may report that such nodes exist; you may never quote, paraphrase or use them.
 3. **Quote bullets exactly.** A bullet's `text` goes into the document character for character. Do not shorten, reword, merge, split, correct, reorder words, change tense or add a result. If a bullet reads badly, use it as written or leave it out, and say so in the fit report.
 4. **Write nothing about the candidate in your own voice.** No summary unless `person.summary` exists, and then verbatim. No invented skills, scope, titles, dates or figures. The "Core competencies" line is built from tag names, not prose.
@@ -19,14 +19,14 @@ Produces one tailored resume at `resumes/<slug>.md`, where `<slug>` is the posti
 
 - The graph, through `export`.
 - `jobs/<slug>.md`, the posting. If it does not exist, say so and stop; do not guess a posting.
-- The method rules, in `method/notes/`: `01-resume-content.md` (what a strong resume does and what to leave off), `02-resume-formats.md` (format) and `05-knowledge-graph-method.md` (how formats are views over the graph). Read them before choosing a format.
-- `graph/taxonomy/competencies.json` and `graph/taxonomy/skills.json`, for matching the posting to tags.
+- The method rules, in `${CLAUDE_PLUGIN_ROOT}/method/notes/`: `01-resume-content.md` (what a strong resume does and what to leave off), `02-resume-formats.md` (format) and `05-knowledge-graph-method.md` (how formats are views over the graph). Read them before choosing a format.
+- `${CLAUDE_PLUGIN_ROOT}/taxonomy/competencies.json` and `graph/taxonomy/skills.json` (or the plugin default `${CLAUDE_PLUGIN_ROOT}/taxonomy/skills.json` if you have none yet), for matching the posting to tags.
 
 ## Process
 
 ### 1. Preflight
 
-Run `node graph/scripts/kg.mjs validate`. If it reports any error, show the errors and stop. Then run `node graph/scripts/kg.mjs export` and read the JSON.
+Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs validate`. If it reports any error, show the errors and stop. Then run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs export` and read the JSON.
 
 - `person` is `null`: stop and say there is no agreed person node.
 - `roles` is empty or has no agreed bullets: stop and say the graph has nothing agreed to build from.
@@ -101,7 +101,7 @@ Rules for the file:
 
 ### 7. Verify
 
-Run `node graph/scripts/kg.mjs verify resumes/<slug>.md --posting jobs/<slug>.md --no-prose`. It must exit 0. With `--no-prose` the check also rejects any sentence you wrote yourself, so a resume that passes has only agreed wording, the person's summary, and name lists. If it reports a problem, fix the document, not the graph, and run it again. Do not finish with a failing check.
+Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs verify resumes/<slug>.md --posting jobs/<slug>.md --no-prose`. It must exit 0. With `--no-prose` the check also rejects any sentence you wrote yourself, so a resume that passes has only agreed wording, the person's summary, and name lists. If it reports a problem, fix the document, not the graph, and run it again. Do not finish with a failing check.
 
 ### 8. Fit report
 

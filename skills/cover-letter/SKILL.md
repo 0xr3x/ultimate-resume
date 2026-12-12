@@ -9,7 +9,7 @@ Produces one letter at `cover-letters/<slug>.md`, where `<slug>` is the posting'
 
 ## The rules that do not bend
 
-1. **The graph is the only source of facts about the candidate.** Read it with `node graph/scripts/kg.mjs export`. The only other inputs are the job posting and, for consistency, the resume already built for the same posting. Nothing else supplies facts about the candidate, including what the user said earlier in the chat.
+1. **The graph is the only source of facts about the candidate.** Read it with `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs export`. The only other inputs are the job posting and, for consistency, the resume already built for the same posting. Nothing else supplies facts about the candidate, including what the user said earlier in the chat.
 2. **Only agreed nodes exist.** Anything under `pending` may be mentioned by id in your report but never quoted or paraphrased.
 3. **Proof points are quoted exactly.** The letter's evidence is two or three agreed bullets, copied character for character as list items (`- ...`). Do not reword them.
 4. **Your own prose carries no new facts.** The sentences you write around the proof points may connect, frame and address the employer. They may not claim an experience, skill, result, number, title or date that is not in an agreed node, and they may not state anything about the company that is not in the posting. Where the method calls for a personal connection, a compliment or limited availability, use the matching agreed `statement` from the export, as its own line exactly as written, or nothing. If there is no matching statement, leave that element out and say so in the report. Never write one yourself.
@@ -20,14 +20,14 @@ Produces one letter at `cover-letters/<slug>.md`, where `<slug>` is the posting'
 - The graph, through `export`.
 - `jobs/<slug>.md`, the posting. If it does not exist, say so and stop.
 - `resumes/<slug>.md` if it exists: the letter should lead with the same strongest bullets.
-- The method rules, in `method/notes/03-cover-letter.md`, and `01-resume-content.md` for the vocabulary of competencies.
-- `graph/taxonomy/competencies.json` and `graph/taxonomy/skills.json`, for matching the posting to tags.
+- The method rules, in `${CLAUDE_PLUGIN_ROOT}/method/notes/03-cover-letter.md`, and `01-resume-content.md` for the vocabulary of competencies.
+- `${CLAUDE_PLUGIN_ROOT}/taxonomy/competencies.json` and `graph/taxonomy/skills.json` (or the plugin default `${CLAUDE_PLUGIN_ROOT}/taxonomy/skills.json` if you have none yet), for matching the posting to tags.
 
 ## Process
 
 ### 1. Preflight
 
-Run `node graph/scripts/kg.mjs validate`. Stop on any error and show it. Run `node graph/scripts/kg.mjs export`. If `person` is `null` or no agreed bullet exists, stop and say what is missing.
+Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs validate`. Stop on any error and show it. Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs export`. If `person` is `null` or no agreed bullet exists, stop and say what is missing.
 
 ### 2. Match the posting to the graph
 
@@ -76,7 +76,7 @@ Sincerely,
 
 ### 5. Verify
 
-Run `node graph/scripts/kg.mjs verify cover-letters/<slug>.md --posting jobs/<slug>.md`. It must exit 0: every list item is an agreed bullet, and every figure in your prose comes from agreed content or the posting. Fix the letter, never the graph, until it passes.
+Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs verify cover-letters/<slug>.md --posting jobs/<slug>.md`. It must exit 0: every list item is an agreed bullet, and every figure in your prose comes from agreed content or the posting. Fix the letter, never the graph, until it passes.
 
 `verify` checks quotations and figures only, and accepts a statement only as a whole line. Check the rest yourself before finishing: read each sentence of your own prose and confirm it makes no claim about the candidate that is not in an agreed node.
 
@@ -97,7 +97,7 @@ Word count: <n>
 
 ## Follow-up letter
 
-Only when the user asks for one. Three short paragraphs, one page, written the day of the interview (see the follow-up notes in `method/notes/03-cover-letter.md`):
+Only when the user asks for one. Three short paragraphs, one page, written the day of the interview (see the follow-up notes in `${CLAUDE_PLUGIN_ROOT}/method/notes/03-cover-letter.md`):
 1. Thank the interviewer by name for their time and role, and refer to something said in the interview only if the user has supplied it in this request. Do not invent interview content.
 2. Match the candidate to a need the user names, with one quoted agreed bullet as a list item.
 3. A close with a direct call to action. The method's "try before you buy" hook is used only if the user supplies the problem and the idea; never invent either.

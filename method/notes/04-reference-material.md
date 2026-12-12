@@ -1,5 +1,7 @@
 # Reference PDFs — what each one is for
 
+> The plugin does not depend on these PDFs. Its own versions are [06-interview-questions.md](06-interview-questions.md) and [../../taxonomy/accomplishment-verbs.json](../../taxonomy/accomplishment-verbs.json). The PDFs stay local, as the source of those versions.
+
 The 19 reference PDFs are in `method/pdfs/` and their text in `method/pdfs/text/`. Neither is committed (see `.gitignore`). This note says what each file is good for when writing a resume or cover letter.
 
 ## Writing material
@@ -39,6 +41,6 @@ The 19 reference PDFs are in `method/pdfs/` and their text in `method/pdfs/text/
 ## Where these fit in the graph workflow
 
 - Verb lists, the accomplishment-statement formula and the tier-method examples guide how a bullet is worded when it is captured into the graph. Once agreed, a bullet is quoted as written and is never reworded by a document skill.
-- "List of Core Competencies" and "Typical Competencies for Certain Professions" are the source of the competency vocabulary in `graph/taxonomy/competencies.json`, and guide mapping a posting to competency tags.
+- "List of Core Competencies" and "Typical Competencies for Certain Professions" are the source of the competency vocabulary in `taxonomy/competencies.json`, and guide mapping a posting to competency tags.
 - The four sample resumes (chronological, functional, combination, direct competency) show the arrangements `ultimate-resume:cv` can produce from the same agreed bullets.
 - The Enterprise Architecture letter is the structural model for `ultimate-resume:cover-letter`: an opening tied to the employer, proof bullets, and a direct close.

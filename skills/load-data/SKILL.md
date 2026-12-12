@@ -5,7 +5,7 @@ description: Build and maintain the career knowledge graph from what the user te
 
 # Graph builder
 
-Turns what the user tells you into nodes in `graph/nodes/`, tagged, and agreed by the user. The method is the method's, mapped in `method/notes/05-knowledge-graph-method.md`. The model and every field are in `graph/README.md` and `graph/schema.md`; starting files are in `graph/templates/`.
+Turns what the user tells you into nodes in `graph/nodes/`, tagged, and agreed by the user. The method is mapped in `${CLAUDE_PLUGIN_ROOT}/method/notes/05-knowledge-graph-method.md`. The model is in `${CLAUDE_PLUGIN_ROOT}/docs/graph.md` and every field in `${CLAUDE_PLUGIN_ROOT}/docs/schema.md`; starting files are in `${CLAUDE_PLUGIN_ROOT}/templates/`.
 
 ## How you conduct yourself
 
@@ -13,9 +13,9 @@ Turns what the user tells you into nodes in `graph/nodes/`, tagged, and agreed b
 2. **Say what is complete.** End every step with a plain statement of what now exists and what state it is in: node ids written, their status, the validation result, what is agreed. If part of the step is not finished, say exactly which part and why.
 3. **The words are the user's.** Store what the user says as they said it: story sections, role descriptions, bullet text, statements. Do not tidy, shorten, improve or translate stored wording. Offer alternative wording only when the user asks for it, or when their own words do not fit a bullet's required shape; show it beside their words, store it as `drafted` with `origin: proposed`, and use it only if they accept it.
 4. **Never invent.** If a number, date, title, employer or outcome is missing, ask for it. Do not estimate, round up, or fill a gap with something plausible. A bullet without a figure is correct if the user has none.
-5. **Agreement is explicit.** Agreement means the user said yes to a specific node, with its exact wording and tags read back to them. Praise, "fine", or silence is not agreement. Only after an explicit yes run `node graph/scripts/kg.mjs agree <id>`. A role must be agreed before its stories, and a story before its bullets.
+5. **Agreement is explicit.** Agreement means the user said yes to a specific node, with its exact wording and tags read back to them. Praise, "fine", or silence is not agreement. Only after an explicit yes run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs agree <id>`. A role must be agreed before its stories, and a story before its bullets.
 6. **Edits undo agreement.** Before changing an agreed node, say that it will need to be agreed again. Set its `status` to `drafted` and remove its `agreed_on` and `agreed_hash` lines, then make the change.
-7. **Validate after every write.** Run `node graph/scripts/kg.mjs validate`. Fix errors you caused before reporting. Report warnings as they are.
+7. **Validate after every write.** Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs validate`. Fix errors you caused before reporting. Report warnings as they are.
 8. **Do not write documents.** Resumes and letters belong to other skills.
 9. **Store only what fits a field.** The graph has no field for salary, age, marital status, health, photo or reasons for leaving a job. If the user volunteers these, say that the graph does not hold them and do not store them.
 
@@ -30,7 +30,7 @@ Turns what the user tells you into nodes in `graph/nodes/`, tagged, and agreed b
 | statement | `graph/nodes/statements/statement-<slug>.md` | `statement-<slug>` |
 | credential | `graph/nodes/credentials/credential-<slug>.md` | `credential-<slug>` |
 
-Ids are lowercase letters, digits and hyphens, and permanent. The file name is the id plus `.md`. Start from the matching file in `graph/templates/`.
+Ids are lowercase letters, digits and hyphens, and permanent. The file name is the id plus `.md`. Start from the matching file in `${CLAUDE_PLUGIN_ROOT}/templates/`.
 
 New nodes start at `status: captured` with `origin: user` when every word is the user's. Anything you proposed (wording or tags) is `status: drafted`; if any of its wording is yours, `origin: proposed`.
 
@@ -48,7 +48,7 @@ Ask for name and email (required), then phone, location, links, and, if wanted, 
 One role per step. Ask for: kind (job, volunteer, education, project, other), title, organisation, start and end (`YYYY-MM`, or `present`), location. Then ask for a description of the role in the user's own words and store it as the body.
 
 ### Record a story
-One story per step, attached to a role. Draw it out with the method's 20 Questions, asking one question at a time and following what the user says. Useful questions, from the 20 Questions list:
+One story per step, attached to a role. Draw it out with the interview questions in `${CLAUDE_PLUGIN_ROOT}/method/notes/06-interview-questions.md`, asking one question at a time and following what the user says. Useful questions:
 - Which work gave you the most satisfaction? What problem did you solve, or what did you build?
 - What was the situation, and what were you asked or aiming to do?
 - What did you do, step by step?
@@ -61,13 +61,13 @@ Store the answers as `## Situation`, `## Task`, `## Action`, `## Result`, and `#
 ### Write bullets from a story
 A bullet is one accomplishment statement, and it follows the method formula: action verb, object, context, result. Rules:
 - Build it from the user's own words in the story. Show the user their words and the bullet side by side and ask them for the final wording. If the user writes it, `origin: user`.
-- `verb` is the first word; `text` must start with it. `metrics` lists the figures quoted in `text`, each exactly as written there.
+- `verb` is the first word; `text` must start with it. Choose it from `${CLAUDE_PLUGIN_ROOT}/taxonomy/accomplishment-verbs.json`, the group that matches the result. `metrics` lists the figures quoted in `text`, each exactly as written there.
 - Use no figure the user did not give.
 - One story can have several bullets, one per competency it evidences. Use `tier` (`primary`, `secondary`, `tertiary`) for a set drawn from one story, as in the method's skills tier method.
 - `signature: yes` only if the user says the story or bullet is among their strongest.
 
 ### Tag
-Tags are ids from `graph/taxonomy/competencies.json` and `graph/taxonomy/skills.json`. For a story or bullet, show the user the candidate competencies (name and definition) and skills, say why each fits, and let them accept or reject each. Set only accepted tags. A skill that is not yet in the vocabulary is added only after the user agrees its name and category, with `node graph/scripts/kg.mjs skill-add <id> --name "<Name>" --category <category> [--aliases "a,b"]`. Tag a story with what it shows as a whole and each bullet with what that one statement evidences.
+Tags are ids from `${CLAUDE_PLUGIN_ROOT}/taxonomy/competencies.json` and `graph/taxonomy/skills.json` (or the plugin default `${CLAUDE_PLUGIN_ROOT}/taxonomy/skills.json` if you have none yet). For a story or bullet, show the user the candidate competencies (name and definition) and skills, say why each fits, and let them accept or reject each. Set only accepted tags. A skill that is not yet in the vocabulary is added only after the user agrees its name and category, with `node ${CLAUDE_PLUGIN_ROOT}/scripts/kg.mjs skill-add <id> --name "<Name>" --category <category> [--aliases "a,b"]`. Tag a story with what it shows as a whole and each bullet with what that one statement evidences.
 
 ### Record a statement or credential
 - **Statement:** one sentence in the user's words. `kind: availability` (set `valid_until` to the date it stops being true), `connection` (set `org`), `motivation` (set `org` if it is about one employer), or `other`. A statement has no body.

@@ -1,0 +1,12 @@
+{
+  "name": "ultimate-resume",
+  "owner": { "name": "0xr3x" },
+  "plugins": [
+    {
+      "name": "ultimate-resume",
+      "source": "./",
+      "description": "Career knowledge graph, tailored CVs and cover letters built only from agreed nodes in the user's own words.",
+      "version": "0.1.0"
+    }
+  ]
+}
