@@ -75,3 +75,17 @@ Because the graph holds roles, stories, bullets and tags as separate nodes, each
 ## 11. What the graph does not hold
 
 The course lists items that should never appear on a resume: salary history, age, marital status, health, photo, reasons for leaving a job, hobbies unrelated to the role, and graphics. The graph has no field for any of them.
+
+## 12. Things a letter needs that a role cannot hold (20, 21, 05)
+
+Three more parts of the course have a home in the graph:
+
+- **Personal connection and compliment (lecture 20).** The course opens a cover letter with a referral, a connection, or a sincere compliment. These are facts about you and an employer, so they are `statement` nodes with `kind: connection` or `motivation` and an `org`.
+- **Limited availability (lecture 21).** The course closes with a direct call to action and a statement of limited availability. That is a `statement` with `kind: availability`, and a `valid_until` date so it stops being used when it stops being true.
+- **Education, licences, awards, publications and languages (lecture 05, 16, 17).** The 20 Questions ask for these and the CV and professional formats feature them. They are `credential` nodes, which carry a title, issuer, date and level rather than a start and end.
+
+Statements and credentials follow the same agreement rule as every other node, and a document may use them only word for word.
+
+## 13. Choosing your strongest material (09, 10)
+
+The course advises leading with the strongest evidence for the position. The graph lets you say which material is yours to lead with: `signature: yes` on a story or bullet. It is a preference the user states, not a score the tool computes.
