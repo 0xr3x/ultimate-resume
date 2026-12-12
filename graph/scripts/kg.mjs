@@ -21,11 +21,14 @@ import { fileURLToPath } from 'node:url';
 
 const GRAPH = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const TYPES = ['person', 'role', 'story', 'bullet'];
+const TYPES = ['person', 'role', 'story', 'bullet', 'statement', 'credential'];
 const STATUSES = ['captured', 'drafted', 'agreed'];
 const ORIGINS = ['user', 'proposed'];
 const KINDS = ['job', 'volunteer', 'education', 'project', 'other'];
+const STATEMENT_KINDS = ['availability', 'connection', 'motivation', 'other'];
+const CREDENTIAL_KINDS = ['certification', 'licence', 'award', 'publication', 'language', 'other'];
 const TIERS = ['none', 'primary', 'secondary', 'tertiary'];
+const YESNO = ['yes', 'no'];
 const STORY_SECTIONS = ['Situation', 'Task', 'Action', 'Result', 'Evidence'];
 const STORY_REQUIRED = ['Situation', 'Action', 'Result'];
 
@@ -34,6 +37,8 @@ const REQUIRED = {
   role: ['id', 'type', 'kind', 'title', 'org', 'start', 'end', 'status', 'origin'],
   story: ['id', 'type', 'role', 'title', 'skills', 'competencies', 'status', 'origin'],
   bullet: ['id', 'type', 'story', 'text', 'verb', 'metrics', 'skills', 'competencies', 'status', 'origin'],
+  statement: ['id', 'type', 'kind', 'text', 'status', 'origin'],
+  credential: ['id', 'type', 'kind', 'title', 'status', 'origin'],
 };
 const LISTS = new Set(['skills', 'competencies', 'metrics', 'links']);
 const PERSON_SECTIONS = ['Summary'];
@@ -121,14 +126,29 @@ function contentOf(n) {
     return { type: 'role', id: f.id, kind: f.kind, title: f.title, org: f.org, start: f.start,
       end: f.end, location: f.location || '', origin: f.origin, sections: n.sections };
   }
+  // Optional fields are added only when set, so nodes agreed before a field
+  // existed keep their hash.
+  const signature = f.signature === 'yes' ? { signature: 'yes' } : {};
+  if (f.type === 'statement') {
+    return { type: 'statement', id: f.id, kind: f.kind, text: f.text, org: f.org || '',
+      valid_until: f.valid_until || '', origin: f.origin, sections: n.sections };
+  }
+  if (f.type === 'credential') {
+    return { type: 'credential', id: f.id, kind: f.kind, title: f.title, issuer: f.issuer || '',
+      date: f.date || '', level: f.level || '', detail: f.detail || '', skills: sorted(f.skills),
+      competencies: sorted(f.competencies), origin: f.origin, sections: n.sections };
+  }
   if (f.type === 'story') {
     return { type: 'story', id: f.id, role: f.role, title: f.title, skills: sorted(f.skills),
-      competencies: sorted(f.competencies), origin: f.origin, sections: n.sections };
+      competencies: sorted(f.competencies), ...signature, origin: f.origin, sections: n.sections };
   }
   return { type: 'bullet', id: f.id, story: f.story, text: f.text, verb: f.verb,
     metrics: sorted(f.metrics), skills: sorted(f.skills), competencies: sorted(f.competencies),
-    tier: f.tier || 'none', origin: f.origin, sections: n.sections };
+    tier: f.tier || 'none', ...signature, origin: f.origin, sections: n.sections };
 }
+
+const credentialLine = (f) => [f.title, f.issuer, f.date, f.level].filter(Boolean).join(', ');
+const today = () => new Date().toISOString().slice(0, 10);
 
 const hashOf = (n) => createHash('sha256').update(JSON.stringify(contentOf(n))).digest('hex');
 
@@ -171,7 +191,7 @@ function loadNodes(dir, errors) {
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH = /^\d{4}-\d{2}$/;
-const ID = /^(person|role|story|bullet)-[a-z0-9]+(-[a-z0-9]+)*$/;
+const ID = /^(person|role|story|bullet|statement|credential)-[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function validate(nodes, tax, errors, warnings) {
   const byId = new Map();
@@ -197,6 +217,18 @@ function validate(nodes, tax, errors, warnings) {
     for (const c of f.competencies || []) if (!tax.competencies.has(c)) err(`unknown competency "${c}"`);
     for (const s of f.skills || []) if (!tax.skills.has(s)) err(`unknown skill "${s}" (add it to taxonomy/skills.json first)`);
 
+    if (f.signature && !YESNO.includes(f.signature)) err(`signature must be one of ${YESNO.join(', ')}`);
+    if (f.type === 'statement') {
+      if (f.kind && !STATEMENT_KINDS.includes(f.kind)) err(`kind must be one of ${STATEMENT_KINDS.join(', ')}`);
+      if (f.valid_until && !DATE.test(f.valid_until)) err('valid_until must be YYYY-MM-DD');
+      else if (f.valid_until && f.valid_until < today()) warn(`expired on ${f.valid_until}; it will not be exported`);
+      if (n.sections.length) err('a statement has no body; put the wording in "text"');
+    }
+    if (f.type === 'credential') {
+      if (f.kind && !CREDENTIAL_KINDS.includes(f.kind)) err(`kind must be one of ${CREDENTIAL_KINDS.join(', ')}`);
+      if (f.date && !MONTH.test(f.date)) err('date must be YYYY-MM');
+      if (n.sections.length) err('a credential has no body; put extra wording in "detail"');
+    }
     if (f.type === 'person') {
       if (f.email && !/^\S+@\S+$/.test(f.email)) err('email must look like name@host');
       for (const [s] of n.sections) if (!PERSON_SECTIONS.includes(s)) err(`unknown section "## ${s}" (allowed: ${PERSON_SECTIONS.join(', ')})`);
@@ -406,6 +438,8 @@ function cmdStats(a) {
 
 const isAgreed = (n) => n.fm.status === 'agreed';
 const sectionMap = (n) => Object.fromEntries(n.sections);
+// An agreed statement is live until its valid_until date has passed.
+const liveStatement = (n) => n.fm.type === 'statement' && isAgreed(n) && (!n.fm.valid_until || n.fm.valid_until >= today());
 
 // export: everything a document generator may use, and nothing else.
 // Only agreed nodes appear with their content. Anything not agreed appears
@@ -430,14 +464,25 @@ function cmdExport(a) {
       const bullets = ctx.nodes.filter((n) => n.fm.type === 'bullet' && isAgreed(n) && n.fm.story === s.fm.id).map((b) => {
         note(b.fm);
         return { id: b.fm.id, text: b.fm.text, verb: b.fm.verb, metrics: b.fm.metrics, skills: b.fm.skills,
-          competencies: b.fm.competencies, tier: b.fm.tier || 'none' };
+          competencies: b.fm.competencies, tier: b.fm.tier || 'none', signature: b.fm.signature || 'no' };
       });
       return { id: s.fm.id, title: s.fm.title, skills: s.fm.skills, competencies: s.fm.competencies,
-        sections: sectionMap(s), bullets };
+        signature: s.fm.signature || 'no', sections: sectionMap(s), bullets };
     });
     return { id: r.fm.id, kind: r.fm.kind, title: r.fm.title, org: r.fm.org, start: r.fm.start, end: r.fm.end,
       location: r.fm.location || '', description: sectionMap(r)._intro || '', stories };
   }).sort((x, y) => roleOrder(y).localeCompare(roleOrder(x)));
+
+  const statements = ctx.nodes.filter(liveStatement).map((n) => ({
+    id: n.fm.id, kind: n.fm.kind, text: n.fm.text, org: n.fm.org || '', valid_until: n.fm.valid_until || '',
+  }));
+
+  const credentials = ctx.nodes.filter((n) => n.fm.type === 'credential' && isAgreed(n)).map((n) => {
+    note(n.fm);
+    return { id: n.fm.id, kind: n.fm.kind, title: n.fm.title, issuer: n.fm.issuer || '', date: n.fm.date || '',
+      level: n.fm.level || '', detail: n.fm.detail || '', skills: n.fm.skills || [],
+      competencies: n.fm.competencies || [], line: credentialLine(n.fm) };
+  }).sort((x, y) => (y.date || '').localeCompare(x.date || ''));
 
   const pending = ctx.nodes.filter((n) => !isAgreed(n) && n.fm.type !== 'person').map((n) => ({
     id: n.fm.id, type: n.fm.type, status: n.fm.status,
@@ -448,7 +493,7 @@ function cmdExport(a) {
     competencies: Object.fromEntries([...usedComps].map((c) => [c, { name: ctx.tax.competencies.get(c).name, cluster: ctx.tax.competencies.get(c).cluster }])),
     skills: Object.fromEntries([...usedSkills].map((s) => [s, { name: ctx.tax.skills.get(s).name, category: ctx.tax.skills.get(s).category }])),
   };
-  const json = `${JSON.stringify({ person, roles, tags, pending }, null, 2)}\n`;
+  const json = `${JSON.stringify({ person, roles, credentials, statements, tags, pending }, null, 2)}\n`;
   if (typeof a.out === 'string') {
     writeFileSync(resolve(a.out), json);
     console.error(`wrote ${a.out}`);
