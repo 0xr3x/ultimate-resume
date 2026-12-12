@@ -120,7 +120,7 @@ All commands accept `--dir <nodes dir>` and `--taxonomy <dir>`; the tests use th
 ```
 Plugin folder (${CLAUDE_PLUGIN_ROOT}):
   .claude-plugin/  plugin and marketplace manifests
-  skills/          load-data, cv, cover-letter
+  skills/          start, cv, cover-letter
   scripts/         kg.mjs (tool), test.sh
   docs/            graph.md (this file), schema.md (field reference)
   templates/       person.md, role.md, story.md, bullet.md, statement.md, credential.md

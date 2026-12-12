@@ -36,7 +36,7 @@ Your graph lives in `graph/` in your working folder. See [docs/graph.md](docs/gr
 ```
 Plugin folder (installed by /plugin install)
   .claude-plugin/  plugin and marketplace manifests
-  skills/          load-data, cv, cover-letter
+  skills/          start, cv, cover-letter
   scripts/         kg.mjs (tool), test.sh
   docs/            graph.md, schema.md
   templates/       starting file for each node type
@@ -54,7 +54,7 @@ Your folder (where you run Claude Code)
 
 ## The skills
 
-- `/ultimate-resume:load-data` records what you tell it as graph nodes, in your words, one step at a time, and records your agreement to each node. It is the only skill that writes to `graph/nodes/`.
+- `/ultimate-resume:start` guides you through building the graph: it checks what you already have, asks one question at a time, records your answers as nodes in your words, and records your agreement to each node. You can also ask it for a single step, such as adding or revising one node. It is the only skill that writes to `graph/nodes/`.
 - `/ultimate-resume:cv` writes `resumes/<posting>.md`.
 - `/ultimate-resume:cover-letter` writes `cover-letters/<posting>.md`.
 
