@@ -1,0 +1,11 @@
+{
+  "source": "Fictional skills used only by the example graph in graph/examples.",
+  "categories": [
+    { "id": "research", "name": "Research", "verbs": ["analyzed"] },
+    { "id": "teaching", "name": "Teaching", "verbs": ["trained"] }
+  ],
+  "skills": [
+    { "id": "data-analysis", "name": "Data analysis", "category": "research", "aliases": ["analytics", "data analytics"] },
+    { "id": "support-scripting", "name": "Support scripting", "category": "teaching", "aliases": ["call scripts", "playbooks"] }
+  ]
+}
