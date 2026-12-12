@@ -1,6 +1,6 @@
 ---
-name: cover-letter-builder
-description: Write a cover letter for one job posting from the agreed nodes of the career knowledge graph, using the course's A.I.D.A. structure and quoting the user's bullets word for word. Also writes follow-up letters. Use when the user types /cover-letter-builder, or asks for a cover letter, application letter or follow-up letter.
+name: cover-letter
+description: Write a cover letter for one job posting from the agreed nodes of the career knowledge graph, using the course's A.I.D.A. structure and quoting the user's bullets word for word. Also writes follow-up letters. Use when the user types /ultimate-resume:cover-letter, or asks for a cover letter, application letter or follow-up letter.
 ---
 
 # Cover letter builder

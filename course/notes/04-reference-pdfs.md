@@ -40,5 +40,5 @@ The 19 course PDFs are in `course/pdfs/` and their text in `course/pdfs/text/`. 
 
 - Verb lists, the accomplishment-statement formula and the tier-method examples guide how a bullet is worded when it is captured into the graph. Once agreed, a bullet is quoted as written and is never reworded by a document skill.
 - "List of Core Competencies" and "Typical Competencies for Certain Professions" are the source of the competency vocabulary in `graph/taxonomy/competencies.json`, and guide mapping a posting to competency tags.
-- The four sample resumes (chronological, functional, combination, direct competency) show the arrangements `resume-builder` can produce from the same agreed bullets.
-- The Enterprise Architecture letter is the structural model for `cover-letter-builder`: an opening tied to the employer, proof bullets, and a direct close.
+- The four sample resumes (chronological, functional, combination, direct competency) show the arrangements `ultimate-resume:cv` can produce from the same agreed bullets.
+- The Enterprise Architecture letter is the structural model for `ultimate-resume:cover-letter`: an opening tied to the employer, proof bullets, and a direct close.

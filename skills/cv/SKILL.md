@@ -1,6 +1,6 @@
 ---
-name: resume-builder
-description: Build a tailored resume or CV for one job posting using only agreed nodes from the career knowledge graph, quoting the user's bullets word for word. Use when the user types /resume-builder, or asks to write, tailor or rebuild a resume or CV.
+name: cv
+description: Build a tailored resume or CV for one job posting using only agreed nodes from the career knowledge graph, quoting the user's bullets word for word. Use when the user types /ultimate-resume:cv, or asks to write, tailor or rebuild a resume or CV.
 ---
 
 # Resume builder

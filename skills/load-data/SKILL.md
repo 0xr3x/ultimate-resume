@@ -1,6 +1,6 @@
 ---
-name: graph-builder
-description: Build and maintain the career knowledge graph from what the user tells you, one step at a time, in the user's own words, using the method from the resume-writing course. Records people, roles, stories, bullets, credentials and statements, tags them against the competency and skill vocabulary, and records the user's agreement. Use when the user types /graph-builder, or asks to add, review, tag, revise or agree to anything in the graph.
+name: load-data
+description: Build and maintain the career knowledge graph from what the user tells you, one step at a time, in the user's own words, using the method from the resume-writing course. Records people, roles, stories, bullets, credentials and statements, tags them against the competency and skill vocabulary, and records the user's agreement. Use when the user types /ultimate-resume:load-data, or asks to add, review, tag, revise or agree to anything in the graph.
 ---
 
 # Graph builder

@@ -23,13 +23,13 @@ course/            notes/ (committed); transcripts/ and pdfs/ (local only)
 jobs/              job postings, one per file
 resumes/           generated resumes
 cover-letters/     generated cover letters
-.claude/skills/    graph-builder, resume-builder, cover-letter-builder
+skills/            load-data, cv, cover-letter (plugin "ultimate-resume")
 ```
 
 ## The skills
 
-- `/graph-builder` records what you tell it as graph nodes, in your words, one step at a time, and records your agreement to each node. It is the only skill that writes to `graph/nodes/`.
-- `/resume-builder` writes `resumes/<posting>.md`.
-- `/cover-letter-builder` writes `cover-letters/<posting>.md`.
+- `/ultimate-resume:load-data` records what you tell it as graph nodes, in your words, one step at a time, and records your agreement to each node. It is the only skill that writes to `graph/nodes/`.
+- `/ultimate-resume:cv` writes `resumes/<posting>.md`.
+- `/ultimate-resume:cover-letter` writes `cover-letters/<posting>.md`.
 
 The two document skills read only the graph, through `node graph/scripts/kg.mjs export`, plus the job posting in `jobs/`. They quote agreed bullets, credentials and statements word for word and check their output with `node graph/scripts/kg.mjs verify`.
