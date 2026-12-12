@@ -16,7 +16,7 @@ In Claude Code, run:
 /plugin install ultimate-resume@ultimate-resume
 ```
 
-Then start Claude Code in the folder where you want your data kept. The skills create `graph/`, `jobs/`, `resumes/` and `cover-letters/` there. Your data is never written inside the plugin.
+Then start Claude Code in the folder where you want your data kept. The skills create `graph/`, `jobs/`, `resumes/` and `cover-letters/` there; `applications/` is yours to start from `templates/application.md`. Your data is never written inside the plugin.
 
 ## The graph
 
@@ -47,6 +47,7 @@ Plugin folder (installed by /plugin install)
 Your folder (where you run Claude Code)
   graph/           nodes/ (your graph), taxonomy/skills.json (your skills), build/
   jobs/            job postings, one per file
+  applications/    one application record per posting (status, dates, files sent)
   resumes/         generated resumes
   cover-letters/   generated cover letters
 ```

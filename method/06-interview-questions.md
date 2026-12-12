@@ -47,6 +47,7 @@ These are original questions, written for this plugin. Their coverage matches a 
 18. Which technical skills, tools or languages would you bring to the role that a reader might not see from your titles?
 19. Which professional groups, volunteer roles or committees have you been part of, and what did you do in them?
 20. Have you published or presented anything? Note the title and the place.
+21. Think of experiences outside paid work: study, family responsibilities, volunteering, or a project you ran for others. What did each one require of you, and what did you do? Capture the skills each one shows, since they count as evidence too.
 
 ## Fit
 

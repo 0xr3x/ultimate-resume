@@ -16,6 +16,17 @@ Each competency the target role lists needs at least one bullet of evidence in t
 
 Gather the material before you write anything. The interview questions in [06-interview-questions.md](06-interview-questions.md) draw out roles, stories, results, people, credentials and the reasons an employer should hire you. Capture each answer as a graph node, and agree to it, before it can appear in a document.
 
+## Transferable skills
+
+Skills gained outside paid work count as evidence too: study, family responsibilities, volunteering, or a project run for others. Start from those experiences, list the skills each one needed, and only then ask which role they fit. Employers who hire for skills rather than titles look first for adaptability, communication, problem-solving and teamwork, which is why this lens supports the functional and combination formats in [02-resume-formats.md](02-resume-formats.md).
+
+Two of those skills have no exact entry in `taxonomy/competencies.json`, and the mapping is a judgement, not a match:
+
+- **Handling ambiguity** (working when the task or the answer is unclear) is closest to *Flexibility*, whose aliases include adaptability and agility.
+- **Composure under pressure** (keeping steady when things go wrong) is closest to *Stress Management*, whose aliases include resilience and composure.
+
+Record these mappings in your notes rather than forcing a tag. Changing the taxonomy is a separate decision, to be made once for the whole vocabulary, not one course at a time.
+
 ## Applicant tracking systems
 
 Many employers use an applicant tracking system (ATS) to store and sort applications before a person reads them. Such systems read the text of the resume, look for the posting's keywords, and sometimes struggle with tables, text boxes, graphics, headers and footers, or unusual section names. The safe approach is a plain structure: a single column, standard headings such as "Experience" and "Education", and text that a parser can read in order.
@@ -74,3 +85,11 @@ Avoid graphics, progress bars and skill ratings. A claim needs evidence, not a s
 Check for errors before you send anything. A single typo can be enough for a reader to stop, and the tool cannot catch every mistake in the prose you write yourself.
 
 Finally, leave out anything that does not help you get an interview for this role. A true achievement can still weaken a resume if it is unrelated to the job being sought.
+
+## Tracking applications
+
+Each posting in `jobs/` has one matching record in `applications/`, named with the same slug (for example `jobs/acme-data-analyst.md` and `applications/acme-data-analyst.md`). The slug already ties a posting to its resume in `resumes/` and its letter in `cover-letters/`; the record adds what was sent, when, and what happened next. Start a record from [templates/application.md](../templates/application.md).
+
+The record holds dates, status and the file names sent, and nothing else about you. It is never a source of wording or facts for a document: the resume and cover letter skills read only the graph and the posting. Keep the names of people you contacted in your own notes, not in the record, since they are third parties.
+
+Status moves in one direction through these values: `planned`, `applied`, `interview`, `offer`, `rejected`, `withdrawn`. Add a dated line in the body for each event (a call, an interview, a follow-up sent), and set `next_action` and `next_date` so the next step is visible. Keep the record in the folder where you run Claude Code; it is yours and is not part of the plugin.
