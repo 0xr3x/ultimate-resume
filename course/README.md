@@ -6,7 +6,9 @@
 - **Specialization:** Interviewing and Resume Writing in English
 - **Length:** about 2 weeks at 10 hours a week; 9 assignments (some AI-graded)
 
-The lecture you pointed to, `writing-strong-accomplishment-statements` (lecture id `DRqb6`), is part of Module 1. Coursera only serves lecture pages to enrolled learners, so the lecture URL returns "page not found" to anyone not signed in.
+**How the course is used here:** as the method for building the career knowledge graph in `graph/`. Each technique the course teaches (the 20 questions, STAR stories, quantified accomplishment statements, competencies, the skills tier method, keyword matching) corresponds to a node type, a field or a rule in the graph. The mapping is in `notes/05-knowledge-graph-method.md`.
+
+Coursera only serves lecture pages to enrolled learners, so the lecture URLs return "page not found" to anyone not signed in.
 
 ## Module outline (from the public course page)
 
