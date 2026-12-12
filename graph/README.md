@@ -20,6 +20,8 @@ role ◄── story ◄── bullet
 | Node | What it is | Lives in |
 |---|---|---|
 | person | You: name, contact details, optional summary (exactly one) | `nodes/person/` |
+| statement | One sentence of yours a document may use as its own line: availability, a connection, motivation | `nodes/statements/` |
+| credential | A certification, licence, award, publication or language | `nodes/credentials/` |
 | role | A job, volunteer post, degree, project or other period | `nodes/roles/` |
 | story | One situation → task → action → result, in your own words | `nodes/stories/` |
 | bullet | One accomplishment statement taken from a story | `nodes/bullets/` |
@@ -85,13 +87,19 @@ Counts nodes by status and shows how many agreed bullets evidence each competenc
 node graph/scripts/kg.mjs export
 ```
 
-Prints JSON of everything a document may use: the agreed person, agreed roles with their agreed stories and bullets (newest role first), the names of the tags used, and a `pending` list of nodes that are not agreed, as ids and tags only. This is the one way documents read the graph. Refuses to run while there are errors.
+Prints JSON of everything a document may use: the agreed person, agreed roles with their agreed stories and bullets (newest role first), agreed credentials each with a ready-made `line`, live agreed statements, the names of the tags used, and a `pending` list of nodes that are not agreed, as ids and tags only. This is the one way documents read the graph. Refuses to run while there are errors.
 
 ```bash
-node graph/scripts/kg.mjs verify <document.md> [--posting <file>]
+node graph/scripts/kg.mjs verify <document.md> [--posting <file>] [--no-prose]
 ```
 
-Checks a finished document: every list item must be the exact text of an agreed bullet, and every figure in prose must come from agreed content or the posting.
+Checks a finished document: every list item must be the exact text of an agreed bullet or the line of an agreed credential, a line equal to a live agreed statement is accepted, and every figure in prose must come from agreed content or the posting. `--no-prose` additionally rejects any other prose, which is how resumes are checked.
+
+```bash
+node graph/scripts/kg.mjs skill-add <id> --name "<Name>" --category <category-id> [--aliases "a,b"]
+```
+
+Adds one skill to `taxonomy/skills.json`, keeping the file valid. Run only after you have agreed to the skill and its name.
 
 ```bash
 node graph/scripts/kg.mjs build
@@ -113,9 +121,9 @@ All commands accept `--dir <nodes dir>` and `--taxonomy <dir>`; the tests use th
 graph/
   README.md        this file
   schema.md        field reference and validation rules
-  nodes/           your graph: person/, roles/, stories/, bullets/  (empty until populated)
+  nodes/           your graph: person/, roles/, stories/, bullets/, statements/, credentials/  (empty until populated)
   taxonomy/        competencies.json, skills.json
-  templates/       person.md, role.md, story.md, bullet.md
+  templates/       person.md, role.md, story.md, bullet.md, statement.md, credential.md
   examples/        a fictional, fully agreed graph for tests and reference
   scripts/         kg.mjs (tool), test.sh
   build/           generated graph.json (git-ignored)
