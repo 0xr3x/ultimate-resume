@@ -104,6 +104,10 @@ Only when the user asks for one. Three short paragraphs, one page, written the d
 
 Run `verify` on it as above.
 
+## Before you finish
+
+Check the letter against the points in ${CLAUDE_PLUGIN_ROOT}/method/03-cover-letter.md, under "Before you finish", and report any point you could not meet in the final message.
+
 ## Final message
 
 State the file path and the `verify` result. List what was left out because no agreed statement or node supported it. Do not suggest what to do about it.
