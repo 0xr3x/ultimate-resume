@@ -137,5 +137,73 @@ sed -i 's/^id: .*/id: person-second/' "$WORK/n/person/person-second.md"
 check "a second person node is caught" 1 $KG validate --dir "$WORK/n" $TAX
 contains "message says only one person" "only one person node"
 
+fresh
+check "export includes live statements and credentials" 0 $KG export --dir "$WORK/n" $TAX
+contains "export has the availability statement" "I can start on 2027-02-01"
+contains "export has a credential line" '"line": "Customer Support Professional Certificate, Example Institute, 2022-06"'
+contains "export marks signature bullets" '"signature": "yes"'
+
+fresh
+sed -i 's/^valid_until: .*/valid_until: 2000-01-01/' "$WORK/n/statements/statement-example-availability.md"
+$KG agree statement-example-availability --dir "$WORK/n" $TAX >/dev/null
+check "an expired statement warns but validates" 0 $KG validate --dir "$WORK/n" $TAX
+contains "warning says it expired" "expired on 2000-01-01"
+check "export drops the expired statement" 0 $KG export --dir "$WORK/n" $TAX
+lacks "expired statement text is not exported" "I can start on 2027-02-01"
+
+fresh
+sed -i 's/^signature: yes/signature: maybe/' "$WORK/n/bullets/bullet-example-rewrote-scripts.md"
+check "bad signature value is caught" 1 $KG validate --dir "$WORK/n" $TAX
+contains "message lists the allowed values" "signature must be one of yes, no"
+
+fresh
+printf '\nSome body text.\n' >> "$WORK/n/statements/statement-example-connection.md"
+check "a statement with a body is caught" 1 $KG validate --dir "$WORK/n" $TAX
+
+fresh
+sed -i 's/^date: 2022-06/date: June 2022/' "$WORK/n/credentials/credential-example-certificate.md"
+check "a malformed credential date is caught" 1 $KG validate --dir "$WORK/n" $TAX
+
+fresh
+cat > "$WORK/cv2.md" <<'DOC'
+# Alex Example
+Springfield · alex@example.com · 555-0100 · linkedin.com/in/alex-example
+
+## Summary
+Support analyst who finds out why customers are confused and fixes the
+cause.
+
+## Core competencies
+Analytical Thinking · Fostering Innovation · Developing Others
+
+## Experience
+### Support Analyst, Example Corp (2021-03 – 2023-08)
+- Rewrote the phone support scripts, cutting average call time 51% in six months.
+
+## Credentials
+- Customer Support Professional Certificate, Example Institute, 2022-06
+- Spanish, Professional working proficiency
+DOC
+check "verify --no-prose accepts a clean CV" 0 $KG verify "$WORK/cv2.md" --no-prose --dir "$WORK/n" $TAX
+
+{ cat "$WORK/cv2.md"; echo "I can start on 2027-02-01, with four weeks' notice at my current job."; } > "$WORK/cv3.md"
+check "verify accepts a live agreed statement as a line" 0 $KG verify "$WORK/cv3.md" --no-prose --dir "$WORK/n" $TAX
+
+{ cat "$WORK/cv2.md"; echo 'I am a dedicated leader who consistently delivers outstanding results for every team.'; } > "$WORK/cv4.md"
+check "verify --no-prose rejects unagreed prose" 1 $KG verify "$WORK/cv4.md" --no-prose --dir "$WORK/n" $TAX
+contains "message says prose is not allowed" "prose is not allowed"
+check "verify without --no-prose lets figure-free prose pass" 0 $KG verify "$WORK/cv4.md" --dir "$WORK/n" $TAX
+
+sed 's/Example Institute, 2022-06/Example Institute, 2021-06/' "$WORK/cv2.md" > "$WORK/cv5.md"
+check "verify rejects an altered credential line" 1 $KG verify "$WORK/cv5.md" --dir "$WORK/n" $TAX
+contains "message names bullet or credential" "agreed bullet or credential"
+
+cp -r "$GRAPH/examples/taxonomy" "$WORK/tax"
+check "skill-add adds a skill" 0 $KG skill-add python --name Python --category research --aliases "py, python3" --taxonomy "$WORK/tax"
+if node -e "const d=JSON.parse(require('fs').readFileSync('$WORK/tax/skills.json','utf8')); process.exit(d.skills.some(s=>s.id==='python'&&s.aliases.length===2)?0:1)"; then pass=$((pass + 1)); else fail=$((fail + 1)); echo "FAIL: skills.json lacks the new skill"; fi
+check "skill-add refuses a duplicate" 1 $KG skill-add python --name Python --category research --taxonomy "$WORK/tax"
+check "skill-add refuses an unknown category" 1 $KG skill-add rust --name Rust --category nonsense --taxonomy "$WORK/tax"
+check "skill-add refuses a bad id" 1 $KG skill-add "Bad Id" --name Bad --category research --taxonomy "$WORK/tax"
+
 echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]
