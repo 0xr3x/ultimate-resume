@@ -1,0 +1,47 @@
+{
+  "source": "31 core competencies from Cripe & Mansfield, The Value-Added Employee (course reading 'List of Core Competencies'). Definitions are short paraphrases; aliases are keyword variants used to match job postings and are free to extend.",
+  "clusters": [
+    { "id": "leading-others", "name": "Leading Others" },
+    { "id": "communication-influencing", "name": "Communication and Influencing" },
+    { "id": "problem-solving", "name": "Preventing and Solving Problems" },
+    { "id": "achieving-results", "name": "Achieving Results" },
+    { "id": "self-management", "name": "Self-Management" }
+  ],
+  "competencies": [
+    { "id": "establishing-focus", "name": "Establishing Focus", "cluster": "leading-others", "definition": "Setting goals that support the business mission and making sure the team understands them.", "aliases": ["goal setting", "vision", "alignment", "strategic direction"] },
+    { "id": "providing-motivational-support", "name": "Providing Motivational Support", "cluster": "leading-others", "definition": "Raising other people's commitment to their work through recognition and encouragement.", "aliases": ["motivating", "recognition", "morale", "engagement"] },
+    { "id": "fostering-teamwork", "name": "Fostering Teamwork", "cluster": "leading-others", "definition": "Working well in a team and, as a leader, getting groups to work together.", "aliases": ["team building", "teamwork", "cross-functional collaboration"] },
+    { "id": "empowering-others", "name": "Empowering Others", "cluster": "leading-others", "definition": "Delegating real responsibility and trusting people to decide how to reach goals.", "aliases": ["delegation", "autonomy", "ownership"] },
+    { "id": "managing-change", "name": "Managing Change", "cluster": "leading-others", "definition": "Supporting, initiating and implementing organizational change and helping others through it.", "aliases": ["change management", "transformation", "transition", "process improvement"] },
+    { "id": "developing-others", "name": "Developing Others", "cluster": "leading-others", "definition": "Coaching and delegating so that other people build their capabilities.", "aliases": ["coaching", "mentoring", "training", "talent development"] },
+    { "id": "managing-performance", "name": "Managing Performance", "cluster": "leading-others", "definition": "Setting clear goals and expectations, tracking progress, giving feedback and addressing problems early.", "aliases": ["performance management", "kpis", "feedback", "accountability"] },
+
+    { "id": "attention-to-communication", "name": "Attention to Communication", "cluster": "communication-influencing", "definition": "Making sure information reaches the people who need it.", "aliases": ["stakeholder updates", "reporting", "status communication"] },
+    { "id": "oral-communication", "name": "Oral Communication", "cluster": "communication-influencing", "definition": "Expressing ideas clearly and concisely in conversation and presentations.", "aliases": ["presenting", "public speaking", "verbal communication"] },
+    { "id": "written-communication", "name": "Written Communication", "cluster": "communication-influencing", "definition": "Writing clearly, concisely and for the audience.", "aliases": ["writing", "documentation", "technical writing", "business writing"] },
+    { "id": "persuasive-communication", "name": "Persuasive Communication", "cluster": "communication-influencing", "definition": "Planning and delivering messages that change minds and have impact.", "aliases": ["pitching", "storytelling", "presentations"] },
+    { "id": "interpersonal-awareness", "name": "Interpersonal Awareness", "cluster": "communication-influencing", "definition": "Noticing and anticipating other people's concerns and feelings, and responding with empathy.", "aliases": ["empathy", "emotional intelligence", "active listening"] },
+    { "id": "influencing-others", "name": "Influencing Others", "cluster": "communication-influencing", "definition": "Gaining support for ideas, proposals and solutions.", "aliases": ["stakeholder management", "buy-in", "negotiation", "persuasion"] },
+    { "id": "building-collaborative-relationships", "name": "Building Collaborative Relationships", "cluster": "communication-influencing", "definition": "Developing partnerships inside and outside the organization that provide help and information.", "aliases": ["partnerships", "relationship building", "networking", "alliances"] },
+    { "id": "customer-orientation", "name": "Customer Orientation", "cluster": "communication-influencing", "definition": "Showing concern for satisfying internal and external customers.", "aliases": ["customer service", "customer focus", "client satisfaction", "customer success"] },
+
+    { "id": "diagnostic-information-gathering", "name": "Diagnostic Information Gathering", "cluster": "problem-solving", "definition": "Finding out what information is needed and drawing it out of the right sources.", "aliases": ["discovery", "requirements gathering", "root cause investigation", "interviewing"] },
+    { "id": "analytical-thinking", "name": "Analytical Thinking", "cluster": "problem-solving", "definition": "Tackling problems with a logical, systematic, step-by-step approach.", "aliases": ["analysis", "problem solving", "data analysis", "critical thinking"] },
+    { "id": "forward-thinking", "name": "Forward Thinking", "cluster": "problem-solving", "definition": "Anticipating consequences and preparing for contingencies.", "aliases": ["planning", "risk management", "contingency planning", "forecasting"] },
+    { "id": "conceptual-thinking", "name": "Conceptual Thinking", "cluster": "problem-solving", "definition": "Finding solutions through a holistic, abstract or theoretical view.", "aliases": ["systems thinking", "pattern recognition", "frameworks", "architecture"] },
+    { "id": "strategic-thinking", "name": "Strategic Thinking", "cluster": "problem-solving", "definition": "Analyzing the organization's competitive position and developing long-term strategy.", "aliases": ["strategy", "market analysis", "competitive analysis", "roadmap"] },
+    { "id": "technical-expertise", "name": "Technical Expertise", "cluster": "problem-solving", "definition": "Depth of knowledge and skill in a technical area, applied to solve problems.", "aliases": ["subject matter expertise", "domain expertise", "technical depth"] },
+
+    { "id": "initiative", "name": "Initiative", "cluster": "achieving-results", "definition": "Doing what needs doing before being asked.", "aliases": ["self-starter", "proactive", "ownership"] },
+    { "id": "entrepreneurial-orientation", "name": "Entrepreneurial Orientation", "cluster": "achieving-results", "definition": "Spotting and seizing profitable opportunities; taking calculated risks.", "aliases": ["business development", "new business", "growth", "opportunity identification"] },
+    { "id": "fostering-innovation", "name": "Fostering Innovation", "cluster": "achieving-results", "definition": "Developing or sponsoring new and better methods, products or technologies.", "aliases": ["innovation", "new product development", "creativity", "invention"] },
+    { "id": "results-orientation", "name": "Results Orientation", "cluster": "achieving-results", "definition": "Setting challenging goals, focusing effort and meeting or exceeding them.", "aliases": ["achievement", "goal attainment", "target delivery", "exceeding targets"] },
+    { "id": "thoroughness", "name": "Thoroughness", "cluster": "achieving-results", "definition": "Making sure work and information are complete and accurate; following up.", "aliases": ["attention to detail", "quality assurance", "accuracy", "follow-through"] },
+    { "id": "decisiveness", "name": "Decisiveness", "cluster": "achieving-results", "definition": "Making difficult decisions in a timely way.", "aliases": ["decision making", "judgement", "taking charge"] },
+
+    { "id": "self-confidence", "name": "Self Confidence", "cluster": "self-management", "definition": "Faith in one's own ideas and willingness to take an independent position.", "aliases": ["conviction", "assertiveness", "speaking up"] },
+    { "id": "stress-management", "name": "Stress Management", "cluster": "self-management", "definition": "Staying effective under pressure and in the face of hostility.", "aliases": ["working under pressure", "resilience", "composure", "crisis handling"] },
+    { "id": "personal-credibility", "name": "Personal Credibility", "cluster": "self-management", "definition": "Being seen as responsible, reliable and trustworthy.", "aliases": ["reliability", "integrity", "trustworthiness", "accountability"] },
+    { "id": "flexibility", "name": "Flexibility", "cluster": "self-management", "definition": "Openness to new ways of doing things and willingness to change one's approach.", "aliases": ["adaptability", "agility", "versatility", "learning agility"] }
+  ]
+}

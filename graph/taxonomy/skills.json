@@ -1,0 +1,15 @@
+{
+  "source": "Categories follow the skill groups in the course reading 'Action Verbs to Refer to Skills'. Each category lists verbs that typically start an accomplishment statement in that area. The skills list starts empty: a skill is added here, with the user's agreement, before any node can use its id.",
+  "categories": [
+    { "id": "management-leadership", "name": "Management and Leadership", "verbs": ["directed", "led", "managed", "coordinated", "delegated", "oversaw", "planned", "organized"] },
+    { "id": "communication-people", "name": "Communication and People", "verbs": ["presented", "negotiated", "persuaded", "wrote", "facilitated", "mediated", "consulted", "collaborated"] },
+    { "id": "research", "name": "Research", "verbs": ["analyzed", "investigated", "evaluated", "surveyed", "identified", "tested", "measured", "researched"] },
+    { "id": "technical", "name": "Technical", "verbs": ["built", "designed", "developed", "engineered", "programmed", "configured", "maintained", "installed"] },
+    { "id": "teaching", "name": "Teaching", "verbs": ["trained", "coached", "instructed", "mentored", "guided", "educated", "advised", "enabled"] },
+    { "id": "financial-data", "name": "Financial and Data", "verbs": ["budgeted", "forecasted", "reconciled", "audited", "calculated", "allocated", "appraised", "projected"] },
+    { "id": "creative", "name": "Creative", "verbs": ["created", "designed", "conceptualized", "originated", "founded", "illustrated", "launched", "pioneered"] },
+    { "id": "helping", "name": "Helping", "verbs": ["supported", "resolved", "advocated", "counseled", "assisted", "served", "referred", "rehabilitated"] },
+    { "id": "organization-detail", "name": "Organization and Detail", "verbs": ["streamlined", "systematized", "standardized", "cataloged", "scheduled", "processed", "filed", "verified"] }
+  ],
+  "skills": []
+}
