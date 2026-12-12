@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const GRAPH = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const TYPES = ['role', 'story', 'bullet'];
+const TYPES = ['person', 'role', 'story', 'bullet'];
 const STATUSES = ['captured', 'drafted', 'agreed'];
 const ORIGINS = ['user', 'proposed'];
 const KINDS = ['job', 'volunteer', 'education', 'project', 'other'];
@@ -28,11 +28,13 @@ const STORY_SECTIONS = ['Situation', 'Task', 'Action', 'Result', 'Evidence'];
 const STORY_REQUIRED = ['Situation', 'Action', 'Result'];
 
 const REQUIRED = {
+  person: ['id', 'type', 'name', 'email', 'status', 'origin'],
   role: ['id', 'type', 'kind', 'title', 'org', 'start', 'end', 'status', 'origin'],
   story: ['id', 'type', 'role', 'title', 'skills', 'competencies', 'status', 'origin'],
   bullet: ['id', 'type', 'story', 'text', 'verb', 'metrics', 'skills', 'competencies', 'status', 'origin'],
 };
-const LISTS = new Set(['skills', 'competencies', 'metrics']);
+const LISTS = new Set(['skills', 'competencies', 'metrics', 'links']);
+const PERSON_SECTIONS = ['Summary'];
 
 // ---------------------------------------------------------------- parsing
 
@@ -109,6 +111,10 @@ function walk(dir) {
 function contentOf(n) {
   const f = n.fm;
   const sorted = (a) => [...(a || [])].sort();
+  if (f.type === 'person') {
+    return { type: 'person', id: f.id, name: f.name, email: f.email, phone: f.phone || '',
+      location: f.location || '', links: sorted(f.links), origin: f.origin, sections: n.sections };
+  }
   if (f.type === 'role') {
     return { type: 'role', id: f.id, kind: f.kind, title: f.title, org: f.org, start: f.start,
       end: f.end, location: f.location || '', origin: f.origin, sections: n.sections };
@@ -163,7 +169,7 @@ function loadNodes(dir, errors) {
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH = /^\d{4}-\d{2}$/;
-const ID = /^(role|story|bullet)-[a-z0-9]+(-[a-z0-9]+)*$/;
+const ID = /^(person|role|story|bullet)-[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function validate(nodes, tax, errors, warnings) {
   const byId = new Map();
@@ -189,6 +195,10 @@ function validate(nodes, tax, errors, warnings) {
     for (const c of f.competencies || []) if (!tax.competencies.has(c)) err(`unknown competency "${c}"`);
     for (const s of f.skills || []) if (!tax.skills.has(s)) err(`unknown skill "${s}" (add it to taxonomy/skills.json first)`);
 
+    if (f.type === 'person') {
+      if (f.email && !/^\S+@\S+$/.test(f.email)) err('email must look like name@host');
+      for (const [s] of n.sections) if (!PERSON_SECTIONS.includes(s)) err(`unknown section "## ${s}" (allowed: ${PERSON_SECTIONS.join(', ')})`);
+    }
     if (f.type === 'role') {
       if (f.kind && !KINDS.includes(f.kind)) err(`kind must be one of ${KINDS.join(', ')}`);
       if (f.start && !MONTH.test(f.start)) err('start must be YYYY-MM');
@@ -219,6 +229,8 @@ function validate(nodes, tax, errors, warnings) {
       else if (f.agreed_hash !== hashOf(n)) err('changed since it was agreed; the user must agree to it again');
     }
   }
+
+  if (nodes.filter((n) => n.fm.type === 'person').length > 1) errors.push('person: only one person node is allowed');
 
   // references and hierarchy
   for (const n of byId.values()) {
