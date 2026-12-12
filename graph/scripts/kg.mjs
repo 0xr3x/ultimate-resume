@@ -7,6 +7,8 @@
 //   node graph/scripts/kg.mjs build [--dir <nodes dir>] [--out <file>]
 //   node graph/scripts/kg.mjs query [--competency <id>] [--skill <id>] [--all]
 //   node graph/scripts/kg.mjs stats
+//   node graph/scripts/kg.mjs export [--out <file>]
+//   node graph/scripts/kg.mjs verify <document.md> [--posting <file>]
 //
 // Options common to all commands:
 //   --dir <path>       nodes directory (default: graph/nodes)
@@ -402,9 +404,120 @@ function cmdStats(a) {
   return 0;
 }
 
+const isAgreed = (n) => n.fm.status === 'agreed';
+const sectionMap = (n) => Object.fromEntries(n.sections);
+
+// export: everything a document generator may use, and nothing else.
+// Only agreed nodes appear with their content. Anything not agreed appears
+// only as an id with its tags, so a generator can say it exists but cannot
+// quote it.
+function cmdExport(a) {
+  const ctx = setup(a);
+  if (ctx.errors.length) { report(ctx); return 1; }
+  const usedSkills = new Set();
+  const usedComps = new Set();
+  const note = (f) => { (f.skills || []).forEach((s) => usedSkills.add(s)); (f.competencies || []).forEach((c) => usedComps.add(c)); };
+
+  const p = ctx.nodes.find((n) => n.fm.type === 'person' && isAgreed(n));
+  const person = p ? {
+    id: p.fm.id, name: p.fm.name, email: p.fm.email, phone: p.fm.phone || '',
+    location: p.fm.location || '', links: p.fm.links || [], summary: sectionMap(p).Summary || '',
+  } : null;
+
+  const roles = ctx.nodes.filter((n) => n.fm.type === 'role' && isAgreed(n)).map((r) => {
+    const stories = ctx.nodes.filter((n) => n.fm.type === 'story' && isAgreed(n) && n.fm.role === r.fm.id).map((s) => {
+      note(s.fm);
+      const bullets = ctx.nodes.filter((n) => n.fm.type === 'bullet' && isAgreed(n) && n.fm.story === s.fm.id).map((b) => {
+        note(b.fm);
+        return { id: b.fm.id, text: b.fm.text, verb: b.fm.verb, metrics: b.fm.metrics, skills: b.fm.skills,
+          competencies: b.fm.competencies, tier: b.fm.tier || 'none' };
+      });
+      return { id: s.fm.id, title: s.fm.title, skills: s.fm.skills, competencies: s.fm.competencies,
+        sections: sectionMap(s), bullets };
+    });
+    return { id: r.fm.id, kind: r.fm.kind, title: r.fm.title, org: r.fm.org, start: r.fm.start, end: r.fm.end,
+      location: r.fm.location || '', description: sectionMap(r)._intro || '', stories };
+  }).sort((x, y) => roleOrder(y).localeCompare(roleOrder(x)));
+
+  const pending = ctx.nodes.filter((n) => !isAgreed(n) && n.fm.type !== 'person').map((n) => ({
+    id: n.fm.id, type: n.fm.type, status: n.fm.status,
+    skills: n.fm.skills || [], competencies: n.fm.competencies || [],
+  }));
+
+  const tags = {
+    competencies: Object.fromEntries([...usedComps].map((c) => [c, { name: ctx.tax.competencies.get(c).name, cluster: ctx.tax.competencies.get(c).cluster }])),
+    skills: Object.fromEntries([...usedSkills].map((s) => [s, { name: ctx.tax.skills.get(s).name, category: ctx.tax.skills.get(s).category }])),
+  };
+  const json = `${JSON.stringify({ person, roles, tags, pending }, null, 2)}\n`;
+  if (typeof a.out === 'string') {
+    writeFileSync(resolve(a.out), json);
+    console.error(`wrote ${a.out}`);
+  } else process.stdout.write(json);
+  return 0;
+}
+
+// verify: a generated document may only quote agreed wording and may not
+// introduce figures that appear nowhere in the agreed graph.
+//   1. Every list item ("- ...") must equal the text of an agreed bullet.
+//   2. In prose lines (eight or more words) every figure must occur in agreed
+//      content or in the --posting file.
+// Headings, short lines and <!-- comments --> are not checked.
+const FIGURE = /[$€£]?\d[\d,.]*%?/g;
+const figures = (s) => new Set((s.match(FIGURE) || []).map((t) => t.replace(/[.,]+$/, '')));
+
+function cmdVerify(a) {
+  const file = a._[1];
+  if (!file) { console.error('usage: kg.mjs verify <document.md> [--posting <file>]'); return 2; }
+  const ctx = setup(a);
+  if (ctx.errors.length) { report(ctx); return 1; }
+  const agreed = ctx.nodes.filter(isAgreed);
+  const bullets = new Set(agreed.filter((n) => n.fm.type === 'bullet').map((n) => n.fm.text));
+  const known = [];
+  for (const n of agreed) {
+    const f = n.fm;
+    known.push(...Object.values(f).filter((v) => typeof v === 'string'), ...n.sections.map(([, t]) => t));
+  }
+  const allowed = figures(known.join('\n'));
+  if (typeof a.posting === 'string') figures(readFileSync(resolve(a.posting), 'utf8')).forEach((t) => allowed.add(t));
+
+  const problems = [];
+  let inComment = false;
+  readFileSync(resolve(file), 'utf8').replace(/\r\n/g, '\n').split('\n').forEach((raw, i) => {
+    let line = raw;
+    if (inComment) {
+      const end = line.indexOf('-->');
+      if (end < 0) return;
+      line = line.slice(end + 3);
+      inComment = false;
+    }
+    while (line.includes('<!--')) {
+      const s = line.indexOf('<!--');
+      const e = line.indexOf('-->', s);
+      if (e < 0) { line = line.slice(0, s); inComment = true; break; }
+      line = line.slice(0, s) + line.slice(e + 3);
+    }
+    const t = line.trim();
+    if (!t || t.startsWith('#')) return;
+    if (t.startsWith('- ')) {
+      const text = t.slice(2);
+      if (!bullets.has(text)) problems.push(`line ${i + 1}: list item is not the exact text of an agreed bullet: "${text.slice(0, 90)}"`);
+      return;
+    }
+    if (t.split(/\s+/).length < 8) return;
+    for (const fig of figures(t)) {
+      if (!allowed.has(fig)) problems.push(`line ${i + 1}: figure "${fig}" is not in any agreed node or the posting`);
+    }
+  });
+  problems.forEach((p) => console.log(`error:   ${p}`));
+  console.log(problems.length ? `${problems.length} problem(s) in ${file}` : `${file}: every list item is agreed wording and every figure is accounted for`);
+  return problems.length ? 1 : 0;
+}
+
 const a = args(process.argv.slice(2));
 const cmd = a._[0];
 const COMMANDS = {
+  export: cmdExport,
+  verify: cmdVerify,
   validate: (x) => { const c = setup(x); report(c); return c.errors.length ? 1 : 0; },
   agree: cmdAgree,
   build: cmdBuild,
@@ -412,7 +525,7 @@ const COMMANDS = {
   stats: cmdStats,
 };
 if (!COMMANDS[cmd]) {
-  console.error('usage: kg.mjs <validate|agree|build|query|stats> [options]');
+  console.error('usage: kg.mjs <validate|agree|build|query|stats|export|verify> [options]');
   process.exit(2);
 }
 process.exit(COMMANDS[cmd](a));
