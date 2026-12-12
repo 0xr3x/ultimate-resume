@@ -129,6 +129,7 @@ Check the document against these points before you report it:
 - Each competency the posting lists in the top tier has at least one bullet of evidence, or is recorded as unmapped.
 - No personal data, photograph, graphics, salary or reasons for leaving appear.
 - The resume is tailored to this one job.
+- One of the four formats is used, chosen for purpose and audience, and the reason is stated. Gaps, career changes and seniority are handled in line with that format.
 
 ## Final message
 

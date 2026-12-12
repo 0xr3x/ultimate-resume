@@ -1,40 +1,43 @@
 # Resume formats
 
-Pick the format that best fits your marketing purpose and audience (the method's central point). Every format uses the same ingredients: header (contact details and target title), summary or objective, experience, accomplishments, competencies/skills, education.
+A format is an arrangement of the same material. Every resume contains the same ingredients: a header with your contact details and target title, a summary or objective, experience, accomplishments, competencies or skills, and education. The format decides which of these comes first and how the evidence is grouped. The choice should follow your purpose and your reader, and you should be able to say in one sentence why you chose it.
 
-## Standard formats
+The graph supports all of the formats below. Each one is a different view over the same agreed bullets, roles and credentials, so changing format never means rewriting the evidence. How each view is built from the graph is set out in [05-knowledge-graph-method.md](05-knowledge-graph-method.md).
 
-**Chronological.** Work history in reverse order, emphasising progression over time. Best for a steady, linear career in one field, or a promotion within the same field. Common, familiar to traditional employers. Weak for career changers, gaps in employment, recent graduates, or people laid off into lesser roles. Tips: education goes last (dates optional); leave out GPA unless you are a recent graduate with a very high one; drop early jobs that make you look too senior or too junior for the role.
+## The four formats the cv skill produces
 
-**Functional.** Accomplishments grouped by competency area first (most relevant competency first), then a short dated work history. Best for career changers, gaps, interruptions, consultants, or when your skills are stronger than your job titles. Example: a quality-control technician moving to technical support leads with computer skills (configuring databases, upgrading 25 computers) and communication (phone support for 500+ customers).
+**Chronological** is the default. The work history runs in reverse order, newest first, and the bullets for each role sit beneath it. It shows progression over time, which makes it the strongest choice for a steady career in one field or a promotion within the same field. Employers who read many resumes know the layout at a glance, which is also a reason to choose it. It is weak where the history itself works against you: frequent job changes, a long gap, a move into a different field, or a recent graduate whose experience is thin. In those cases the first few lines of the resume should carry the weight.
 
-**Combined.** A chronological resume with an accomplishments section placed before the work history. Best when your career is linear and solid, and you have strong accomplishments to show early.
+Some practical points. Put education last unless you are a recent graduate, and then put it first. Leave out your grade average unless you are a recent graduate and it is very high. Drop early roles that make you look too senior or too junior for the job you want, because they distract from the evidence that matters.
 
-**Direct competency.** Accomplishments listed under each required competency, most important first, with a dated work list at the end. Best for internal applications inside an organisation that uses competencies.
+**Functional** groups accomplishments under competency headings, starting with the competency the target role values most, and places a short, dated list of roles at the end. It suits career changers, people returning after a break, consultants who worked through many short engagements, and anyone whose skills are stronger than their job titles. The risk is that a reader may suspect the grouping hides something. A short, honest list of roles with dates, and a clear summary, usually prevent that suspicion. As an illustration, a technician moving into support work might lead with the technical skills they used, such as configuring systems and upgrading equipment, and then the communication work that customer contact required.
 
-## Special formats
+**Combination** puts the accomplishments first, grouped by competency, and then the work history. It is a middle path: the reader meets your strongest evidence before the chronology, but the career remains visible. It suits a linear career with strong results, where the accomplishments need more room than a bullet under each role can give them.
 
-**Skills resume.** For deep specialists (e.g. a senior executive for 20 years in one industry). Summary takes about half of page one: headline, summary, bulleted key competencies, then a "track record of success" section. Runs two to three pages.
+**Direct competency** arranges the whole resume under the competencies the job requires. Each heading names a competency, and the bullets beneath it show evidence of that competency from any role. A short work history follows. It is most useful when the organisation already uses a competency framework, such as an internal application within a company that describes its roles that way.
 
-**CV.** For academics, researchers, lecturers, and some clergy and school heads. A detailed, living document (often 2–4 pages for an initial application). Sections: academic interests, publications (reverse chronological, often an appendix), research experience, education (from higher education on), awards and funding, teaching, administrative experience, professional qualifications and memberships, professional development, presentations, and 2–3 references (at least two academic, asked permission first). Still tailor it to each job.
+## Other formats
 
-**Creative.** For performers and anyone working on short contracts or with gaps that need no explanation: web designers, architects, advertisers, fashion designers, consultants. Lists productions or projects, memberships, training, awards and special skills; usually accompanied by a portfolio.
+The plugin does not produce these, but you may meet them in certain fields or applications, and the notes say what they are for.
 
-**Professional.** For doctors, dentists, attorneys and similar: summary of qualifications and accomplishments at top; credentials and affiliations; publications as an appendix.
+**Skills resume** suits a deep specialist with a long career in one field. The summary takes up about half of the first page and is followed by a bulleted list of key competencies and a section headed as a track record of success. It typically runs to two or three pages.
 
-**Military to civilian.** Summary of qualifications (leadership emphasised), often with a position-specific objective; translate acronyms, ranks and jargon into civilian terms; list relevant training.
+**Academic CV** suits researchers, lecturers, and some clergy and school leaders. It is a detailed and growing document, often two to four pages for a first application. Its sections are typically academic interests, publications in reverse chronological order (often as an appendix), research experience, education, awards and funding, teaching, administrative roles, professional memberships, professional development, presentations and two or three references, at least two of them academic. Ask each referee's permission before you list them.
 
-**US federal.** Two formats: KSA statements (knowledge, skills, abilities, written in fuller sentences than a normal resume) and ECQ statements (Executive Core Qualifications, read like short biographies). Follow the job announcement exactly.
+**Creative resume** suits performers and people on short contracts, such as designers, architects, advertisers and consultants. It lists productions or projects, memberships, training, awards and special skills, and it is usually sent with a portfolio. Gaps that come from project work need no explanation in this format.
 
-## Electronic, scannable and internal resumes
+**Professional resume** suits licensed professionals such as doctors, dentists and lawyers. It opens with a summary of qualifications and key achievements, then lists credentials and affiliations, and places publications in an appendix.
 
-- **Plain text** (for pasting into web forms or email bodies): save as text only, monospaced font such as Courier, no bold/italics, no tabs, straight quotes, hard line breaks at about 70 characters, no word-wrap.
-- **Scannable** (for OCR scanners, if the employer asks): sans-serif font 10–14 pt (Arial, Optima), single column, no lines, shading, graphics or italics, uppercase section headings, name on its own line at the top of each page, laser-printed on white paper, not stapled or folded.
-- **Internal resume:** list measurable successes relevant to your current employer; present it at performance reviews; keep a monthly accomplishments report to your manager.
+**Military to civilian** translates service experience into civilian terms. Lead with a summary of qualifications that emphasises leadership, often with a position-specific objective. Replace ranks, acronyms and unit jargon with the words a civilian employer uses, and list the training that is relevant to the job.
 
-## Checklist for the drafting skill
+**US federal** resumes follow the job announcement exactly. They use knowledge, skills and abilities (KSA) statements, each answering one stated requirement in full sentences with examples, and, for senior roles, executive core qualification (ECQ) statements. They run much longer than a standard resume, so plan for that.
 
-- [ ] One format, chosen for purpose and audience; the reason is stated.
-- [ ] Gaps, career changes and seniority handled in line with the format.
-- [ ] Plain-text and ATS-safe version available if the application is online.
-- [ ] Most relevant competencies first, in every section.
+## Electronic and internal versions
+
+Many applications go through a web form or an automated filter, so keep a plain version ready. For a plain-text version, use no bold, italics, tables, columns or tabs, straight quotation marks, and hard line breaks at about seventy characters, so the text survives being pasted. For a version that will be scanned, use a simple sans-serif typeface at a readable size, a single column, uppercase section headings, and no shading, lines or graphics. The rules in [01-resume-content.md](01-resume-content.md) on the applicant tracking system apply to both.
+
+An internal resume is for a current employer. Lead with measurable results that matter to that employer, and keep a running record of achievements so that you can use it at review time and in conversations with your manager.
+
+## Before you choose
+
+Choose the format by asking three questions. Does the reader need to see progression, or evidence of particular competencies? Is your history linear, or does it need explaining? Does the employer expect a specific layout, as a federal or academic application does? The answers usually point to one format, and the reason you give for it is part of the cv skill's report.
