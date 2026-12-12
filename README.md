@@ -1,30 +1,33 @@
 # Resumes
 
-A repository for building the strongest possible resume and cover letter, from the course "Writing Winning Resumes and Cover Letters" (University of Maryland, Coursera) plus your own experience.
+A career knowledge graph built from your own words, using the method taught in the course "Writing Winning Resumes and Cover Letters" (University of Maryland, Coursera). The graph holds your roles, the stories behind your achievements, and the accomplishment statements that summarise them, all tagged to a fixed vocabulary of skills and core competencies. Documents are selections from it.
 
-## Workflow
+## The graph
 
-1. **Course material** — add PDFs to `course/pdfs/`, transcripts to `course/transcripts/`, then run `scripts/extract_pdfs.sh`. Study notes live in `course/notes/`. See `course/README.md`.
-2. **Your profile** — fill in `profile/candidate.md`, and build `profile/accomplishments-inventory.md`. Everything else is selected from these two files.
-3. **Per job** — put the job posting in `jobs/<company>-<role>.md`.
-4. **Generate** —
-   - `/resume-builder` writes `resumes/<company>-<role>.md` (and a tailored version per job).
-   - `/cover-letter-builder` writes `cover-letters/<company>-<role>.md`. It reads the matching resume so the two agree.
+`graph/` is the master record. See [graph/README.md](graph/README.md) for the model, the agreement rules and the commands, and [graph/schema.md](graph/schema.md) for every field.
+
+- Three node types: `role`, `story` (situation, task, action, result), `bullet` (one accomplishment statement).
+- Tags come from a controlled vocabulary: the 31 core competencies from the course, and a skills list that is yours.
+- Wording stays yours. A node counts only once you have agreed to its text and tags, and an edit after agreement invalidates it.
+- `node graph/scripts/kg.mjs validate` checks the graph; `graph/scripts/test.sh` tests the tool against the fictional graph in `graph/examples/`.
+
+## The course
+
+`course/notes/05-knowledge-graph-method.md` explains how each technique in the course maps onto the graph. The lecture transcripts and reading PDFs are kept locally in `course/transcripts/` and `course/pdfs/` and are not committed.
 
 ## Layout
 
 ```
-course/            course material: pdfs/, transcripts/, notes/
-profile/           candidate.md, accomplishments-inventory.md (master source)
-jobs/              one job posting per file
-resumes/           generated resumes, one per target role
-cover-letters/     generated cover letters, one per target role
+graph/             knowledge graph: nodes/, taxonomy/, templates/, examples/, scripts/
+course/            notes/ (committed); transcripts/ and pdfs/ (local only)
+profile/           candidate.md and a flat accomplishments-inventory.md template (predates the graph)
+jobs/              job postings, one per file
+resumes/           generated resumes
+cover-letters/     generated cover letters
 scripts/           extract_pdfs.sh, fetch_transcripts.sh
 .claude/skills/    resume-builder, cover-letter-builder
 ```
 
-## Principles the skills enforce
+## Status of the skills
 
-- Every bullet is an accomplishment statement: action verb, what you did, measurable result.
-- Tailor to the job posting's own language so applicant tracking systems (ATS) match it.
-- Keep the resume truthful. Only use numbers and facts that appear in the inventory.
+`/resume-builder` and `/cover-letter-builder` were written before the graph existed. They read `profile/accomplishments-inventory.md`, not `graph/`.
