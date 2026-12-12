@@ -580,9 +580,38 @@ function cmdVerify(a) {
   return problems.length ? 1 : 0;
 }
 
+// skill-add: add one skill to the vocabulary. Run only once the user has
+// agreed to the skill and its name.
+function cmdSkillAdd(a) {
+  const id = a._[1];
+  if (!id || typeof a.name !== 'string' || typeof a.category !== 'string') {
+    console.error('usage: kg.mjs skill-add <id> --name "<Name>" --category <category-id> [--aliases "a,b"]');
+    return 2;
+  }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) { console.error('skill id must be lowercase letters, digits and hyphens'); return 1; }
+  const dir = resolve(typeof a.taxonomy === 'string' ? a.taxonomy : join(GRAPH, 'taxonomy'));
+  const file = join(dir, 'skills.json');
+  let data;
+  try { data = JSON.parse(readFileSync(file, 'utf8')); }
+  catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    data = JSON.parse(readFileSync(join(GRAPH, 'taxonomy', 'skills.json'), 'utf8'));
+  }
+  if (!data.categories.some((c) => c.id === a.category)) { console.error(`unknown category "${a.category}"; categories: ${data.categories.map((c) => c.id).join(', ')}`); return 1; }
+  if (data.skills.some((s) => s.id === id)) { console.error(`skill "${id}" already exists`); return 1; }
+  const aliases = typeof a.aliases === 'string' ? a.aliases.split(',').map((s) => s.trim()).filter(Boolean) : [];
+  data.skills.push({ id, name: a.name, category: a.category, aliases });
+  const line = (o) => `    ${JSON.stringify(o)}`;
+  const text = `{\n  "source": ${JSON.stringify(data.source)},\n  "categories": [\n${data.categories.map(line).join(',\n')}\n  ],\n  "skills": [${data.skills.length ? `\n${data.skills.map(line).join(',\n')}\n  ` : ''}]\n}\n`;
+  writeFileSync(file, text);
+  console.log(`added skill ${id} to ${relative(process.cwd(), file)}`);
+  return 0;
+}
+
 const a = args(process.argv.slice(2));
 const cmd = a._[0];
 const COMMANDS = {
+  'skill-add': cmdSkillAdd,
   export: cmdExport,
   verify: cmdVerify,
   validate: (x) => { const c = setup(x); report(c); return c.errors.length ? 1 : 0; },
@@ -592,7 +621,7 @@ const COMMANDS = {
   stats: cmdStats,
 };
 if (!COMMANDS[cmd]) {
-  console.error('usage: kg.mjs <validate|agree|build|query|stats|export|verify> [options]');
+  console.error('usage: kg.mjs <validate|agree|build|query|stats|export|verify|skill-add> [options]');
   process.exit(2);
 }
 process.exit(COMMANDS[cmd](a));
