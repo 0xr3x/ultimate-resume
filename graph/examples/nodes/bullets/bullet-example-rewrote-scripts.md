@@ -8,8 +8,9 @@ metrics: ["51%", "six months"]
 skills: [support-scripting]
 competencies: [fostering-innovation]
 tier: secondary
+signature: yes
 status: agreed
 origin: user
 agreed_on: 2026-12-12
-agreed_hash: f0f93e9605f3853c76bb5a1049bd21eade22ee48f2011c92577b535f8c85dda6
+agreed_hash: dc7cacf967d61eeb609a604d26a80b99c60f01b8b11911139fe8b8cfd8960cb6
 ---
