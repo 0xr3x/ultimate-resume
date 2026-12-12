@@ -7,6 +7,8 @@ Field-by-field reference: [schema.md](schema.md). How the course maps onto build
 ## Shape
 
 ```
+person   (one; heads every document)
+
 role ◄── story ◄── bullet
  (during)   (part_of)
               │  │
@@ -17,6 +19,7 @@ role ◄── story ◄── bullet
 
 | Node | What it is | Lives in |
 |---|---|---|
+| person | You: name, contact details, optional summary (exactly one) | `nodes/person/` |
 | role | A job, volunteer post, degree, project or other period | `nodes/roles/` |
 | story | One situation → task → action → result, in your own words | `nodes/stories/` |
 | bullet | One accomplishment statement taken from a story | `nodes/bullets/` |
@@ -79,6 +82,18 @@ node graph/scripts/kg.mjs stats
 Counts nodes by status and shows how many agreed bullets evidence each competency.
 
 ```bash
+node graph/scripts/kg.mjs export
+```
+
+Prints JSON of everything a document may use: the agreed person, agreed roles with their agreed stories and bullets (newest role first), the names of the tags used, and a `pending` list of nodes that are not agreed, as ids and tags only. This is the one way documents read the graph. Refuses to run while there are errors.
+
+```bash
+node graph/scripts/kg.mjs verify <document.md> [--posting <file>]
+```
+
+Checks a finished document: every list item must be the exact text of an agreed bullet, and every figure in prose must come from agreed content or the posting.
+
+```bash
 node graph/scripts/kg.mjs build
 ```
 
@@ -98,9 +113,9 @@ All commands accept `--dir <nodes dir>` and `--taxonomy <dir>`; the tests use th
 graph/
   README.md        this file
   schema.md        field reference and validation rules
-  nodes/           your graph: roles/, stories/, bullets/  (empty until populated)
+  nodes/           your graph: person/, roles/, stories/, bullets/  (empty until populated)
   taxonomy/        competencies.json, skills.json
-  templates/       role.md, story.md, bullet.md
+  templates/       person.md, role.md, story.md, bullet.md
   examples/        a fictional, fully agreed graph for tests and reference
   scripts/         kg.mjs (tool), test.sh
   build/           generated graph.json (git-ignored)

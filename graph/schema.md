@@ -25,11 +25,25 @@ Frontmatter is a deliberately small subset of YAML: one `key: value` per line, k
 | Field | Required | Values |
 |---|---|---|
 | `id` | yes | see above |
-| `type` | yes | `role`, `story`, `bullet` |
+| `type` | yes | `person`, `role`, `story`, `bullet` |
 | `status` | yes | `captured`, `drafted`, `agreed` |
 | `origin` | yes | `user` (the wording is yours) or `proposed` (Claude suggested it) |
 | `agreed_on` | when agreed | `YYYY-MM-DD` |
 | `agreed_hash` | when agreed | set by `kg.mjs agree`; do not edit |
+
+## person
+
+Exactly one per graph. It holds the details that head a document.
+
+| Field | Required | Notes |
+|---|---|---|
+| `name` | yes | |
+| `email` | yes | must look like `name@host` |
+| `phone` | no | |
+| `location` | no | city or region only |
+| `links` | no | `["site or profile URL", ...]` |
+
+Body: an optional `## Summary` section in your own words. If it is agreed, a generated document may use it exactly as written; nothing else writes a summary for you.
 
 ## role
 
@@ -93,9 +107,20 @@ Errors (the tool exits non-zero):
 - A bullet's `text` starts with its `verb`; every metric appears in the text.
 - An agreed node has `agreed_on`, an `agreed_hash`, and the hash matches the current content.
 - An agreed story has an agreed role; an agreed bullet has an agreed story.
+- There is at most one person node, and its email is well formed.
 
 Warnings (reported, not blocking): bullet text over 260 characters; personal pronouns or weak phrases the course advises against ("responsible for", "various", "numerous", "approximately"); roles without stories; stories without bullets.
 
+## What generated documents may use
+
+Documents are produced from `kg.mjs export`, which returns only agreed nodes with their content. Nodes that are not agreed appear only as an id, a status and their tags, never with their wording. `kg.mjs verify <document>` then checks the finished document:
+
+- Every list item (`- ...`) must equal the `text` of an agreed bullet, character for character.
+- Every figure (numbers, percentages, amounts) in a prose line of eight or more words must occur in agreed content or in the job posting passed with `--posting`.
+- Headings, short lines and `<!-- comments -->` are not checked.
+
+Verification does not judge prose for truth. It guarantees that quoted wording is yours and that no figure was introduced from nowhere.
+
 ## What counts as content for the agreement hash
 
-Role: kind, title, org, start, end, location, origin, body. Story: role, title, skills, competencies, origin, body sections. Bullet: story, text, verb, metrics, skills, competencies, tier, origin. Changing any of these on an agreed node requires agreeing again. Order within a list does not matter.
+Person: name, email, phone, location, links, origin, summary. Role: kind, title, org, start, end, location, origin, body. Story: role, title, skills, competencies, origin, body sections. Bullet: story, text, verb, metrics, skills, competencies, tier, origin. Changing any of these on an agreed node requires agreeing again. Order within a list does not matter.
