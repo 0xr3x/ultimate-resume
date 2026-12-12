@@ -82,5 +82,60 @@ fresh
 sed -i 's/^text: "Analyzed/text: "Looked at/' "$WORK/n/bullets/bullet-example-analyzed-feedback.md"
 check "text that does not start with the verb is caught" 1 $KG validate --dir "$WORK/n" $TAX
 
+fresh
+check "export runs" 0 $KG export --dir "$WORK/n" $TAX
+contains "export includes agreed bullets" "bullet-example-rewrote-scripts"
+contains "export includes the agreed person" "Alex Example"
+contains "export lists unagreed nodes by id" "bullet-example-weekly-review"
+lacks "export never includes unagreed wording" "Piloted a weekly feedback review"
+
+fresh
+sed -i 's/^status: agreed/status: captured/' "$WORK/n/person/person-alex-example.md"
+check "export still works without an agreed person" 0 $KG export --dir "$WORK/n" $TAX
+contains "person is null when not agreed" '"person": null'
+
+fresh
+cat > "$WORK/cv.md" <<'DOC'
+# Alex Example
+alex@example.com
+
+## Experience
+### Support Analyst, Example Corp, 2021-03 to 2023-08
+- Rewrote the phone support scripts, cutting average call time 51% in six months.
+- Analyzed 12 months of customer feedback to find the phrases that made support calls run long.
+
+<!-- fit report
+- Piloted a weekly feedback review with the support leads.
+-->
+DOC
+check "verify accepts a document of agreed bullets" 0 $KG verify "$WORK/cv.md" --dir "$WORK/n" $TAX
+
+sed 's/cutting average call time 51%/cutting call time 51%/' "$WORK/cv.md" > "$WORK/reworded.md"
+check "verify rejects a reworded bullet" 1 $KG verify "$WORK/reworded.md" --dir "$WORK/n" $TAX
+contains "message says the text is not an agreed bullet" "not the exact text of an agreed bullet"
+
+{ cat "$WORK/cv.md"; echo '- Piloted a weekly feedback review with the support leads.'; } > "$WORK/draft.md"
+check "verify rejects a bullet that is not agreed" 1 $KG verify "$WORK/draft.md" --dir "$WORK/n" $TAX
+
+{ cat "$WORK/cv.md"; echo 'I cut call times by 90 percent across the whole support organization last year.'; } > "$WORK/invented.md"
+check "verify rejects an invented figure in prose" 1 $KG verify "$WORK/invented.md" --dir "$WORK/n" $TAX
+contains "message names the figure" 'figure "90"'
+
+echo 'The posting asks for candidates who have handled 90 queues at once in a busy team.' > "$WORK/posting.md"
+check "verify accepts a figure that is in the posting" 0 $KG verify "$WORK/invented.md" --dir "$WORK/n" $TAX --posting "$WORK/posting.md"
+
+{ cat "$WORK/cv.md"; echo 'Over six months I brought average call time down 51% by rewriting every phone script.'; } > "$WORK/known.md"
+check "verify accepts a figure that is in agreed content" 0 $KG verify "$WORK/known.md" --dir "$WORK/n" $TAX
+
+fresh
+sed -i 's/^email: .*/email: not-an-email/' "$WORK/n/person/person-alex-example.md"
+check "bad email is caught" 1 $KG validate --dir "$WORK/n" $TAX
+
+fresh
+cp "$WORK/n/person/person-alex-example.md" "$WORK/n/person/person-second.md"
+sed -i 's/^id: .*/id: person-second/' "$WORK/n/person/person-second.md"
+check "a second person node is caught" 1 $KG validate --dir "$WORK/n" $TAX
+contains "message says only one person" "only one person node"
+
 echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]
