@@ -1,90 +1,88 @@
-# The resume method behind the graph
+# How the graph applies the resume guidance
 
-In this repository the method is not used to write one resume. It is used to build the career knowledge graph in `graph/`, because the method's core techniques are all ways of turning what you have done into well-formed, tagged, quantified evidence. Every technique below maps to a node type, a field, or a rule in the graph.
+The career knowledge graph in `graph/` is this project's own design. It is not something the resume guidance describes, and no external source defines its fields, node types or commands. What the graph does is turn the guidance in notes 01 to 03 into data: each rule about resumes and letters is given a node type, a field or a check, so that a document can only be built from evidence the user has agreed to.
 
+This note explains that link, rule by rule. The graph's own reference is in [../docs/graph.md](../docs/graph.md), and every field is in [../docs/schema.md](../docs/schema.md).
 
-## 1. The purpose the graph serves
+## 1. Why a graph at all
 
-The method says a resume has one purpose, an interview, and must be focused on one position. A single resume cannot hold everything, so the graph is the layer underneath: it holds everything you have done, once, and every document is a focused selection from it. That is why the graph stores more than any one document would use.
+A resume has one purpose and must be focused on one position, so a single resume cannot hold everything a person has done. The graph is the layer underneath. It holds each piece of evidence once, and every resume and letter is a focused selection from it. That is why the graph stores far more than any one document would use, and why a document can always be regenerated for a different role without retyping anything.
 
 ## 2. Gathering material becomes capturing nodes
 
-The 20 Questions and the accomplishments journal are the elicitation method. Each question group feeds a node type:
+The interview questions in [06-interview-questions.md](06-interview-questions.md) are the way material is drawn out before anything is written. Each group of questions feeds a particular kind of node:
 
 | Question group | Feeds |
 |---|---|
 | Positions held, dates, promotions, employers | `role` nodes |
-| Tasks and projects you enjoyed; problems solved | `story` nodes (one per project or problem) |
-| How you contributed; how success was measured | story `## Result`; bullet `metrics` |
-| Reviews, client or colleague feedback | story `## Evidence` |
-| Education, licences, awards, associations, volunteering, publications | `role` nodes with `kind: education`, `volunteer`, `project`, `other` |
-| Special skills: languages, tools, technical expertise | skill taxonomy entries |
-| What traits make you stand out; why hire you | story choices and competency tags |
+| Tasks and projects enjoyed; problems solved | `story` nodes, one per project or problem |
+| How you contributed; how success was measured | the story's `## Result` section; the bullet's `metrics` |
+| Reviews, client or colleague feedback | the story's `## Evidence` section |
+| Education, licences, awards, volunteering, publications | `role` nodes with `kind: education`, `volunteer`, `project` or `other`, and `credential` nodes |
+| Special skills: languages, tools, technical expertise | entries in the skills taxonomy |
+| What makes you stand out; why you should be hired | story choices and competency tags |
 
-Capturing is separate from deciding. Everything recorded starts at status `captured`.
+Capturing is separate from deciding. Everything recorded starts at status `captured`, and nothing becomes usable until it is agreed.
 
-## 3. STAR is the story shape
+## 3. A story has the shape of an interview answer
 
-The method asks for situation, task or target, action and result. A story node has exactly those sections (`## Situation`, `## Task`, `## Action`, `## Result`), written in the user's words. The same story is told at three lengths: the full node, the two-to-three-minute interview version, and the one-line bullet.
+The resume guidance asks for a situation, the task, the action taken and the result. A story node has those sections (`## Situation`, `## Task`, `## Action`, `## Result`), written in the user's own words, plus an optional `## Evidence` section for feedback. The same story can be told at three lengths: the full node, a two-to-three-minute spoken version, and the one-line bullet. The graph keeps the full story and each bullet as separate nodes that point back to it.
 
-## 4. Quantify and state the benefit
+## 4. Quantify, then state the benefit
 
-"Quantify the accomplishment, then add the benefit to the organization" is two fields: `metrics` on the bullet (the figures, which must literally appear in the text) and the `## Result` section of the story (what changed and who benefited). The validator rejects a metric that is not in the text, so a number cannot appear in the tags and be missing from the statement, or the reverse.
+Notes 01 and 03 ask for a figure where one exists and for the benefit to the organisation. In the graph these are two fields. `metrics` on a bullet lists the figures, and each must appear word for word in the bullet's text. The `## Result` section of the story records what changed and who benefited. The validator rejects any metric that is not in the text, so a number cannot appear in the tags and be missing from the statement, or the other way round.
 
 ## 5. Writing the bullet
 
-The method formula is action verb + object + context + results produced, with six principles: evidence of competencies, STAR shape, strong verbs, specific detail, quantified results, and as few words as possible. In the graph:
+Note 01 gives the rules for an accomplishment statement: lead with a strong verb, be specific, give the result, and cut what adds nothing. The graph applies them as follows.
 
-- `verb` is the strong opening verb, and `text` must start with it.
-- The nine skill categories in `taxonomy/skills.json` come from the method's skill-verb lists, so the verb you choose points at the kind of skill being shown.
-- The validator warns about "responsible for", "various", "numerous", "approximately", personal pronouns, and bullets over 260 characters, all of which the method advises against.
+- `verb` records the opening verb, and `text` must begin with it.
+- The skills taxonomy (`taxonomy/skills.json`) has nine categories, and each lists verbs for that kind of skill. The verb you choose therefore points at the kind of skill the bullet shows.
+- The validator warns about "responsible for", "various", "numerous" and "approximately", about personal pronouns, and about bullets longer than 260 characters. Those are the phrases note 01 says to avoid.
+
+The verb groups in `taxonomy/accomplishment-verbs.json` are the plugin's own, arranged by the result each verb shows, and they are used the same way.
 
 ## 6. Competencies are the tag system
 
-The method's central idea is that employers hire against competencies and that you must evidence them. The graph's competency vocabulary is the method's 31 core competencies plus six added for resume work, in five clusters, with aliases for the phrasing used in job postings. The three matches (role, value, skill) become three kinds of query over the graph: by role, by competency and by skill. Tagging is controlled, so the same competency is never spelled two ways.
+The employer hires against competencies, and the resume must show evidence for each one the posting lists. The graph's competency vocabulary, in `taxonomy/competencies.json`, has 37 entries in five clusters: 31 from a published list of core competencies, and six added for resume work. Each has its own definition and a set of aliases, so a bullet can be found whichever wording a posting uses.
 
-The method also tells you to rank the 10 to 15 competencies that matter most for a position. In the graph that is a selection of competency ids, and `stats` shows how many agreed bullets evidence each one, which makes gaps visible.
+Notes 01 and 03 ask for the three matches: role, value and skill. In the graph these become three ways of querying the same data: by role, by competency and by skill. Because tagging is controlled, one competency is never spelled two different ways, and `stats` shows how many agreed bullets evidence each competency, which makes gaps visible before you apply.
 
-## 7. The skills tier method is one story, many bullets
+A posting usually names more competencies than a resume can carry, so note 01 asks for the ten to fifteen that matter most. In the graph, that choice is a selection of competency ids.
 
-One project often shows several competencies. The tier method writes a primary statement and two supporting statements, each evidencing a different competency. In the graph that is one story with up to three bullets sharing a `story` reference, each with its own `competencies` and a `tier` of `primary`, `secondary` or `tertiary`. The fictional graph in `examples/` is built this way.
+## 7. Several competencies from one project
+
+Note 01 describes the tier method: one project shows several competencies, so it produces a primary bullet and up to two supporting ones. In the graph, that is one story with up to three bullets, each with its own competencies and a `tier` of `primary`, `secondary` or `tertiary`. The fictional graph in `examples/` is built this way, and it is the reference for the pattern.
 
 ## 8. Keywords are aliases
 
-Applicant tracking systems match keywords, so the same competency must be findable under the words a posting uses. Each competency carries `aliases`, and each skill can too. Aliases belong to the vocabulary, not to individual bullets, so adding one improves matching for every node that carries the tag.
+Applicant tracking systems match keywords, so each competency and skill carries `aliases` for the wording that postings use. An alias belongs to the vocabulary rather than to any one bullet, so adding one improves matching for every node that carries that tag.
 
-## 9. Agreement keeps it truthful
+## 9. Agreement keeps the evidence honest
 
-The method's rule that a resume must not contain what does not help, and must be credible and specific, becomes the status field. A node is usable only once you have confirmed both its wording and its tags (`agreed`), and a later edit invalidates the agreement. The `origin` field records whether the wording was yours or proposed.
+Note 01 says that a resume must not contain anything the candidate would not stand behind. The graph enforces this through a status field. A node is usable only once the user has confirmed both its wording and its tags, and the status becomes `agreed`. A later edit invalidates the agreement, and a node can never sit under a parent that is not yet agreed. The `origin` field records whether the wording came from the user or was proposed by the tool.
 
 ## 10. Formats are views, not copies
 
-The method's formats are different ways of arranging the same evidence:
+Note 02 describes four formats, each a different arrangement of the same evidence. Because the graph keeps roles, stories, bullets and tags as separate nodes, each format is a query over the graph rather than a separate document to maintain:
 
 | Format | Graph view |
 |---|---|
-| Chronological | role order, newest first, each role's agreed bullets underneath |
+| Chronological | roles, newest first, each with its agreed bullets underneath |
 | Functional | agreed bullets grouped by competency, then a short list of roles |
-| Combination | accomplishments by competency before the role list |
+| Combination | accomplishments grouped by competency, then the role list |
 | Direct competency | competency headings, each with its agreed bullets |
-| Summary and objective | drawn from the competencies with the strongest agreed evidence |
-
-Because the graph holds roles, stories, bullets and tags as separate nodes, each format is a query over it rather than a separate document to maintain.
 
 ## 11. What the graph does not hold
 
-The method lists items that should never appear on a resume: salary history, age, marital status, health, photo, reasons for leaving a job, hobbies unrelated to the role, and graphics. The graph has no field for any of them.
+Note 01 lists what never belongs on a resume: salary history, age, marital status, health, a photograph, reasons for leaving a job, hobbies unrelated to the role, and graphics. The graph has no field for any of them, so they cannot be exported into a document by accident.
 
-## 12. Things a letter needs that a role cannot hold
+## 12. What a letter needs beyond a role
 
-Three more parts of the method have a home in the graph:
+Note 03 describes a few parts of a cover letter that have no home in a job record: a personal connection to the employer, a sincere compliment, and a statement of availability. The graph stores each as a `statement` node, with a `kind` of `connection`, `motivation` or `availability`, and with an `org` where it concerns a particular employer. A statement of availability carries a `valid_until` date, so it stops being exported once it is no longer true.
 
-- **Personal connection and compliment.** The method opens a cover letter with a referral, a connection, or a sincere compliment. These are facts about you and an employer, so they are `statement` nodes with `kind: connection` or `motivation` and an `org`.
-- **Limited availability.** The method closes with a direct call to action and a statement of limited availability. That is a `statement` with `kind: availability`, and a `valid_until` date so it stops being used when it stops being true.
-- **Education, licences, awards, publications and languages.** The 20 Questions ask for these and the CV and professional formats feature them. They are `credential` nodes, which carry a title, issuer, date and level rather than a start and end.
+Statements follow the same agreement rule as every other node. A letter may use one only word for word, and only when it is live and agreed.
 
-Statements and credentials follow the same agreement rule as every other node, and a document may use them only word for word.
+## 13. Choosing the strongest material
 
-## 13. Choosing your strongest material
-
-The method advises leading with the strongest evidence for the position. The graph lets you say which material is yours to lead with: `signature: yes` on a story or bullet. It is a preference the user states, not a score the tool computes.
+Note 01 advises leading with the strongest evidence for the position. The graph lets the user say which material to lead with: `signature: yes` on a story or bullet marks it as one the user wants to feature. It is a preference the user states, not a score the tool calculates.

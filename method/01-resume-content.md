@@ -53,8 +53,6 @@ A weak statement describes a duty. A strong one names the action and its result.
 
 When one project shows several competencies, do not squeeze them into a single bullet. Write a **primary** bullet that states the lead competency in full, then up to two **secondary** or **tertiary** bullets, each evidencing a different competency from the same project. In the graph, these are three bullets that share one story and carry a `tier` field. The method suits one rich project and takes more thought than a single bullet, but it shows breadth without repeating yourself.
 
-The method is set out on resumedictionary.com, which is worth reading as further background.
-
 ## Summary
 
 Use a summary rather than an objective if you have experience in the field. Use an objective only if you are new to work, changing careers or returning after a long gap, where a statement of direction helps the reader.
