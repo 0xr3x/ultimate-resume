@@ -35,8 +35,8 @@ Coursera only serves lecture pages to enrolled learners, so the lecture URLs ret
 
 ## Folder layout
 
-- `pdfs/` — course PDFs (drop them here, then run `scripts/extract_pdfs.sh`)
-- `transcripts/` — video transcripts, one `.txt` or `.vtt` per lecture (see `scripts/fetch_transcripts.sh`)
+- `pdfs/` — course PDFs
+- `transcripts/` — video transcripts, one `.txt` or `.vtt` per lecture
 - `notes/` — the distilled study notes the skills use (one file per module, plus `00-index.md`)
 
 ## Status

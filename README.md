@@ -23,7 +23,6 @@ course/            notes/ (committed); transcripts/ and pdfs/ (local only)
 jobs/              job postings, one per file
 resumes/           generated resumes
 cover-letters/     generated cover letters
-scripts/           extract_pdfs.sh, fetch_transcripts.sh
 .claude/skills/    graph-builder, resume-builder, cover-letter-builder
 ```
 
