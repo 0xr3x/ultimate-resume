@@ -1,6 +1,6 @@
 # Resumes
 
-A career knowledge graph built from your own words, using the method taught in the course "Writing Winning Resumes and Cover Letters" (University of Maryland, Coursera). The graph holds your roles, the stories behind your achievements, and the accomplishment statements that summarise them, all tagged to a fixed vocabulary of skills and core competencies. Documents are selections from it.
+A career knowledge graph built from your own words, using a method inspired by the course ["https://www.coursera.org/learn/resume-writing?specialization=english-interview-resume"]("Writing Winning Resumes and Cover Letters" (University of Maryland, Coursera)). The graph holds your roles, the stories behind your achievements, and the accomplishment statements that summarise them, all tagged to a fixed vocabulary of skills and core competencies. Your documents are then selections from it according to what best suits your role.
 
 ## The graph
 
@@ -13,7 +13,7 @@ A career knowledge graph built from your own words, using the method taught in t
 
 ## The course
 
-`course/notes/05-knowledge-graph-method.md` explains how each technique in the course maps onto the graph. The lecture transcripts and reading PDFs are kept locally in `course/transcripts/` and `course/pdfs/` and are not committed.
+`course/notes/05-knowledge-graph-method.md` explains how each technique maps onto the graph.
 
 ## Layout
 
