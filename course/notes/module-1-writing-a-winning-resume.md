@@ -10,7 +10,7 @@
 
 ## Gathering material (05)
 
-Work through 20 questions before writing, interviewing yourself: why you do the work; what makes you unique; what you enjoy and are good at; problems you have solved; what past reviews, clients and colleagues said; professional affiliations, licences, certificates, languages and technical skills; volunteer work and honours; and finally, *why should you be hired over the other applicants?* Feed the answers into the accomplishments inventory (`profile/accomplishments-inventory.md`).
+Work through 20 questions before writing, interviewing yourself: why you do the work; what makes you unique; what you enjoy and are good at; problems you have solved; what past reviews, clients and colleagues said; professional affiliations, licences, certificates, languages and technical skills; volunteer work and honours; and finally, *why should you be hired over the other applicants?* Capture the answers as nodes in the knowledge graph (`graph/`).
 
 ## Applicant Tracking Systems (06)
 

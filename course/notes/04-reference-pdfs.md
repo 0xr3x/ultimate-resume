@@ -6,7 +6,7 @@ The 19 course PDFs are in `course/pdfs/` and their text in `course/pdfs/text/`. 
 
 | PDF | What it is | Use it for |
 |---|---|---|
-| 20 Questions | Self-interview questionnaire (20 questions) | Gathering material before drafting. Feed answers into `profile/accomplishments-inventory.md`. |
+| 20 Questions | Self-interview questionnaire (20 questions) | Gathering material before drafting. Capture the answers as graph nodes (see `05-knowledge-graph-method.md`). |
 | Example Accomplishment Statements | Excerpts from real resumes that won interviews. Formula: **Action verb + object + context + results** | Model bullets. Check each bullet against the formula. |
 | Example Resume Tier Method Statements | Worked examples of the primary / secondary / tertiary (tier) method | Turning one project into several competency-backed bullets. |
 | Examples of Resume Summary Statements | Four summary paragraphs (magazine editor, curriculum designer, sales manager, administrative assistant) | Summary tone: specific, tailored, value-first, no pronouns. |
@@ -36,7 +36,9 @@ The 19 course PDFs are in `course/pdfs/` and their text in `course/pdfs/text/`. 
 | Competencies in the 21st Century | Boyatzis (2008): competencies are behaviours driven by an underlying intent. Threshold competencies (expertise, knowledge, basic cognition) vs. differentiating ones (cognitive, emotional, social). |
 | Protean Careers of the 21st Century | Hall (1996): the career is driven by the person, with psychological success as the goal. Metaskills: self-knowledge and adaptability. Useful for framing career change and "why you" statements. |
 
-## How the skills should use these
+## Where these fit in the graph workflow
 
-- `resume-builder`: pull verbs from the two "Action Verbs to Refer to Skills" and "Describe Accomplishments" lists; use the tier method for multi-competency projects; use the functional/combination/direct-competency models only as chosen in Step 3; check the posting against "List of Core Competencies".
-- `cover-letter-builder`: use the Enterprise Architecture letter as the structural model, with a referral or specific opening, three proof bullets, and a time-limited close.
+- Verb lists, the accomplishment-statement formula and the tier-method examples guide how a bullet is worded when it is captured into the graph. Once agreed, a bullet is quoted as written and is never reworded by a document skill.
+- "List of Core Competencies" and "Typical Competencies for Certain Professions" are the source of the competency vocabulary in `graph/taxonomy/competencies.json`, and guide mapping a posting to competency tags.
+- The four sample resumes (chronological, functional, combination, direct competency) show the arrangements `resume-builder` can produce from the same agreed bullets.
+- The Enterprise Architecture letter is the structural model for `cover-letter-builder`: an opening tied to the employer, proof bullets, and a direct close.
