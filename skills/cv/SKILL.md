@@ -19,7 +19,7 @@ Produces one tailored resume at `resumes/<slug>.md`, where `<slug>` is the posti
 
 - The graph, through `export`.
 - `jobs/<slug>.md`, the posting. If it does not exist, say so and stop; do not guess a posting.
-- The method rules, in `${CLAUDE_PLUGIN_ROOT}/method/notes/`: `01-resume-content.md` (what a strong resume does and what to leave off), `02-resume-formats.md` (format) and `05-knowledge-graph-method.md` (how formats are views over the graph). Read them before choosing a format.
+- The method rules, in `${CLAUDE_PLUGIN_ROOT}/method/`: `01-resume-content.md` (what a strong resume does and what to leave off), `02-resume-formats.md` (format) and `05-knowledge-graph-method.md` (how formats are views over the graph). Read them before choosing a format.
 - `${CLAUDE_PLUGIN_ROOT}/taxonomy/competencies.json` and `graph/taxonomy/skills.json` (or the plugin default `${CLAUDE_PLUGIN_ROOT}/taxonomy/skills.json` if you have none yet), for matching the posting to tags.
 
 ## Process
@@ -118,6 +118,17 @@ Bullets omitted although relevant: <ids and why, for example page limit>
 Pending (not agreed) nodes that match: <ids or none>
 -->
 ```
+
+## Before you finish
+
+Check the document against these points before you report it:
+
+- Role match: the job title from the posting appears near the top.
+- The summary uses the posting's keywords where they are true, and contains no personal pronouns.
+- Every bullet starts with its strong action verb, is specific, quantifies the result where the evidence allows, and states the benefit to the organisation.
+- Each competency the posting lists in the top tier has at least one bullet of evidence, or is recorded as unmapped.
+- No personal data, photograph, graphics, salary or reasons for leaving appear.
+- The resume is tailored to this one job.
 
 ## Final message
 

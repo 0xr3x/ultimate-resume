@@ -2,7 +2,7 @@
 
 The graph is the master record of everything you have done. It stores your roles, the stories behind your achievements, and the bullets that summarise them, all tagged against a fixed vocabulary of skills and core competencies. Nothing is generated from it unless you have agreed to it.
 
-Field-by-field reference: [schema.md](schema.md). How the method maps onto building the graph: [../method/notes/05-knowledge-graph-method.md](../method/notes/05-knowledge-graph-method.md).
+Field-by-field reference: [schema.md](schema.md). How the method maps onto building the graph: [../method/05-knowledge-graph-method.md](../notes/05-knowledge-graph-method.md).
 
 ## Shape
 
@@ -126,7 +126,7 @@ Plugin folder (${CLAUDE_PLUGIN_ROOT}):
   templates/       person.md, role.md, story.md, bullet.md, statement.md, credential.md
   taxonomy/        competencies.json, skills.json (plugin defaults)
   examples/        a fictional, fully agreed graph for tests and reference
-  method/notes/   the resume method behind the graph
+  method/          the resume method behind the graph (notes and interview questions)
 
 Your folder (working directory):
   graph/

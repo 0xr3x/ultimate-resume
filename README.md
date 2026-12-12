@@ -29,7 +29,7 @@ Your graph lives in `graph/` in your working folder. See [docs/graph.md](docs/gr
 
 ## The course
 
-[method/notes/05-knowledge-graph-method.md](method/notes/05-knowledge-graph-method.md) explains how each technique maps onto the graph.
+[method/05-knowledge-graph-method.md](method/05-knowledge-graph-method.md) explains how each technique maps onto the graph.
 
 ## Layout
 
@@ -42,7 +42,7 @@ Plugin folder (installed by /plugin install)
   templates/       starting file for each node type
   taxonomy/        competencies.json and skills.json (defaults)
   examples/        fictional graph for tests and reference
-  method/notes/    the resume method behind the graph
+  method/          the resume method behind the graph (notes and interview questions)
 
 Your folder (where you run Claude Code)
   graph/           nodes/ (your graph), taxonomy/skills.json (your skills), build/

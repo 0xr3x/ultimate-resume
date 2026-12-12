@@ -5,7 +5,7 @@ description: Build and maintain the career knowledge graph from what the user te
 
 # Graph builder
 
-Turns what the user tells you into nodes in `graph/nodes/`, tagged, and agreed by the user. The method is mapped in `${CLAUDE_PLUGIN_ROOT}/method/notes/05-knowledge-graph-method.md`. The model is in `${CLAUDE_PLUGIN_ROOT}/docs/graph.md` and every field in `${CLAUDE_PLUGIN_ROOT}/docs/schema.md`; starting files are in `${CLAUDE_PLUGIN_ROOT}/templates/`.
+Turns what the user tells you into nodes in `graph/nodes/`, tagged, and agreed by the user. The method is mapped in `${CLAUDE_PLUGIN_ROOT}/method/05-knowledge-graph-method.md`. The model is in `${CLAUDE_PLUGIN_ROOT}/docs/graph.md` and every field in `${CLAUDE_PLUGIN_ROOT}/docs/schema.md`; starting files are in `${CLAUDE_PLUGIN_ROOT}/templates/`.
 
 ## How you conduct yourself
 
@@ -48,7 +48,7 @@ Ask for name and email (required), then phone, location, links, and, if wanted, 
 One role per step. Ask for: kind (job, volunteer, education, project, other), title, organisation, start and end (`YYYY-MM`, or `present`), location. Then ask for a description of the role in the user's own words and store it as the body.
 
 ### Record a story
-One story per step, attached to a role. Draw it out with the interview questions in `${CLAUDE_PLUGIN_ROOT}/method/notes/06-interview-questions.md`, asking one question at a time and following what the user says. Useful questions:
+One story per step, attached to a role. Draw it out with the interview questions in `${CLAUDE_PLUGIN_ROOT}/method/06-interview-questions.md`, asking one question at a time and following what the user says. Useful questions:
 - Which work gave you the most satisfaction? What problem did you solve, or what did you build?
 - What was the situation, and what were you asked or aiming to do?
 - What did you do, step by step?

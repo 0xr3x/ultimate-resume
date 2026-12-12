@@ -20,7 +20,7 @@ Produces one letter at `cover-letters/<slug>.md`, where `<slug>` is the posting'
 - The graph, through `export`.
 - `jobs/<slug>.md`, the posting. If it does not exist, say so and stop.
 - `resumes/<slug>.md` if it exists: the letter should lead with the same strongest bullets.
-- The method rules, in `${CLAUDE_PLUGIN_ROOT}/method/notes/03-cover-letter.md`, and `01-resume-content.md` for the vocabulary of competencies.
+- The method rules, in `${CLAUDE_PLUGIN_ROOT}/method/03-cover-letter.md`, and `01-resume-content.md` for the vocabulary of competencies.
 - `${CLAUDE_PLUGIN_ROOT}/taxonomy/competencies.json` and `graph/taxonomy/skills.json` (or the plugin default `${CLAUDE_PLUGIN_ROOT}/taxonomy/skills.json` if you have none yet), for matching the posting to tags.
 
 ## Process
@@ -97,7 +97,7 @@ Word count: <n>
 
 ## Follow-up letter
 
-Only when the user asks for one. Three short paragraphs, one page, written the day of the interview (see the follow-up notes in `${CLAUDE_PLUGIN_ROOT}/method/notes/03-cover-letter.md`):
+Only when the user asks for one. Three short paragraphs, one page, written the day of the interview (see the follow-up notes in `${CLAUDE_PLUGIN_ROOT}/method/03-cover-letter.md`):
 1. Thank the interviewer by name for their time and role, and refer to something said in the interview only if the user has supplied it in this request. Do not invent interview content.
 2. Match the candidate to a need the user names, with one quoted agreed bullet as a list item.
 3. A close with a direct call to action. The method's "try before you buy" hook is used only if the user supplies the problem and the idea; never invent either.
